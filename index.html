@@ -2,7 +2,7 @@
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#203c38;color:#fff;font:14px system-ui,sans-serif;touch-action:none}button{font:inherit;font-weight:750;cursor:pointer;border:0;border-radius:10px;color:#172a22;background:#d7ef94;padding:12px 16px;touch-action:manipulation}button:disabled{opacity:.4;cursor:not-allowed}button.secondary{background:#344b48;color:white}button.small{padding:9px 12px;font-size:12px}#world{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair}.glass{background:rgba(13,31,31,.92);border:1px solid #ffffff24;box-shadow:0 6px 24px #10232255;border-radius:16px;backdrop-filter:blur(8px)}#hud{position:absolute;top:18px;left:18px;right:18px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none;gap:10px}#brand{padding:13px 17px;min-width:200px}#brand b{font-size:10px;letter-spacing:3px;color:#d7ef94}#brand h1{font-size:20px;line-height:1;margin:5px 0}#brand small{color:#a7c6ba}#stats{display:flex;gap:21px;padding:12px 17px}#stats span{display:block;font-size:10px;letter-spacing:1px;color:#a7c6ba}#stats strong{display:block;font-size:19px;margin-top:3px;white-space:nowrap}#cash{color:#d7ef94}#mission{position:absolute;left:18px;top:115px;width:255px;padding:14px;pointer-events:none}#mission b{color:#e6cd84;font-size:10px;letter-spacing:2px}#mission h3{font-size:16px;margin:6px 0}#mission p{color:#d0ded7;margin:4px 0;font-size:12px;line-height:1.5}#progress{height:5px;background:#ffffff21;border-radius:8px;margin-top:10px;overflow:hidden}#progress i{display:block;height:100%;background:#d7ef94;transition:width .4s}#minibox{position:absolute;right:18px;bottom:19px;padding:9px;pointer-events:none}#mini{width:155px;height:122px;display:block;border-radius:8px}#minibox small{display:block;margin:3px 4px 0;font-size:10px;color:#b6d0c3}#bottom{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:95%;white-space:nowrap}#hint{padding:10px 13px;font-size:12px;color:#cfe1d7}kbd{background:#ffffff20;padding:3px 6px;border:1px solid #ffffff30;border-radius:4px;color:white;font:inherit}#tools{position:absolute;right:18px;top:115px;display:grid;gap:7px}#tools button{background:#102b29e8;color:white;border:1px solid #ffffff25;padding:10px;min-width:44px}#near{position:absolute;left:50%;bottom:94px;transform:translateX(-50%);padding:12px 14px;display:none;align-items:center;gap:12px;min-width:230px;justify-content:space-between}#near b{display:block}#near small{color:#bcd1c8}#toast{position:absolute;left:50%;top:100px;transform:translateX(-50%);background:#152c28ee;color:#e8f7d5;border:1px solid #b5e28b66;padding:10px 19px;border-radius:30px;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:80%}#panel{position:absolute;inset:0;background:#0d222688;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}#panel.show{display:flex}#dialog{width:440px;max-height:92vh;overflow:auto;padding:23px;position:relative}#dialog h2{margin:7px 0;font-size:25px}#dialog p{line-height:1.55;color:#c6dbd0}#dialog .eyebrow{font-size:11px;letter-spacing:2px;color:#d7ef94}#dialog .actions{display:grid;gap:8px;margin-top:16px}#dialog .data{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}#dialog .data div{padding:12px;background:#ffffff09;border:1px solid #ffffff12;border-radius:9px}#dialog .data small{display:block;color:#a7c6ba;font-size:11px}#dialog .data b{display:block;margin-top:4px;font-size:17px}#close{position:absolute;right:12px;top:12px;background:#ffffff15;color:white;padding:7px 11px}#joy{display:none;position:absolute;left:22px;bottom:38px;width:106px;height:106px;background:#102c2a99;border:2px solid #ffffff44;border-radius:50%;touch-action:none}#knob{position:absolute;left:30px;top:30px;width:42px;height:42px;border-radius:50%;background:#e6f5c9aa;pointer-events:none}#touchAction{display:none;position:absolute;bottom:37px;right:24px;border-radius:50%;width:64px;height:64px;font-size:11px;z-index:2}#start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#0c2426d9,#142f2c38);z-index:8;padding:20px}#start>div{max-width:470px;padding:30px}#start h1{font-size:clamp(34px,5vw,60px);line-height:.97;margin:14px 0;letter-spacing:-2px}#start p{color:#d5e4dc;line-height:1.6}#start .tag{color:#d7ef94;letter-spacing:3px;font-size:12px;font-weight:800}#start button{margin-top:10px;font-size:17px;padding:15px 24px}#start .note{font-size:11px;color:#a7c6ba;margin-top:16px} @media(pointer:coarse),(max-width:750px){#joy,#touchAction{display:block}#hud{top:8px;left:8px;right:8px;gap:5px}#brand{padding:9px;min-width:0}#brand h1{font-size:14px}#brand b{font-size:8px;letter-spacing:1px}#brand small{font-size:9px}#stats{padding:8px;gap:8px}#stats strong{font-size:12px}#stats span{font-size:8px}#mission{left:8px;top:77px;width:170px;padding:9px}#mission h3{font-size:12px}#mission p{font-size:10px}#tools{right:8px;top:77px}#tools button{padding:8px;font-size:11px}#minibox{right:8px;bottom:111px;padding:5px}#mini{width:80px;height:64px}#minibox small{font-size:8px}#bottom{bottom:8px}#hint{display:none}#bottom button{font-size:11px;padding:8px}#near{bottom:155px;min-width:190px;padding:8px;font-size:11px}#near button{padding:8px;font-size:11px}#toast{top:70px;font-size:11px}#start>div{padding:22px}#stats .worth{display:none}}
 </style></head><body><canvas id="world" aria-label="Walkable isometric city"></canvas><div id="hud"><div id="brand" class="glass"><b>START DEAL</b><h1>REAL ESTATE WORLD</h1><small>PALM BAY • KERALA</small></div><div id="stats" class="glass"><div><span>CASH</span><strong id="cash"></strong></div><div class="worth"><span>NET WORTH</span><strong id="worth"></strong></div><div><span>MONTH</span><strong id="month"></strong></div></div></div><div id="mission" class="glass"><b>◈ YOUR MISSION</b><h3 id="missionTitle"></h3><p id="missionText"></p><div id="progress"><i></i></div></div><div id="tools"><button id="zoomIn" title="Zoom in">＋</button><button id="zoomOut" title="Zoom out">−</button><button id="portfolio" title="Portfolio">▤ Assets</button><button id="sound">♪ Off</button></div><div id="minibox" class="glass"><canvas id="mini" width="180" height="140"></canvas><small>● YOU &nbsp; ◆ PROPERTY</small></div><div id="near" class="glass"><div><b id="nearName"></b><small id="nearSub"></small></div><button id="inspect">Inspect [E]</button></div><div id="bottom"><div id="hint" class="glass"><kbd>W A S D</kbd> / arrows Walk &nbsp; <kbd>E</kbd> Interact &nbsp; Click ground to move</div><button id="next" class="secondary">Next month ▸</button></div><div id="joy"><div id="knob"></div></div><button id="touchAction">INTERACT</button><div id="toast"></div><div id="panel"><div id="dialog" class="glass"><button id="close">✕</button><div id="contents"></div></div></div><div id="start"><div class="glass"><div class="tag">START DEAL ORIGINAL • PLAYABLE ALPHA</div><h1>REAL ESTATE<br>WORLD</h1><p>Walk the streets of Palm Bay. Find your first plot, inspect its documents, meet the seller and turn it into a real estate empire.</p><button id="play">▶ Enter the city</button><div class="note">₹25,00,000 virtual starting capital • Offline • Fictional city and prices</div></div></div>
 <script>
-'use strict';const $=s=>document.getElementById(s), cv=$('world'),ctx=cv.getContext('2d'),mc=$('mini').getContext('2d');let W=0,H=0,dpr=1,zoom=1.04,cam={x:7.7,y:8.8},player={x:7.7,y:8.8,face:1,walk:0},keys={},target=null,joy={x:0,y:0},started=false,dialogOpen=false,near=null,toastTimer,audio=null,sound=false;const ISOX=36,ISOY=18;
+'use strict';const $=s=>document.getElementById(s), cv=$('world'),ctx=cv.getContext('2d'),mc=$('mini').getContext('2d');let W=0,H=0,dpr=1,zoom=1.04,cam={x:7.7,y:8.8},player={x:7.7,y:8.8,faceX:1,faceY:1,stride:0,walk:0},keys={},target=null,route=[],joy={x:0,y:0},started=false,dialogOpen=false,near=null,toastTimer,audio=null,sound=false;const ISOX=36,ISOY=18;
 const map = {
   size: 36,
   walkLimit: 33.3,
@@ -26,12 +26,91 @@ for (const y of [3, 6, 12, 15, 20, 23, 29, 31]) scenery.push({x:33.1,y,kind:'pal
 for (const [x,y] of [[4.1,12.5],[12.2,20.7],[20.6,12.3],[12.3,28.1],[26.8,15.1]]) {
   scenery.push({x,y,kind:'tree'});
 }
-const fixed=[{x:3,y:29,kind:'house',s:1},{x:11,y:29,kind:'house',s:0},{x:19,y:29,kind:'house',s:1},{x:29,y:4,kind:'house',s:0},{x:29,y:12,kind:'house',s:1},{x:29,y:20,kind:'house',s:0},{x:0.3,y:5,kind:'shop'},{x:0.3,y:13,kind:'shop'},{x:0.3,y:21,kind:'shop'}];for(let a=0;a<3;a++)for(let b=0;b<3;b++){fixed.push({x:2.45+a*8,y:2.55+b*8,kind:'house',s:(a+b)%3});}const npcs=[{x:8.4,y:5.3,dx:0,dy:1,c:'#e0a56b'},{x:16.7,y:12,dx:0,dy:1,c:'#ca8eb2'},{x:23,y:8.3,dx:1,dy:0,c:'#7aa9d8'},{x:9,y:24.4,dx:1,dy:0,c:'#e1bb66'}];
-function person(x,y,t,main=false,walking=true,face=1,col='#e5b658'){let p=proj(x,y),s=zoom,bob=walking?Math.sin(t*13)*1.8*s:0,step=walking?Math.sin(t*13)*4*s:0;ellipse(p[0],p[1],9*s,4*s,'#19392e66');if(main){ctx.beginPath();ctx.ellipse(p[0],p[1],12*s,6*s,0,0,7);ctx.strokeStyle='#eaff9f';ctx.lineWidth=2*s;ctx.stroke()}line([p[0]-3*s,p[1]-12*s+bob],[p[0]-4*s+step,p[1]-1*s],'#24364a',4*s);line([p[0]+3*s,p[1]-12*s+bob],[p[0]+4*s-step,p[1]-1*s],'#24364a',4*s);ctx.lineCap='round';line([p[0]-6*s,p[1]-24*s+bob],[p[0]-8*s-step*.45,p[1]-13*s+bob], '#b98559',3*s);line([p[0]+6*s,p[1]-24*s+bob],[p[0]+8*s+step*.45,p[1]-13*s+bob], '#b98559',3*s);ctx.lineCap='butt';poly([[p[0]-6*s,p[1]-25*s+bob],[p[0]+6*s,p[1]-25*s+bob],[p[0]+5*s,p[1]-11*s+bob],[p[0]-5*s,p[1]-11*s+bob]],main?'#e0ee91':col);circle(p[0],p[1]-30*s+bob,5.6*s,'#bd8b60');ellipse(p[0],p[1]-33*s+bob,5.8*s,3.5*s,'#292f2c');if(main){poly([[p[0],p[1]-45*s],[p[0]-5*s,p[1]-53*s],[p[0]+5*s,p[1]-53*s]],'#f2ffa5')}}
+const fixed=[{x:3,y:29,kind:'house',s:1},{x:11,y:29,kind:'house',s:0},{x:19,y:29,kind:'house',s:1},{x:29,y:4,kind:'house',s:0},{x:29,y:12,kind:'house',s:1},{x:29,y:20,kind:'house',s:0},{x:0.3,y:5,kind:'shop'},{x:0.3,y:13,kind:'shop'},{x:0.3,y:21,kind:'shop'}];for(let a=0;a<3;a++)for(let b=0;b<3;b++){fixed.push({x:2.45+a*8,y:2.55+b*8,kind:'house',s:(a+b)%3});}// Routes follow the perimeter of blocks. Distance along each loop keeps traffic
+// spaced consistently, including when a tab resumes after being hidden.
+function perimeter(left, top, right, bottom, speed, offset, color) {
+  return { left, top, width: right-left, height: bottom-top, speed, offset, color };
+}
+const pedestrians = [
+  perimeter(2.12,2.12,7.99,7.99,1.12,2,'#e0a56b'),
+  perimeter(10.12,10.12,15.99,15.99,1.05,7,'#ca8eb2'),
+  perimeter(18.12,2.12,23.99,7.99,1.18,11,'#7aa9d8'),
+  perimeter(2.12,18.12,7.99,23.99,.95,16,'#e1bb66'),
+  perimeter(26.12,18.12,31.99,23.99,1.08,4,'#d49876')
+];
+const traffic = [
+  perimeter(.65,.65,33.35,33.35,2.8,8,'#e7c266'),
+  perimeter(.65,.65,33.35,33.35,2.8,43,'#f1e9d8'),
+  perimeter(.65,.65,33.35,33.35,2.8,78,'#6a9eaa'),
+  perimeter(8.65,8.65,25.35,25.35,2.35,0,'#b96e59'),
+  perimeter(8.65,8.65,25.35,25.35,2.35,32,'#a7b8a4')
+];
+function followLoop(path, time) {
+  const {left,top,width,height,speed,offset}=path;
+  let distance=(time*speed+offset)%(2*(width+height));
+  if(distance<width)return {x:left+distance,y:top,dx:1,dy:0};
+  distance-=width;
+  if(distance<height)return {x:left+width,y:top+distance,dx:0,dy:1};
+  distance-=height;
+  if(distance<width)return {x:left+width-distance,y:top+height,dx:-1,dy:0};
+  return {x:left,y:top+height-(distance-width),dx:0,dy:-1};
+}
+
+function person(x,y,phase,main=false,motion=0,faceX=0,faceY=1,col='#e5b658'){
+  const [px,py]=proj(x,y),s=zoom;
+  const side=Math.max(-1,Math.min(1,faceX));
+  const away=faceY<-.2;
+  const spread=(3.7-Math.abs(side)*1.9)*s;
+  const swing=Math.sin(phase)*motion*5*s;
+  const bob=Math.abs(Math.sin(phase))*motion*2*s;
+  const body=main?'#dcec87':col;
+  ellipse(px,py,9*s,4*s,'#19392e66');
+  if(main){
+    ctx.beginPath();
+    ctx.ellipse(px,py,12*s,6*s,0,0,Math.PI*2);
+    ctx.strokeStyle='#eaff9f';
+    ctx.lineWidth=2*s;
+    ctx.stroke();
+  }
+  for(const leg of [-1,1]){
+    const foot=px+leg*spread+leg*swing*(.45+Math.abs(side)*.55);
+    const lift=Math.max(0,leg*Math.sin(phase))*motion*2.5*s;
+    line([px+leg*spread,py-12*s-bob],[foot,py-lift],'#24364a',4*s);
+    line([foot-1.5*s,py-lift],[foot+2*s,py-lift],'#202c2e',2*s);
+  }
+  for(const arm of [-1,1]){
+    line([px+arm*(spread+2*s),py-23*s-bob],
+         [px+arm*(spread+4*s)-arm*swing*.65,py-13*s-bob],'#b98559',3*s);
+  }
+  poly([[px-spread-2*s,py-25*s-bob],[px+spread+2*s,py-25*s-bob],
+        [px+spread+s,py-11*s-bob],[px-spread-s,py-11*s-bob]],body);
+  if(away)line([px,py-24*s-bob],[px,py-13*s-bob],'#293f354d',s);
+  circle(px+side*s,py-30*s-bob,5.6*s,away?'#343832':'#bd8b60');
+  ellipse(px+side*s,py-33*s-bob,5.8*s,3.5*s,'#292f2c');
+  if(!away)circle(px+side*3.2*s,py-30*s-bob,.8*s,'#28312b');
+  if(main){
+    poly([[px,py-44*s-bob],[px-5*s,py-52*s-bob],[px+5*s,py-52*s-bob]],'#f2ffa5');
+  }
+}
 function sign(l,t){let x=l.x+1.35,y=l.y+2.83,p=proj(x,y),q=proj(x,y,23),s=zoom;line(p,q,'#f2e4c3',2.5*s);ctx.fillStyle=l.owned?'#366f65':'#f0cd71';ctx.strokeStyle='#193c37';ctx.lineWidth=1.5*s;ctx.beginPath();ctx.roundRect(q[0]-23*s,q[1]-12*s,46*s,19*s,3*s);ctx.fill();ctx.stroke();ctx.textAlign='center';ctx.font=`bold ${9*s}px system-ui`;ctx.fillStyle=l.owned?'#fff':'#193c37';ctx.fillText(l.owned?(l.built?'VILLA':l.finish?'BUILDING':'OWNED'):'FOR SALE',q[0],q[1]+1*s);if(near?.id===l.id){let q2=proj(x,y,49);circle(q2[0],q2[1]+Math.sin(t*4)*3*s,9*s,'#e6f39b');ctx.fillStyle='#1b372b';ctx.font=`bold ${11*s}px system-ui`;ctx.fillText('E',q2[0],q2[1]+4*s+Math.sin(t*4)*3*s)}}
 function lotGround(l){ground(l.x-.2,l.y-.2,3.65,3.65,'#c2c6a2');ground(l.x,l.y,map.plotSize,map.plotSize,l.owned?'#97b780':'#b5ca8c',near?.id===l.id?'#f1ffae':'#e1e9c6');ground(l.x+1.08,l.y+2.6,.55,.75,'#d6cdab');for(let i=0;i<4;i++){let dx=.18+(i*1.19)%2.8,dy=.22+(i*.77)%2.6;ground(l.x+dx,l.y+dy,.12,.1,'#90ac70')}if(!l.built&&!l.finish){for(let i=0;i<4;i++){let a=proj(l.x+.1+i*.78,l.y+.1),b=proj(l.x+.1+i*.78,l.y+.23);line(a,b,'#f4ebc9',2*zoom)}}}
 function lamp(x,y){let p=proj(x,y),q=proj(x,y,40);line(p,q,'#647a75',2.5*zoom);line(q,[q[0]+9*zoom,q[1]-3*zoom],'#647a75',2*zoom);ellipse(q[0]+9*zoom,q[1]-3*zoom,4*zoom,2*zoom,'#f2e8ae')}
-function car(x,y,axis,c){shadow(x+.35,y+.35,14,6);let w=axis==='x'?1.05:.48,d=axis==='x'?.48:1.05;box(x,y,w,d,2,10,c,'#57736b','#344d47');box(x+w*.2,y+d*.18,w*.6,d*.64,12,7,'#91bac4','#557783','#355965');let p=proj(x+w*.15,y+d,3),q=proj(x+w*.8,y+d,3);circle(p[0],p[1],3*zoom,'#263535');circle(q[0],q[1],3*zoom,'#263535')}
+function car(x,y,dx,dy,color){
+  const horizontal=dx!==0,w=horizontal?1.06:.52,d=horizontal?.52:1.06;
+  x-=w/2;
+  y-=d/2;
+  shadow(x+w/2,y+d/2,15,6);
+  box(x,y,w,d,2,10,color,'#576d65','#354b46');
+  box(x+w*.2,y+d*.18,w*.6,d*.64,12,7,'#91bac4','#557783','#355965');
+  for(const fraction of [.19,.81]){
+    const tire=horizontal?proj(x+w*fraction,y+d,3):proj(x+w,y+d*fraction,3);
+    circle(tire[0],tire[1],3*zoom,'#263535');
+  }
+  for(const side of [-1,1]){
+    const front=proj(x+w/2+dx*w/2+side*dy*w*.31,y+d/2+dy*d/2+side*dx*d*.31,7);
+    circle(front[0],front[1],1.65*zoom,'#fff0bb');
+  }
+}
 function construction(l,t){let x=l.x+.25,y=l.y+.25;ground(l.x+.12,l.y+.08,2.83,2.54,'#ad936f');box(x,y,2.5,2.3,0,6,'#d3c5a5','#ae9a7a','#93886d');
 if (l.finish - state.month >= 2) {
   box(x+.36,y+.35,1.8,1.55,6,3,'#aba89a','#797e72','#8e8e7d');
@@ -100,10 +179,200 @@ for(let l of state.lots)lotGround(l);let objs=[];for(let a of scenery)objs.push(
 for(let stripe=0;stripe<5;stripe++){
   const x=a.x+stripe*.24;
   poly([proj(x,a.y+2.3,23),proj(x+.24,a.y+2.3,23),proj(x+.24,a.y+2.73,18),proj(x,a.y+2.73,18)],stripe%2?'#eee4cf':'#ad6752');
-}}else villa(a.x,a.y,2.7,2.2,a.s)}});for(let l of state.lots){if(l.built||l.finish)objs.push({depth:l.x+l.y+3.7,fn:()=>l.built?villa(l.x+.22,l.y+.15,2.6,2.25,l.id):construction(l,t)});else objs.push({depth:l.x+l.y+.7,fn:()=>palm(l.x+.25,l.y+.4,l.id)});objs.push({depth:l.x+l.y+4.2,fn:()=>sign(l,t)});objs.push({depth:l.x+l.y+4.7,fn:()=>person(l.x+2.65,l.y+2.87,t,false,false,1,'#e8dbb2')})}for(let n of npcs){let x=n.x+n.dx*Math.sin(t*.45)*1.7,y=n.y+n.dy*Math.sin(t*.45)*1.7;objs.push({depth:x+y,fn:()=>person(x,y,t,false,true,1,n.c)})}for(let i=0;i<6;i++){let a=(t*.65+i*5)%31+1,x=i%2?8.3+8*(i%3):a,y=i%2?a:8.35+8*(i%3);objs.push({depth:x+y+.6,fn:()=>car(x,y,i%2?'y':'x',['#e7c266','#f1e9d8','#6a9eaa','#b96e59'][i%4])})}objs.push({depth:player.x+player.y,fn:()=>person(player.x,player.y,t,true,player.walk,player.face)});objs.sort((a,b)=>a.depth-b.depth);for(let o of objs)o.fn();if(target){let p=proj(target.x,target.y);ctx.beginPath();ctx.ellipse(...p,9*zoom,4*zoom,0,0,7);ctx.strokeStyle='#f6ffb2';ctx.lineWidth=1.8*zoom;ctx.stroke()}}
-function nearest(){let best=null,d=2.1;for(let l of state.lots){let a=Math.hypot(player.x-(l.x+1.35),player.y-(l.y+2.83));if(a<d){best=l;d=a}}return best}function showNear(){near=nearest();$('near').style.display=near&&!dialogOpen?'flex':'none';if(near){$('nearName').textContent=near.name;$('nearSub').textContent=near.owned?'Your property':fmt(near.price)+' · Seller here'}}function canWalk(x,y){if(x<.1||y<.1||x>map.walkLimit||y>map.walkLimit)return false;const bounds=map.developments;for(let l of state.lots)if((l.built||l.finish)&&x>l.x+bounds.left&&x<l.x+bounds.right&&y>l.y+bounds.top&&y<l.y+bounds.bottom)return false;for(let a of fixed)if(x>a.x-.1&&x<a.x+(a.kind==='shop'?1.3:2.8)&&y>a.y-.1&&y<a.y+2.35)return false;return true}function step(dt,t){if(!started||dialogOpen){player.walk=false;return}let sx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x,sy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;let dx=(sx+sy)*.707,dy=(sy-sx)*.707;if(Math.abs(sx)+Math.abs(sy)>.12)target=null;else if(target){dx=target.x-player.x;dy=target.y-player.y;if(Math.hypot(dx,dy)<.12){target=null;dx=dy=0}}let n=Math.hypot(dx,dy);player.walk=n>.08;if(player.walk){let speed=3.6*dt,ox=player.x,oy=player.y;dx=dx/n*speed;dy=dy/n*speed;if(canWalk(ox+dx,oy+dy)){player.x+=dx;player.y+=dy}else{if(canWalk(ox+dx,oy))player.x+=dx;if(canWalk(player.x,oy+dy))player.y+=dy;if(Math.hypot(player.x-ox,player.y-oy)<.001)target=null}player.face=sx>=0?1:-1}let k=1-Math.exp(-dt*7);cam.x+=(player.x-cam.x)*k;cam.y+=(player.y-cam.y)*k;showNear()}
+}}else villa(a.x,a.y,2.7,2.2,a.s)}});for(let l of state.lots){if(l.built||l.finish)objs.push({depth:l.x+l.y+3.7,fn:()=>l.built?villa(l.x+.22,l.y+.15,2.6,2.25,l.id):construction(l,t)});else objs.push({depth:l.x+l.y+.7,fn:()=>palm(l.x+.25,l.y+.4,l.id)});objs.push({depth:l.x+l.y+4.2,fn:()=>sign(l,t)});objs.push({depth:l.x+l.y+4.7,fn:()=>person(l.x+2.65,l.y+2.87,0,false,0,0,1,'#e8dbb2')})}for(const n of pedestrians){
+  const {x,y,dx,dy}=followLoop(n,t);
+  objs.push({depth:x+y,fn:()=>person(x,y,t*n.speed*3.6,false,.74,dx-dy,dx+dy,n.color)});
+}
+for(const vehicle of traffic){
+  const {x,y,dx,dy}=followLoop(vehicle,t);
+  objs.push({depth:x+y+.45,fn:()=>car(x,y,dx,dy,vehicle.color)});
+}
+objs.push({depth:player.x+player.y,fn:()=>person(player.x,player.y,player.stride,true,player.walk,player.faceX,player.faceY)});
+objs.sort((a,b)=>a.depth-b.depth);for(let o of objs)o.fn();if(target){let p=proj(target.x,target.y);ctx.beginPath();ctx.ellipse(...p,9*zoom,4*zoom,0,0,7);ctx.strokeStyle='#f6ffb2';ctx.lineWidth=1.8*zoom;ctx.stroke()}}
+function nearest(){let best=null,d=2.1;for(let l of state.lots){let a=Math.hypot(player.x-(l.x+1.35),player.y-(l.y+2.83));if(a<d){best=l;d=a}}return best}function showNear(){near=nearest();$('near').style.display=near&&!dialogOpen?'flex':'none';if(near){$('nearName').textContent=near.name;$('nearSub').textContent=near.owned?'Your property':fmt(near.price)+' · Seller here'}}const playerRadius=.12;
+const cityObstacles=fixed.map(a=>({
+  left:a.x-.1-playerRadius, right:a.x+(a.kind==='shop'?1.3:2.8)+playerRadius,
+  top:a.y-.1-playerRadius, bottom:a.y+2.35+playerRadius
+}));
+function obstacles(){
+  const b=map.developments;
+  return cityObstacles.concat(state.lots.filter(l=>l.built||l.finish).map(l=>({
+    left:l.x+b.left-playerRadius, right:l.x+b.right+playerRadius,
+    top:l.y+b.top-playerRadius, bottom:l.y+b.bottom+playerRadius
+  })));
+}
+function insideWorld(x,y){
+  return x>=playerRadius&&y>=playerRadius&&x<=map.walkLimit-playerRadius&&y<=map.walkLimit-playerRadius;
+}
+function insideBox(x,y,b){
+  return x>=b.left&&x<=b.right&&y>=b.top&&y<=b.bottom;
+}
+function clearSegment(a,b,boxes){
+  if(!insideWorld(b.x,b.y))return false;
+  for(const box of boxes){
+    let from=0,to=1;
+    for(const [axis,min,max] of [['x',box.left,box.right],['y',box.top,box.bottom]]){
+      const delta=b[axis]-a[axis];
+      if(delta===0){
+        if(a[axis]<min||a[axis]>max){from=2;break}
+        continue;
+      }
+      const enter=(min-a[axis])/delta,exit=(max-a[axis])/delta;
+      from=Math.max(from,Math.min(enter,exit));
+      to=Math.min(to,Math.max(enter,exit));
+      if(from>to)break;
+    }
+    if(from<=to)return false;
+  }
+  return true;
+}
+function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
+function findRoute(start,goal,boxes){
+  if(clearSegment(start,goal,boxes))return [goal];
+  if(!insideWorld(goal.x,goal.y)||boxes.some(b=>insideBox(goal.x,goal.y,b)))return [];
+  // Obstacle corners form a small visibility graph for this fixed map.
+  const nodes=[start,goal];
+  const margin=.06;
+  for(const b of boxes){
+    for(const x of [b.left-margin,b.right+margin]){
+      for(const y of [b.top-margin,b.bottom+margin]){
+        if(insideWorld(x,y)&&!boxes.some(box=>insideBox(x,y,box)))nodes.push({x,y});
+      }
+    }
+  }
+  const cost=nodes.map(()=>Infinity), previous=nodes.map(()=>-1), visited=new Set();
+  cost[0]=0;
+  while(visited.size<nodes.length){
+    let next=-1;
+    for(let i=0;i<nodes.length;i++){
+      if(!visited.has(i)&&cost[i]<(next<0?Infinity:cost[next]))next=i;
+    }
+    if(next<0)break;
+    if(next===1){
+      const path=[];
+      for(let i=1;i!==0;i=previous[i])path.unshift(nodes[i]);
+      return path;
+    }
+    visited.add(next);
+    for(let i=1;i<nodes.length;i++){
+      if(visited.has(i))continue;
+      const total=cost[next]+distance(nodes[next],nodes[i]);
+      if(total<cost[i]&&clearSegment(nodes[next],nodes[i],boxes)){
+        cost[i]=total;
+        previous[i]=next;
+      }
+    }
+  }
+  return [];
+}
+function clearRoute(){target=null;route=[]}
+function resetInput(){
+  keys={};
+  joy={x:0,y:0};
+  joyId=null;
+  $('knob').style.transform='';
+  clearRoute();
+  player.walk=0;
+}
+function step(dt){
+  if(!started||dialogOpen||dt<=0)return;
+  const sx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;
+  const sy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;
+  const strength=Math.hypot(sx,sy);
+  const origin={x:player.x,y:player.y};
+  const boxes=obstacles();
+  let next=origin;
+  if(strength>0){
+    clearRoute();
+    const speed=3.6*dt/Math.max(1,strength);
+    const x=origin.x+(sx+sy)*Math.SQRT1_2*speed;
+    const y=origin.y+(sy-sx)*Math.SQRT1_2*speed;
+    if(clearSegment(origin,{x,y},boxes))next={x,y};
+    else {
+      // Slide along the open axis at a wall instead of stopping both axes.
+      if(clearSegment(origin,{x,y:origin.y},boxes))next={x,y:origin.y};
+      if(clearSegment(next,{x:next.x,y},boxes))next={x:next.x,y};
+    }
+  }else if(route.length){
+    const waypoint=route[0],remaining=distance(origin,waypoint);
+    const fraction=remaining===0?1:Math.min(1,3.6*dt/remaining);
+    const candidate={x:origin.x+(waypoint.x-origin.x)*fraction,y:origin.y+(waypoint.y-origin.y)*fraction};
+    if(!clearSegment(origin,candidate,boxes))clearRoute();
+    else {
+      next=candidate;
+      if(fraction===1)route.shift();
+      if(!route.length)clearRoute();
+    }
+  }
+  const moved=distance(origin,next);
+  player.x=next.x;
+  player.y=next.y;
+  player.walk=Math.min(1,moved/(3.6*dt));
+  if(moved>.0001){
+    player.faceX=(next.x-origin.x-next.y+origin.y)*Math.SQRT1_2/moved;
+    player.faceY=(next.x-origin.x+next.y-origin.y)*Math.SQRT1_2/moved;
+    player.stride=(player.stride+moved*3.6)%(Math.PI*2);
+  }
+  const follow=1-Math.exp(-dt*8);
+  cam.x+=(player.x-cam.x)*follow;
+  cam.y+=(player.y-cam.y)*follow;
+  showNear();
+}
 function mini(){mc.fillStyle='#789c70';mc.fillRect(0,0,180,140);const X=x=>x/map.size*180,Y=y=>y/map.size*140;mc.fillStyle='#6ba7ba';mc.fillRect(X(map.canal),0,180-X(map.canal),140);mc.fillStyle='#4c6760';for(let r of map.roads){mc.fillRect(X(r),0,X(map.roadWidth),140);mc.fillRect(0,Y(r),180,Y(map.roadWidth))}for(let l of state.lots){mc.fillStyle=l.owned?'#e0f192':'#e7bd65';mc.fillRect(X(l.x),Y(l.y),X(map.plotSize),Y(map.plotSize));if(l.built){mc.fillStyle='#a9624e';mc.fillRect(X(l.x+.5),Y(l.y+.5),X(2),Y(2))}}mc.beginPath();mc.arc(X(player.x),Y(player.y),4,0,7);mc.fillStyle='#fff';mc.fill();mc.strokeStyle='#19372f';mc.stroke()}
-let last=0;function loop(ms){let dt=Math.min(.04,(ms-last)/1000||.016);last=ms;step(dt,ms/1000);draw(ms/1000);mini();requestAnimationFrame(loop)}requestAnimationFrame(loop);
-function open(html){$('contents').innerHTML=html;$('panel').classList.add('show');dialogOpen=true;target=null;keys={};$('near').style.display='none'}function close(){dialogOpen=false;$('panel').classList.remove('show');showNear()}$('close').onclick=close;$('panel').addEventListener('click',e=>{if(e.target===$('panel'))close()});function field(label,v){return `<div><small>${label}</small><b>${v}</b></div>`}function action(id,label,disabled=false,secondary=false){return `<button id="${id}" ${disabled?'disabled':''} class="${secondary?'secondary':''}">${label}</button>`}function inspect(){let l=nearest();if(!l){toast('Walk closer to a FOR SALE sign.');return}state.actions.inspect++;updateHUD();beep();let status=l.built?'Completed villa':l.finish?'Under construction':l.owned?'Owned land':'Land for sale';open(`<div class="eyebrow">${status.toUpperCase()} • PALM BAY</div><h2>${l.name}</h2><p>${l.desc} ${l.owned?'You own this property.':'The seller is ready to discuss a deal.'}</p><div class="data">${field('Market value',fmt(value(l)))}${field('Plot area','8 cents')}${field('Build cost',fmt(l.build))}${field('Potential monthly rent',fmt(l.rent))}</div><p>${l.checked?(l.risk?'⚠ Document check: land-use restriction. Construction is not permitted in this simulation.':'✓ Document check: clear for residential development.'):'Documents not yet verified. Check before buying.'}${l.finish?'<br>Construction completes in month '+l.finish+'.':''}${l.rented?'<br>✓ Tenant active.':''}</p><div class="actions">${!l.checked?action('check','Verify documents · ₹5,000',state.cash<5000,true):''}${!l.owned?action('buy','Buy property · '+fmt(value(l)),state.cash<value(l)):''}${l.owned&&!l.built&&!l.finish?action('build','Start villa construction · '+fmt(l.build),state.cash<l.build||l.risk):''}${l.owned&&l.built&&!l.rented?action('rent','Find tenant · '+fmt(l.rent)+'/month'):''}${l.owned?action('sell','Sell property · '+fmt(Math.round(value(l)*.97)),!!l.finish,true):''}</div>`);function bind(id,fn){if($(id))$(id).onclick=fn}bind('check',()=>{if(l.checked||state.cash<5000)return;state.cash-=5000;l.checked=true;updateHUD();inspect();toast(l.risk?'Land-use restriction found.':'Documents verified.');beep(620)});bind('buy',()=>{if(l.owned||state.cash<value(l))return;state.cash-=value(l);l.owned=true;state.actions.buy++;updateHUD();close();toast('Property purchased! '+l.name);beep(760)});bind('build',()=>{if(l.finish||l.built||l.risk||state.cash<l.build)return;state.cash-=l.build;l.finish=state.month+2;state.actions.build++;updateHUD();close();toast('Construction started. Visit again in 2 months.');beep(650)});bind('rent',()=>{if(!l.owned||!l.built||l.rented)return;l.rented=true;state.actions.rent++;updateHUD();close();toast('Tenant moved in! '+fmt(l.rent)+' per month.');beep(800)});bind('sell',()=>{if(!l.owned||l.finish)return;let p=Math.round(value(l)*.97);state.cash+=p;l.owned=false;l.rented=false;updateHUD();close();toast('Sale completed · '+fmt(p));beep(700)})}
-function nextMonth(){if(!started||dialogOpen)return;state.month++;let rent=0,done=0;for(let l of state.lots){l.price=Math.max(100000,Math.round(l.price*(.97+Math.random()*.09)/1000)*1000);if(l.finish&&l.finish<=state.month){l.finish=0;l.built=true;done++}if(l.owned&&l.rented)rent+=l.rent}state.cash+=rent;updateHUD();toast('Month '+state.month+' · '+(rent?'Rent received '+fmt(rent):'Market prices updated')+(done?' · '+done+' villa completed!':''));beep(550)}$('next').onclick=nextMonth;$('inspect').onclick=inspect;$('touchAction').onclick=inspect;$('play').onclick=()=>{started=true;$('start').style.display='none';toast('Walk to a yellow FOR SALE sign.');showNear()};$('zoomIn').onclick=()=>zoom=Math.min(1.65,zoom+.15);$('zoomOut').onclick=()=>zoom=Math.max(.58,zoom-.15);$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♪ On':'♪ Off';beep()};$('portfolio').onclick=()=>{let owned=state.lots.filter(l=>l.owned);open(`<div class="eyebrow">YOUR BUSINESS</div><h2>Property portfolio</h2><div class="data">${field('Net worth',fmt(worth()))}${field('Monthly rent',fmt(owned.reduce((a,l)=>a+(l.rented?l.rent:0),0)))}</div><p>${owned.length?owned.map(l=>`${l.name} — ${l.built?'Villa':l.finish?'Construction':'Land'} · ${fmt(value(l))}`).join('<br>'):'No properties yet. Explore the city to find your first deal.'}</p><div class="actions">${action('resume','Back to city')}${action('restart','Start a new game',false,true)}</div>`);$('resume').onclick=close;$('restart').onclick=()=>{if(confirm('Reset all progress?')){try{localStorage.removeItem('sdworld-alpha1')}catch(e){}location.reload()}}};window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(!started)return;if(k==='escape'){close();return}if(dialogOpen)return;keys[k]=true;if(k==='e'&&!e.repeat)inspect()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>{keys={};joy={x:0,y:0}});cv.addEventListener('pointerdown',e=>{if(!started||dialogOpen)return;let p=unproj(e.clientX,e.clientY);for(let l of state.lots){let q=proj(l.x+1.35,l.y+2.83,23);if(Math.hypot(e.clientX-q[0],e.clientY-q[1])<25*zoom){if(nearest()?.id===l.id){inspect();return}p={x:l.x+1.35,y:l.y+3.08};break}}p.x=Math.max(.2,Math.min(33.2,p.x));p.y=Math.max(.2,Math.min(33.2,p.y));if(canWalk(p.x,p.y))target=p});let joyId=null;function joyMove(e){let r=$('joy').getBoundingClientRect(),x=(e.clientX-r.left-r.width/2)/36,y=(e.clientY-r.top-r.height/2)/36,n=Math.max(1,Math.hypot(x,y));joy={x:x/n,y:y/n};$('knob').style.transform=`translate(${joy.x*29}px,${joy.y*29}px)`} $('joy').addEventListener('pointerdown',e=>{joyId=e.pointerId;$('joy').setPointerCapture(e.pointerId);joyMove(e)});$('joy').addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});for(let ev of ['pointerup','pointercancel','lostpointercapture'])$('joy').addEventListener(ev,e=>{if(e.pointerId===joyId){joyId=null;joy={x:0,y:0};$('knob').style.transform=''}});updateHUD();
+let last=null,worldTime=0;
+function loop(ms){
+  const dt=last===null?0:Math.min(.04,(ms-last)/1000);
+  last=ms;
+  worldTime+=dt;
+  step(dt);
+  draw(worldTime);
+  mini();
+  requestAnimationFrame(loop);
+}
+requestAnimationFrame(loop);
+function open(html){$('contents').innerHTML=html;$('panel').classList.add('show');dialogOpen=true;resetInput();$('near').style.display='none'}function close(){dialogOpen=false;$('panel').classList.remove('show');showNear()}$('close').onclick=close;$('panel').addEventListener('click',e=>{if(e.target===$('panel'))close()});function field(label,v){return `<div><small>${label}</small><b>${v}</b></div>`}function action(id,label,disabled=false,secondary=false){return `<button id="${id}" ${disabled?'disabled':''} class="${secondary?'secondary':''}">${label}</button>`}function inspect(){let l=nearest();if(!l){toast('Walk closer to a FOR SALE sign.');return}state.actions.inspect++;updateHUD();beep();let status=l.built?'Completed villa':l.finish?'Under construction':l.owned?'Owned land':'Land for sale';open(`<div class="eyebrow">${status.toUpperCase()} • PALM BAY</div><h2>${l.name}</h2><p>${l.desc} ${l.owned?'You own this property.':'The seller is ready to discuss a deal.'}</p><div class="data">${field('Market value',fmt(value(l)))}${field('Plot area','8 cents')}${field('Build cost',fmt(l.build))}${field('Potential monthly rent',fmt(l.rent))}</div><p>${l.checked?(l.risk?'⚠ Document check: land-use restriction. Construction is not permitted in this simulation.':'✓ Document check: clear for residential development.'):'Documents not yet verified. Check before buying.'}${l.finish?'<br>Construction completes in month '+l.finish+'.':''}${l.rented?'<br>✓ Tenant active.':''}</p><div class="actions">${!l.checked?action('check','Verify documents · ₹5,000',state.cash<5000,true):''}${!l.owned?action('buy','Buy property · '+fmt(value(l)),state.cash<value(l)):''}${l.owned&&!l.built&&!l.finish?action('build','Start villa construction · '+fmt(l.build),state.cash<l.build||l.risk):''}${l.owned&&l.built&&!l.rented?action('rent','Find tenant · '+fmt(l.rent)+'/month'):''}${l.owned?action('sell','Sell property · '+fmt(Math.round(value(l)*.97)),!!l.finish,true):''}</div>`);function bind(id,fn){if($(id))$(id).onclick=fn}bind('check',()=>{if(l.checked||state.cash<5000)return;state.cash-=5000;l.checked=true;updateHUD();inspect();toast(l.risk?'Land-use restriction found.':'Documents verified.');beep(620)});bind('buy',()=>{if(l.owned||state.cash<value(l))return;state.cash-=value(l);l.owned=true;state.actions.buy++;updateHUD();close();toast('Property purchased! '+l.name);beep(760)});bind('build',()=>{if(l.finish||l.built||l.risk||state.cash<l.build)return;state.cash-=l.build;l.finish=state.month+2;state.actions.build++;updateHUD();close();toast('Construction started. Visit again in 2 months.');beep(650)});bind('rent',()=>{if(!l.owned||!l.built||l.rented)return;l.rented=true;state.actions.rent++;updateHUD();close();toast('Tenant moved in! '+fmt(l.rent)+' per month.');beep(800)});bind('sell',()=>{if(!l.owned||l.finish)return;let p=Math.round(value(l)*.97);state.cash+=p;l.owned=false;l.rented=false;updateHUD();close();toast('Sale completed · '+fmt(p));beep(700)})}
+function nextMonth(){if(!started||dialogOpen)return;state.month++;let rent=0,done=0;for(let l of state.lots){l.price=Math.max(100000,Math.round(l.price*(.97+Math.random()*.09)/1000)*1000);if(l.finish&&l.finish<=state.month){l.finish=0;l.built=true;done++}if(l.owned&&l.rented)rent+=l.rent}state.cash+=rent;updateHUD();toast('Month '+state.month+' · '+(rent?'Rent received '+fmt(rent):'Market prices updated')+(done?' · '+done+' villa completed!':''));beep(550)}$('next').onclick=nextMonth;$('inspect').onclick=inspect;$('touchAction').onclick=inspect;$('play').onclick=()=>{started=true;$('start').style.display='none';toast('Walk to a yellow FOR SALE sign.');showNear()};$('zoomIn').onclick=()=>zoom=Math.min(1.65,zoom+.15);$('zoomOut').onclick=()=>zoom=Math.max(.58,zoom-.15);$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♪ On':'♪ Off';beep()};$('portfolio').onclick=()=>{let owned=state.lots.filter(l=>l.owned);open(`<div class="eyebrow">YOUR BUSINESS</div><h2>Property portfolio</h2><div class="data">${field('Net worth',fmt(worth()))}${field('Monthly rent',fmt(owned.reduce((a,l)=>a+(l.rented?l.rent:0),0)))}</div><p>${owned.length?owned.map(l=>`${l.name} — ${l.built?'Villa':l.finish?'Construction':'Land'} · ${fmt(value(l))}`).join('<br>'):'No properties yet. Explore the city to find your first deal.'}</p><div class="actions">${action('resume','Back to city')}${action('restart','Start a new game',false,true)}</div>`);$('resume').onclick=close;$('restart').onclick=()=>{if(confirm('Reset all progress?')){try{localStorage.removeItem('sdworld-alpha1')}catch(e){}location.reload()}}};window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(['arrowup','arrowdown','arrowleft','arrowright',' '].includes(k))e.preventDefault();if(!started)return;if(k==='escape'){close();return}if(dialogOpen)return;keys[k]=true;if(k==='e'&&!e.repeat)inspect()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',resetInput);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){resetInput();last=null}
+});
+cv.addEventListener('pointerdown',e=>{
+  if(!started||dialogOpen||e.button!==0)return;
+  let goal=unproj(e.clientX,e.clientY);
+  for(const l of state.lots){
+    const signPoint=proj(l.x+1.35,l.y+2.83,23);
+    if(Math.hypot(e.clientX-signPoint[0],e.clientY-signPoint[1])>=25*zoom)continue;
+    if(nearest()?.id===l.id){inspect();return}
+    goal={x:l.x+1.35,y:l.y+3.08};
+    break;
+  }
+  const bound=value=>Math.max(.2,Math.min(map.walkLimit-.2,value));
+  goal={x:bound(goal.x),y:bound(goal.y)};
+  route=findRoute(player,goal,obstacles());
+  target=route.length?goal:null;
+});
+let joyId=null;
+function joyMove(e){
+  const r=$('joy').getBoundingClientRect();
+  const x=(e.clientX-r.left-r.width/2)/36,y=(e.clientY-r.top-r.height/2)/36;
+  const length=Math.hypot(x,y),deadZone=.16;
+  const amount=Math.min(1,Math.max(0,(length-deadZone)/(1-deadZone)));
+  joy=amount?{x:x/length*amount,y:y/length*amount}:{x:0,y:0};
+  $('knob').style.transform=`translate(${joy.x*29}px,${joy.y*29}px)`;
+}
+$('joy').addEventListener('pointerdown',e=>{
+  if(!started||dialogOpen||joyId!==null)return;
+  joyId=e.pointerId;
+  $('joy').setPointerCapture(e.pointerId);
+  joyMove(e);
+});
+$('joy').addEventListener('pointermove',e=>{if(e.pointerId===joyId)joyMove(e)});
+for(const event of ['pointerup','pointercancel','lostpointercapture']){
+  $('joy').addEventListener(event,e=>{
+    if(e.pointerId!==joyId)return;
+    joyId=null;
+    joy={x:0,y:0};
+    $('knob').style.transform='';
+  });
+}
+updateHUD();
 </script></body></html>

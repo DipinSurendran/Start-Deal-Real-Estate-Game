@@ -246,7 +246,87 @@ button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
   #cashEffect strong,#cashEffect small,.chart-bar{animation:none}
   #cashEffect i{display:none}
 }
-</style></head><body><canvas id="world" aria-label="Walkable isometric city"></canvas><div id="hud"><div id="brand" class="glass"><b class="brand-wordmark">START DEAL</b><h1>REAL ESTATE WORLD</h1><small>PALM BAY • KERALA</small></div><div id="stats" class="glass"><div><span>CASH</span><strong id="cash"></strong><i id="cashDirection" class="balance-direction" aria-hidden="true"></i></div><div class="worth"><span>NET WORTH</span><strong id="worth"></strong><i id="worthDirection" class="balance-direction" aria-hidden="true"></i></div></div><div id="calendar" class="glass"><div class="calendar-readout"><span id="month"></span><time id="countdown" aria-label="Time remaining this month">1:00</time></div><div id="monthProgress" role="progressbar" aria-label="Month elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div><div id="mission" class="glass"><b>◈ YOUR MISSION</b><h3 id="missionTitle"></h3><p id="missionText"></p><div id="progress"><i></i></div></div><div id="tools"><button id="portfolio" title="Financial dashboard">Finance</button><button id="mapToggle" type="button" aria-controls="minibox" aria-expanded="true">Map</button><button id="settings" type="button" title="Settings">Settings</button></div><div id="minibox" class="glass"><canvas id="mini" width="180" height="140"></canvas><small>● YOU &nbsp; ◆ PROPERTY</small></div></div><div id="bottom"><div id="hint" class="glass"><kbd>W A S D</kbd> / arrows Walk &nbsp; <kbd>E</kbd> Interact &nbsp; Click ground to move</div></div><div id="joy"><div id="knob"></div></div><button id="touchAction" aria-label="Inspect nearby property" hidden>Inspect</button><div id="notificationDock" aria-label="Game notifications">
+/* Desktop retains its full readouts. Mobile uses a single compact strip. */
+#hudBar{display:contents}
+#compactBrand,#missionToggle,#compactMonth,#stats .compact-amount,#stats .balance-detail,.tool-icon{display:none}
+#compactBrand{font-weight:900;letter-spacing:-.055em}
+.immersive #hud{display:block}
+.immersive #hudBar{display:block;background:none;border:none;box-shadow:none}
+.immersive #compactBrand{display:block;width:44px;height:44px;padding:0;pointer-events:auto}
+.immersive #hud :is(#brand,#stats,#calendar,#tools,#mission,#minibox){display:none}
+@media (pointer:coarse),(max-width:750px),(orientation:landscape) and (max-height:520px){
+  #hud{
+    grid-template-areas:"bar bar" "tools tools" "mission minimap";
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    top:calc(5px + var(--safe-top));left:calc(5px + var(--safe-left));right:calc(5px + var(--safe-right));
+    gap:4px;
+  }
+  #hudBar{
+    grid-area:bar;display:grid;
+    grid-template-columns:44px minmax(0,1fr) minmax(58px,.48fr);
+    align-items:center;gap:5px;border-radius:13px;
+  }
+  #compactBrand{
+    display:block;width:44px;height:44px;padding:0;pointer-events:auto;border-radius:11px;
+  }
+  #brand{display:none}
+  #hudBar #stats,#hudBar #calendar{
+    grid-area:auto;margin:0;border:0;box-shadow:none;background:none;padding:0;
+    justify-self:stretch;border-radius:0;
+  }
+  #stats{gap:3px;align-items:center;text-align:center}
+  #stats>div{min-width:0;min-height:44px;display:grid;align-content:center}
+  #stats span{font-size:8px;line-height:1.15;letter-spacing:.015em}
+  #stats :is(#cash,#worth){display:none}
+  #stats .compact-amount{display:block;font-size:clamp(10px,3.55vw,15px);line-height:1.15;margin:2px 0 0;letter-spacing:-.045em;white-space:nowrap}
+  #stats .balance-detail{display:block;position:absolute;inset:0;background:transparent;padding:0;pointer-events:auto}
+  #stats .balance-direction{top:4px;right:0;font-size:8px;background:none;padding:0}
+  #hudBar #calendar{padding-right:5px}
+  #calendar .calendar-readout{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 5px}
+  #month{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+  #compactMonth{display:inline;font-size:9px;font-weight:800;line-height:1;white-space:nowrap}
+  #countdown{font-size:12px;line-height:1}
+  #monthProgress{height:3px;margin-top:4px}
+  #tools{justify-self:end;grid-template-columns:repeat(4,44px);gap:3px}
+  #tools :is(button,#missionToggle){
+    display:grid;width:44px;height:44px;place-items:center;padding:0;border-radius:12px;
+    background:#171b22d6;
+  }
+  #tools .tool-icon{display:inline;font-size:19px;font-weight:850;line-height:1}
+  #tools .tool-label{display:none}
+  #tools button[aria-expanded="true"]{border-color:var(--brand-red);background:var(--panel-raised)}
+  #mission:not(.mission-open){display:none}
+  #mission.mission-open{justify-self:start;max-width:100%;width:min(190px,100%)}
+  #minibox{padding:4px;justify-self:end}
+  #mini{width:84px;height:65px}
+  #joy{width:80px;height:80px;left:calc(12px + var(--safe-left));bottom:calc(12px + var(--safe-bottom));opacity:.49;transition:opacity .15s}
+  #joy.engaged{opacity:.96}
+  #knob{width:32px;height:32px;left:calc(50% - 16px);top:calc(50% - 16px)}
+  #touchAction{bottom:calc(12px + var(--safe-bottom));right:calc(12px + var(--safe-right));width:70px;height:48px;border-radius:14px}
+  #notificationDock{bottom:calc(102px + var(--safe-bottom));max-width:264px;gap:3px}
+  #notificationDock #near{width:auto;max-width:100%;padding:5px 8px;font-size:10px;text-align:center}
+  #notificationDock #reportNotice{width:auto;max-width:100%;padding:3px 6px;background:#171b22da}
+  #reportAnnouncement{font-size:10px}
+  #notificationDock :is(#toast,#achievement){width:auto;max-width:100%;font-size:10px;padding:4px 7px;background:#171b22d6}
+  .immersive #hudBar{width:44px}
+  .immersive #compactBrand{opacity:.64}
+  .immersive #notificationDock #near{display:none!important}
+}
+@media (orientation:landscape) and (max-height:520px){
+  #hud{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"bar tools" "mission minimap"}
+  #hudBar{max-width:300px}
+  #notificationDock{
+    left:calc(102px + var(--safe-left));right:calc(92px + var(--safe-right));
+    bottom:calc(8px + var(--safe-bottom));max-width:270px;
+  }
+}
+@media (prefers-reduced-motion:reduce){#joy{transition:none}}
+</style></head><body><canvas id="world" aria-label="Walkable isometric city"></canvas><div id="hud"><div id="hudBar" class="glass"><button id="compactBrand" type="button" aria-pressed="false" aria-label="Start Deal immersive mode">SD</button><div id="brand" class="glass"><b class="brand-wordmark">START DEAL</b><h1>REAL ESTATE WORLD</h1><small>PALM BAY • KERALA</small></div><div id="stats" class="glass"><div><span>CASH</span><strong id="cash"></strong><strong class="compact-amount" id="cashCompact" aria-hidden="true"></strong><button type="button" class="balance-detail" id="cashDetail" aria-haspopup="dialog" aria-label="Show exact cash"></button><i id="cashDirection" class="balance-direction" aria-hidden="true"></i></div><div class="worth"><span>NET WORTH</span><strong id="worth"></strong><strong class="compact-amount" id="worthCompact" aria-hidden="true"></strong><button type="button" class="balance-detail" id="worthDetail" aria-haspopup="dialog" aria-label="Show exact net worth"></button><i id="worthDirection" class="balance-direction" aria-hidden="true"></i></div></div><div id="calendar" class="glass" role="group"><div class="calendar-readout"><span id="month"></span><span id="compactMonth" aria-hidden="true"></span><time id="countdown" aria-label="Time remaining this month">1:00</time></div><div id="monthProgress" role="progressbar" aria-label="Month elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div></div><div id="mission" class="glass"><b>◈ YOUR MISSION</b><h3 id="missionTitle"></h3><p id="missionText"></p><div id="progress"><i></i></div></div><nav id="tools" aria-label="Game controls">
+<button id="portfolio" type="button" title="Financial dashboard" aria-label="Financial dashboard"><span class="tool-icon" aria-hidden="true">₹</span><span class="tool-label">Finance</span></button>
+<button id="mapToggle" type="button" title="Map" aria-controls="minibox" aria-expanded="false" aria-label="Show minimap"><span class="tool-icon" aria-hidden="true">⌖</span><span class="tool-label">Map</span></button>
+<button id="missionToggle" type="button" title="Mission" aria-controls="mission" aria-expanded="false" aria-label="Show current mission"><span class="tool-icon" aria-hidden="true">◇</span></button>
+<button id="settings" type="button" title="Settings" aria-label="Settings"><span class="tool-icon" aria-hidden="true">⚙</span><span class="tool-label">Settings</span></button>
+</nav><div id="minibox" class="glass"><canvas id="mini" width="180" height="140"></canvas><small>● YOU &nbsp; ◆ PROPERTY</small></div></div><div id="bottom"><div id="hint" class="glass"><kbd>W A S D</kbd> / arrows Walk &nbsp; <kbd>E</kbd> Interact &nbsp; Click ground to move</div></div><div id="joy"><div id="knob"></div></div><button id="touchAction" aria-label="Inspect nearby property" hidden>Inspect</button><div id="notificationDock" aria-label="Game notifications">
 <div id="achievement" class="glass" role="status" hidden></div>
 <div id="toast" role="status" hidden></div>
 <aside id="reportNotice" class="glass" aria-label="Latest monthly financial report" hidden>
@@ -254,7 +334,7 @@ button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
   <div class="notice-actions"><button id="viewReport">View report</button><button id="dismissReport" aria-label="Dismiss monthly report">×</button></div>
 </aside>
 <div id="near" class="glass"><div><b id="nearName"></b><small id="nearSub"></small></div><button id="inspect">Inspect [E]</button></div></div>
-<div id="cashEffect" aria-hidden="true" hidden></div><div id="panel"><div id="dialog" class="glass" role="dialog" aria-modal="true" aria-label="Game details" tabindex="-1"><button id="close" aria-label="Close panel">✕</button><div id="contents"></div></div></div><div id="start"><div class="glass"><div class="tag"><b class="brand-wordmark">START DEAL</b><span>VERSION 0.3.2</span></div><h1>REAL ESTATE<br>WORLD</h1><p>Walk the streets of Palm Bay. Find your first plot, inspect its documents, meet the seller and turn it into a real estate empire.</p><button id="play">▶ Enter the city</button><p id="saveStatus" role="status" hidden></p><div class="note">₹25,00,000 virtual starting capital • Offline • Fictional city and prices</div><div class="note">Audio controls are in Settings</div></div></div>
+<div id="cashEffect" aria-hidden="true" hidden></div><div id="panel"><div id="dialog" class="glass" role="dialog" aria-modal="true" aria-label="Game details" tabindex="-1"><button id="close" aria-label="Close panel">✕</button><div id="contents"></div></div></div><div id="start"><div class="glass"><div class="tag"><b class="brand-wordmark">START DEAL</b><span>VERSION 0.3.3</span></div><h1>REAL ESTATE<br>WORLD</h1><p>Walk the streets of Palm Bay. Find your first plot, inspect its documents, meet the seller and turn it into a real estate empire.</p><button id="play">▶ Enter the city</button><p id="saveStatus" role="status" hidden></p><div class="note">₹25,00,000 virtual starting capital • Offline • Fictional city and prices</div><div class="note">Audio controls are in Settings</div></div></div>
 <script>
 'use strict';const $=s=>document.getElementById(s), cv=$('world'),screen=cv.getContext('2d',{alpha:false}),mc=$('mini').getContext('2d');
 let ctx=screen;
@@ -379,7 +459,11 @@ function monthLabel(month){
 }
 function updateClock(){
   const label=monthLabel(state.month);
-  if($('month').textContent!==label)$('month').textContent=label;
+  if($('month').textContent!==label){
+    $('month').textContent=label;
+    $('compactMonth').textContent='Y'+(Math.floor((state.month-1)/12)+1)+' · M'+((state.month-1)%12+1);
+    $('calendar').setAttribute('aria-label',label);
+  }
   const seconds=Math.ceil((MONTH_MS-state.monthElapsed)/1000);
   const countdown=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
   if($('countdown').textContent!==countdown)$('countdown').textContent=countdown;
@@ -443,9 +527,35 @@ function celebrate(earned,withSound=true){
   if(withSound)playCue('achievement');
 }
 const counters=new Map();
+const compactFormatter=new Intl.NumberFormat('en-IN',{maximumFractionDigits:2});
+function compactMoney(amount){
+  const magnitude=Math.abs(amount);
+  const sign=amount<0?'−':'';
+  if(magnitude>=1e7)return sign+'₹'+compactFormatter.format(magnitude/1e7)+'Cr';
+  if(magnitude>=1e5)return sign+'₹'+compactFormatter.format(magnitude/1e5)+'L';
+  if(magnitude>=1e3)return sign+'₹'+compactFormatter.format(magnitude/1e3)+'K';
+  return fmt(amount);
+}
+function paintBalance(id,amount){
+  const exact=$(id),compact=$(id+'Compact');
+  const text=fmt(amount),small=compactMoney(amount);
+  if(exact.textContent!==text)exact.textContent=text;
+  if(compact.textContent!==small)compact.textContent=small;
+}
+function showBalances(){
+  if(!started||!ownsSession)return;
+  open(`<h2>Balances</h2><div class="data">${field('Cash',fmt(state.cash))}
+    ${field('Net worth',fmt(worth()))}</div><div class="actions">${action('openFinance','Open Finance',false,true)}</div>`);
+  $('openFinance').onclick=showFinance;
+}
+$('cashDetail').onclick=showBalances;
+$('worthDetail').onclick=showBalances;
 function counter(id,amount){
   const current=counters.get(id);
-  if(!current||!started){counters.set(id,{shown:amount,amount});$(id).textContent=fmt(amount);return}
+  if(!current||current.amount!==amount){
+    $(id+'Detail').setAttribute('aria-label',(id==='cash'?'Cash ':'Net worth ')+fmt(amount)+'. Show exact balances');
+  }
+  if(!current||!started){counters.set(id,{shown:amount,amount});paintBalance(id,amount);return}
   if(current.amount===amount)return;
   const direction=$(id+'Direction');
   const up=amount>current.amount;
@@ -462,8 +572,7 @@ function animateCounters(now){
     entry.since??=now;
     const t=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,(now-entry.since)/460);
     entry.shown=t===1?entry.amount:entry.from+(entry.amount-entry.from)*(1-Math.pow(1-t,3));
-    const text=fmt(entry.shown);
-    if($(id).textContent!==text)$(id).textContent=text;
+    paintBalance(id,entry.shown);
   }
 }
 function value(l){return Math.round(l.price+(l.built?l.build*1.28:l.finish?l.build*.8:0))}
@@ -966,6 +1075,7 @@ function resetInput(){
   keys={};
   joy={x:0,y:0};
   joyId=null;
+  $('joy').classList.remove('engaged');
   $('knob').style.transform='';
   clearRoute();
   player.walk=0;
@@ -1034,9 +1144,10 @@ function buildMinimap(){
     }
   }
 }
-let mapVisible=true;
+const mobileHud=window.matchMedia?.('(pointer:coarse),(max-width:750px),(orientation:landscape) and (max-height:520px)');
+let mapVisible=!mobileHud?.matches,missionVisible=false,immersive=false;
 function mini(){
-  if(!mapVisible)return;
+  if(!mapVisible||immersive)return;
   const x=Math.round(miniX(player.x)),y=Math.round(miniY(player.y));
   if(!miniDirty&&miniMarker?.x===x&&miniMarker?.y===y)return;
   if(miniDirty){buildMinimap();miniDirty=false}
@@ -1049,14 +1160,46 @@ function mini(){
   mc.stroke();
   miniMarker={x,y};
 }
+function setMapVisible(visible){
+  mapVisible=visible;
+  $('minibox').classList.toggle('minimized',!visible);
+  $('mapToggle').setAttribute('aria-expanded',String(visible));
+  $('mapToggle').setAttribute('aria-label',visible?'Hide minimap':'Show minimap');
+  if(visible){miniMarker=null;mini()}
+}
+function setMissionVisible(visible){
+  missionVisible=visible;
+  $('mission').classList.toggle('mission-open',visible);
+  $('missionToggle').setAttribute('aria-expanded',String(visible));
+  $('missionToggle').setAttribute('aria-label',visible?'Hide current mission':'Show current mission');
+}
+function setImmersive(enabled){
+  immersive=enabled;
+  document.body.classList.toggle('immersive',enabled);
+  const brand=$('compactBrand');
+  brand.setAttribute('aria-pressed',String(enabled));
+  brand.setAttribute('aria-label',enabled?'Start Deal: restore interface':'Start Deal: enter immersive mode');
+  if(!enabled&&mapVisible){miniMarker=null;mini()}
+}
 $('mapToggle').onclick=()=>{
-  mapVisible=!mapVisible;
-  $('minibox').classList.toggle('minimized',!mapVisible);
-  $('mapToggle').setAttribute('aria-expanded',String(mapVisible));
-  $('mapToggle').setAttribute('aria-label',mapVisible?'Hide minimap':'Show minimap');
-  $('mapToggle').classList.toggle('secondary',!mapVisible);
-  if(mapVisible){miniMarker=null;mini()}
+  if(!started)return;
+  const next=!mapVisible;
+  if(next&&mobileHud?.matches)setMissionVisible(false);
+  setMapVisible(next);
 };
+$('missionToggle').onclick=()=>{
+  if(!started)return;
+  const next=!missionVisible;
+  if(next)setMapVisible(false);
+  setMissionVisible(next);
+};
+$('compactBrand').onclick=()=>{if(started&&!dialogOpen)setImmersive(!immersive)};
+function resetOptionalPanels(){
+  setMissionVisible(false);
+  setMapVisible(!mobileHud?.matches);
+}
+mobileHud?.addEventListener?.('change',resetOptionalPanels);
+resetOptionalPanels();
 let last=null,worldTime=0;
 function loop(ms){
   if(document.hidden){last=null;requestAnimationFrame(loop);return}
@@ -1284,6 +1427,7 @@ function showSettings(){
       <label><input id="audioAmbient" type="checkbox" ${audioPrefs.ambient?'checked':''}> Ambient city sounds</label>
       <label><input id="audioMute" type="checkbox" ${audioPrefs.muted?'checked':''}> Mute all</label>
       </fieldset>
+      ${action('immersiveMode',immersive?'Exit immersive mode':'Enter immersive mode',false,true)}
       ${fullscreenAvailable?action('screenMode',activeFullscreen()?'Exit full screen':'Enter full screen',false,true):''}
       ${action('resume','Resume game')}${action('saveExit','Save & return to title',false,true)}
     </div>`);
@@ -1306,6 +1450,11 @@ function showSettings(){
     $('screenMode').setAttribute('aria-pressed',String(Boolean(activeFullscreen())));
     $('screenMode').onclick=toggleFullscreen;
   }
+  $('immersiveMode').onclick=()=>{
+    setImmersive(!immersive);
+    close();
+    $('compactBrand').focus({preventScroll:true});
+  };
   $('resume').onclick=close;
   $('saveExit').onclick=()=>{if(save())leaveSession()};
 }
@@ -1337,7 +1486,7 @@ cv.addEventListener('pointerdown',e=>{
 let joyId=null;
 function joyMove(e){
   const r=$('joy').getBoundingClientRect();
-  const radius=Math.max(16,(r.width-42)/2);
+  const radius=Math.max(16,(r.width-$('knob').offsetWidth)/2);
   const x=(e.clientX-r.left-r.width/2)/radius,y=(e.clientY-r.top-r.height/2)/radius;
   const length=Math.hypot(x,y),deadZone=.16;
   const amount=Math.min(1,Math.max(0,(length-deadZone)/(1-deadZone)));
@@ -1347,6 +1496,7 @@ function joyMove(e){
 $('joy').addEventListener('pointerdown',e=>{
   if(!started||dialogOpen||joyId!==null)return;
   joyId=e.pointerId;
+  $('joy').classList.add('engaged');
   $('joy').setPointerCapture?.(e.pointerId);
   joyMove(e);
 });
@@ -1355,6 +1505,7 @@ for(const event of ['pointerup','pointercancel','lostpointercapture']){
   $('joy').addEventListener(event,e=>{
     if(e.pointerId!==joyId)return;
     joyId=null;
+    $('joy').classList.remove('engaged');
     joy={x:0,y:0};
     $('knob').style.transform='';
   });

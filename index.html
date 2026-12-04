@@ -321,12 +321,22 @@ button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
   }
 }
 @media (prefers-reduced-motion:reduce){#joy{transition:none}}
+.entry-actions{display:grid;gap:6px}
+#start .entry-actions button{width:100%;margin:0;padding:10px 14px;min-height:44px;font-size:14px}
+#playerName{overflow-wrap:anywhere;color:var(--soft-grey)}
+#googleLogin{background:var(--white);color:var(--charcoal)}
+#googleLogin span{color:var(--brand-red);font-weight:900;margin-right:6px}
+#start>div{max-height:100%;overflow:auto}
+#saveConflict{display:grid;gap:6px}
+#start #saveConflict button{margin:0;font-size:13px;padding:9px 13px}
+.cloud-status{grid-column:1/-1;justify-self:end;border-radius:7px;padding:3px 6px;background:var(--panel);
+  color:var(--soft-grey);font-size:10px;line-height:1.1;white-space:nowrap;pointer-events:none}
 </style></head><body><canvas id="world" aria-label="Walkable isometric city"></canvas><div id="hud"><div id="hudBar" class="glass"><button id="compactBrand" type="button" aria-pressed="false" aria-label="Start Deal immersive mode">SD</button><div id="brand" class="glass"><b class="brand-wordmark">START DEAL</b><h1>REAL ESTATE WORLD</h1><small>PALM BAY • KERALA</small></div><div id="stats" class="glass"><div><span>CASH</span><strong id="cash"></strong><strong class="compact-amount" id="cashCompact" aria-hidden="true"></strong><button type="button" class="balance-detail" id="cashDetail" aria-haspopup="dialog" aria-label="Show exact cash"></button><i id="cashDirection" class="balance-direction" aria-hidden="true"></i></div><div class="worth"><span>NET WORTH</span><strong id="worth"></strong><strong class="compact-amount" id="worthCompact" aria-hidden="true"></strong><button type="button" class="balance-detail" id="worthDetail" aria-haspopup="dialog" aria-label="Show exact net worth"></button><i id="worthDirection" class="balance-direction" aria-hidden="true"></i></div></div><div id="calendar" class="glass" role="group"><div class="calendar-readout"><span id="month"></span><span id="compactMonth" aria-hidden="true"></span><time id="countdown" aria-label="Time remaining this month">1:00</time></div><div id="monthProgress" role="progressbar" aria-label="Month elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div></div><div id="mission" class="glass"><b>◈ YOUR MISSION</b><h3 id="missionTitle"></h3><p id="missionText"></p><div id="progress"><i></i></div></div><nav id="tools" aria-label="Game controls">
 <button id="portfolio" type="button" title="Financial dashboard" aria-label="Financial dashboard"><span class="tool-icon" aria-hidden="true">₹</span><span class="tool-label">Finance</span></button>
 <button id="mapToggle" type="button" title="Map" aria-controls="minibox" aria-expanded="false" aria-label="Show minimap"><span class="tool-icon" aria-hidden="true">⌖</span><span class="tool-label">Map</span></button>
 <button id="missionToggle" type="button" title="Mission" aria-controls="mission" aria-expanded="false" aria-label="Show current mission"><span class="tool-icon" aria-hidden="true">◇</span></button>
 <button id="settings" type="button" title="Settings" aria-label="Settings"><span class="tool-icon" aria-hidden="true">⚙</span><span class="tool-label">Settings</span></button>
-</nav><div id="minibox" class="glass"><canvas id="mini" width="180" height="140"></canvas><small>● YOU &nbsp; ◆ PROPERTY</small></div></div><div id="bottom"><div id="hint" class="glass"><kbd>W A S D</kbd> / arrows Walk &nbsp; <kbd>E</kbd> Interact &nbsp; Click ground to move</div></div><div id="joy"><div id="knob"></div></div><button id="touchAction" aria-label="Inspect nearby property" hidden>Inspect</button><div id="notificationDock" aria-label="Game notifications">
+<span id="cloudStatus" class="cloud-status" role="status" hidden></span></nav><div id="minibox" class="glass"><canvas id="mini" width="180" height="140"></canvas><small>● YOU &nbsp; ◆ PROPERTY</small></div></div><div id="bottom"><div id="hint" class="glass"><kbd>W A S D</kbd> / arrows Walk &nbsp; <kbd>E</kbd> Interact &nbsp; Click ground to move</div></div><div id="joy"><div id="knob"></div></div><button id="touchAction" aria-label="Inspect nearby property" hidden>Inspect</button><div id="notificationDock" aria-label="Game notifications">
 <div id="achievement" class="glass" role="status" hidden></div>
 <div id="toast" role="status" hidden></div>
 <aside id="reportNotice" class="glass" aria-label="Latest monthly financial report" hidden>
@@ -334,7 +344,19 @@ button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
   <div class="notice-actions"><button id="viewReport">View report</button><button id="dismissReport" aria-label="Dismiss monthly report">×</button></div>
 </aside>
 <div id="near" class="glass"><div><b id="nearName"></b><small id="nearSub"></small></div><button id="inspect">Inspect [E]</button></div></div>
-<div id="cashEffect" aria-hidden="true" hidden></div><div id="panel"><div id="dialog" class="glass" role="dialog" aria-modal="true" aria-label="Game details" tabindex="-1"><button id="close" aria-label="Close panel">✕</button><div id="contents"></div></div></div><div id="start"><div class="glass"><div class="tag"><b class="brand-wordmark">START DEAL</b><span>VERSION 0.3.3</span></div><h1>REAL ESTATE<br>WORLD</h1><p>Walk the streets of Palm Bay. Find your first plot, inspect its documents, meet the seller and turn it into a real estate empire.</p><button id="play">▶ Enter the city</button><p id="saveStatus" role="status" hidden></p><div class="note">₹25,00,000 virtual starting capital • Offline • Fictional city and prices</div><div class="note">Audio controls are in Settings</div></div></div>
+<div id="cashEffect" aria-hidden="true" hidden></div><div id="panel"><div id="dialog" class="glass" role="dialog" aria-modal="true" aria-label="Game details" tabindex="-1"><button id="close" aria-label="Close panel">✕</button><div id="contents"></div></div></div><div id="start"><div class="glass"><div class="tag"><b class="brand-wordmark">START DEAL</b><span>VERSION 0.4</span></div><h1>REAL ESTATE<br>WORLD</h1><p>Walk the streets of Palm Bay. Find your first plot, inspect its documents, meet the seller and turn it into a real estate empire.</p><div class="entry-actions">
+  <small id="playerName">Guest Mode</small>
+  <button id="googleLogin" type="button"><span aria-hidden="true">G</span> Continue with Google</button>
+  <button id="playAccount" type="button" hidden>Continue on this account</button>
+  <button id="play" type="button" class="secondary">Play as guest</button>
+  <button id="welcomeSignOut" type="button" class="secondary" hidden>Sign out</button>
+</div>
+<p id="saveStatus" role="status" hidden></p>
+<section id="saveConflict" hidden aria-label="Choose saved progress">
+  <p id="conflictSummary"></p>
+  <button id="chooseCloud" type="button">Continue with cloud save</button>
+  <button id="chooseLocal" class="secondary" type="button">Replace cloud with this device’s save</button>
+</section><div class="note">₹25,00,000 virtual starting capital • Fictional city and prices</div><div class="note">Audio controls are in Settings</div></div></div>
 <script>
 'use strict';const $=s=>document.getElementById(s), cv=$('world'),screen=cv.getContext('2d',{alpha:false}),mc=$('mini').getContext('2d');
 let ctx=screen;
@@ -372,23 +394,318 @@ function newGame(){
   return {cash:2500000,month:1,lots:lots0.map(x=>({...x,owned:false,checked:false,built:false,finish:0,rented:false})),
           actions:{inspect:0,buy:0,build:0,rent:0},monthElapsed:0};
 }
+const ledgerFields=['previousCash','cash','rent','expenses','verification','saleFees','investment','saleProceeds',
+  'operatingResult','cashChange','appreciation','developmentAdjustment','propertyValue','previousWorth','worth','worthChange','completed'];
+const openingFields=['cash','worth','verification','saleFees','investment','saleProceeds','developmentAdjustment'];
+function numericFields(source,fields){
+  if(!source||!fields.every(key=>Number.isFinite(source[key])))throw Error('Invalid save');
+  return Object.fromEntries(fields.map(key=>[key,source[key]]));
+}
+function decodeGame(data){
+  if(!Number.isFinite(data?.cash)||!Number.isSafeInteger(data.month)||data.month<1||
+     !Array.isArray(data.lots)||data.lots.length!==lots0.length||!data.actions)throw Error('Invalid save');
+  const game={
+    cash:data.cash,month:data.month,
+    monthElapsed:Number.isFinite(data.monthElapsed)?Math.max(0,Math.min(MONTH_MS-1,data.monthElapsed)):0,
+    actions:numericFields(data.actions,Object.keys(newGame().actions)),
+    // Plot names, descriptions and coordinates come only from the game's trusted map.
+    lots:lots0.map((plot,i)=>{
+      const saved=data.lots[i];
+      const {price,finish}=numericFields(saved,['price','finish']);
+      if(saved.id!==plot.id||!Number.isSafeInteger(finish)||finish<0||price<100000)throw Error('Invalid save');
+      return {...plot,price,finish,owned:saved.owned===true,checked:saved.checked===true,
+        built:saved.built===true,rented:saved.rented===true};
+    })
+  };
+  if(data.finance){
+    if(!Array.isArray(data.finance.history)||!Array.isArray(data.finance.achievements))throw Error('Invalid save');
+    game.finance={
+      opening:numericFields(data.finance.opening,openingFields),
+      achievements:data.finance.achievements.filter(value=>[5000000,10000000,50000000,100000000].includes(value)),
+      history:data.finance.history.map(row=>{
+        if(!Number.isSafeInteger(row?.month)||row.month<1||row.month>=game.month)throw Error('Invalid save');
+        const growthPercent=row.growthPercent;
+        if(growthPercent!==null&&!Number.isFinite(growthPercent))throw Error('Invalid save');
+        return {month:row.month,...numericFields(row,ledgerFields),growthPercent};
+      })
+    };
+  }
+  return initFinance(game);
+}
 function readGame(){
   const raw=localStorage.getItem(SAVE_KEY);
-  if(raw===null)return initFinance(newGame());
-  const data=JSON.parse(raw);
-  if(!Number.isFinite(data?.cash)||!Number.isInteger(data.month)||data.month<1||
-     data.lots?.length!==lots0.length||!data.actions)throw new Error('Invalid save');
-  data.monthElapsed=Number.isFinite(data.monthElapsed)?Math.max(0,Math.min(MONTH_MS-1,data.monthElapsed)):0;
-  return initFinance(data);
+  return raw===null?initFinance(newGame()):decodeGame(JSON.parse(raw));
 }
+const CLOUD_SCHEMA=1;
+const SUPABASE_URL='https://ctwjextosdifgjfhegui.supabase.co';
+const SUPABASE_KEY='sb_publishable_GPNKCxLpUxga6bkh_YRTNQ_viKL9Uq0';
+const CLOUD_FIELDS='game_state,schema_version,updated_at';
+const CLOUD_PERIOD=20_000;
+let cloudClient,cloudClientPromise,playerAccount,cloudPlay,conflictOffer;
+let sessionGeneration=0;
+let accountStatus='';
+const accountKey=id=>SAVE_KEY+':account:'+id;
+const online=()=>navigator.onLine!==false;
+
+function loadAccountClient(){
+  if(!cloudClientPromise){
+    cloudClientPromise=import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/+esm')
+      .then(async ({createClient})=>{
+        cloudClient=createClient(SUPABASE_URL,SUPABASE_KEY,{
+          auth:{flowType:'pkce',persistSession:true,autoRefreshToken:true,detectSessionInUrl:true}
+        });
+        cloudClient.auth.onAuthStateChange((_event,session)=>setPlayerAccount(session?.user??null));
+        const callback=new URL(location.href);
+        if(callback.searchParams.has('code')||callback.searchParams.has('error')||callback.hash.includes('error=')){
+          const {data,error}=await cloudClient.auth.getSession();
+          if(error||!data?.session)showSaveStatus('Google sign-in could not finish. You can try again or play as a guest.');
+        }
+        return cloudClient;
+      }).catch(error=>{cloudClientPromise=null;throw error});
+  }
+  return cloudClientPromise;
+}
+function setPlayerAccount(user){
+  if(cloudPlay&&user?.id!==cloudPlay.id){
+    if(ownsSession)save();
+    leaveSession();
+  }
+  if(playerAccount?.id!==user?.id)clearConflict();
+  playerAccount=user;
+  const name=user?.user_metadata?.full_name||user?.email||'Google player';
+  $('playerName').textContent=user?String(name).slice(0,120):'Guest Mode';
+  $('playAccount').hidden=!user;
+  $('welcomeSignOut').hidden=!user;
+  $('googleLogin').hidden=Boolean(user);
+  renderCloudStatus();
+}
+function renderCloudStatus(status=accountStatus){
+  accountStatus=status;
+  const indicator=$('cloudStatus');
+  indicator.textContent=status;
+  indicator.hidden=!cloudPlay||!status;
+  const detail=$('profileCloudStatus');
+  if(detail)detail.textContent=cloudPlay?(status||'Ready to sync'):'Guest save · This browser';
+}
+function clearConflict(){
+  conflictOffer=null;
+  $('saveConflict').hidden=true;
+}
+async function signInGoogle(){
+  if(playerAccount)return;
+  const button=$('googleLogin');
+  button.disabled=true;
+  if(started)toast('Opening Google sign-in…');
+  else showSaveStatus('Opening Google sign-in…');
+  try{
+    if(ownsSession&&!save())return;
+    const api=await loadAccountClient();
+    const redirectTo=new URL('/',location.href).href;
+    const {error}=await api.auth.signInWithOAuth({provider:'google',options:{redirectTo}});
+    if(error)throw error;
+  }catch{
+    const message='Google sign-in could not start. Check your connection and try again.';
+    if(started)toast(message);
+    else showSaveStatus(message);
+  }finally{button.disabled=false}
+}
+async function signOutPlayer(){
+  if(!playerAccount||!cloudClient)return;
+  if(ownsSession&&!save())return;
+  if(cloudPlay)await syncCloud(cloudPlay);
+  leaveSession();
+  try{
+    const {error}=await cloudClient.auth.signOut({scope:'local'});
+    if(error)throw error;
+    setPlayerAccount(null);
+    showSaveStatus('Signed out. Saved progress was kept.');
+  }catch{
+    showSaveStatus('Sign-out could not finish. Try again when connected.');
+  }
+}
+
+function cacheCloud(context){
+  localStorage.setItem(accountKey(context.id),JSON.stringify(context.record));
+}
+function readAccountCache(id){
+  const raw=localStorage.getItem(accountKey(id));
+  if(!raw)return null;
+  const record=JSON.parse(raw);
+  record.game=decodeGame(record.game);
+  if(typeof record.dirty!=='boolean'||(record.basis!==null&&typeof record.basis!=='string')||
+     (record.pending!==null&&typeof record.pending!=='string'))throw Error('Invalid account cache');
+  return record;
+}
+function checkCloudRow(row){
+  if(row===null)return null;
+  if(row.schema_version!==CLOUD_SCHEMA||typeof row.updated_at!=='string'||!Number.isFinite(Date.parse(row.updated_at))){
+    throw Error('Incompatible cloud save');
+  }
+  return {game:decodeGame(row.game_state),basis:row.updated_at,writeId:row.game_state._cloudWriteId};
+}
+function saveQuery(context){
+  return context.api.from('player_saves');
+}
+async function readCloud(context){
+  const {data,error}=await saveQuery(context).select(CLOUD_FIELDS).eq('user_id',context.id)
+    .abortSignal(AbortSignal.timeout(10000)).maybeSingle();
+  if(error)throw error;
+  return checkCloudRow(data);
+}
+function showCloudConflict(context,remote){
+  conflictOffer={id:context.id,basis:remote?.basis??null};
+  $('conflictSummary').textContent='This browser: '+monthLabel(context.record.game.month)+' · '+fmt(context.record.game.cash)+
+    (remote?' cash. Cloud: '+monthLabel(remote.game.month)+' · '+fmt(remote.game.cash)+' cash.':' cash. The previous cloud save is missing.');
+  $('chooseCloud').hidden=!remote;
+  $('saveConflict').hidden=false;
+  showSaveStatus('Both saves were kept. Choose which progress to continue.');
+}
+function hasGuestProgress(game){
+  return game.month>1||game.monthElapsed>0||game.cash!==2500000||Object.values(game.actions).some(Boolean);
+}
+async function prepareCloud(context,resolution){
+  const local=readAccountCache(context.id);
+  context.record=local;
+  let remote;
+  try{remote=await readCloud(context)}catch(error){
+    if(error.message==='Incompatible cloud save'||error.message==='Invalid save')throw error;
+    if(!local||resolution)throw Error('Connect to the internet to load this account. You can still play as a guest.');
+    renderCloudStatus(online()?'Sync Failed':'Offline');
+    return local.game;
+  }
+  if(!sameCloudSession(context))return null;
+  const revision=remote?.basis??null;
+  if(local?.dirty&&local.basis!==revision&&(!local.pending||remote?.writeId!==local.pending)){
+    const canResolve=resolution&&conflictOffer?.id===context.id&&conflictOffer.basis===revision;
+    if(!canResolve){showCloudConflict(context,remote);return null}
+    if(resolution==='local'){
+      context.record={...local,basis:revision,pending:null};
+      cacheCloud(context);
+      return local.game;
+    }
+  }else if(local?.dirty){
+    context.record={...local,basis:revision,pending:null};
+    cacheCloud(context);
+    return local.game;
+  }
+  if(remote){
+    context.record={game:remote.game,basis:revision,pending:null,dirty:false};
+  }else{
+    let game=local?.game??initFinance(newGame());
+    if(!local){
+      let guest;
+      try{guest=readGame()}catch{/* The unchanged guest slot remains available. */}
+      if(guest&&hasGuestProgress(guest)&&confirm('Copy the progress from Guest Mode into this Google account? Your guest save will stay on this device.')){
+        game=guest;
+      }
+    }
+    context.record={game,basis:null,pending:null,dirty:true};
+  }
+  cacheCloud(context);
+  renderCloudStatus(context.record.dirty?'Saving':'Saved to Cloud');
+  return context.record.game;
+}
+function sameCloudSession(context){
+  return cloudPlay===context&&playerAccount?.id===context.id;
+}
+function scheduleCloud(context,urgent=false,delay=null){
+  if(!sameCloudSession(context)||!ownsSession||!context.record.dirty)return;
+  if(delay===null&&urgent&&context.retrying)return;
+  if(!online()){
+    renderCloudStatus('Offline');
+    return;
+  }
+  if(context.inFlight)return;
+  if(context.timer!==null&&!urgent&&delay===null)return;
+  clearTimeout(context.timer);
+  context.timer=setTimeout(()=>{
+    context.timer=null;
+    void syncCloud(context);
+  },delay??(urgent?750:CLOUD_PERIOD));
+
+}
+async function syncCloud(context){
+  if(!sameCloudSession(context)||!ownsSession||!context.record.dirty)return;
+  if(context.inFlight)return context.inFlight;
+  if(!online()){renderCloudStatus('Offline');return}
+  clearTimeout(context.timer);
+  context.timer=null;
+  context.inFlight=Promise.resolve().then(async()=>{
+    try{
+      if(context.record.pending){
+        // A timed-out write may have reached the database. Read back its ID first.
+        const observed=await readCloud(context);
+        if(!sameCloudSession(context)||!ownsSession)return;
+        if(observed?.writeId===context.record.pending)context.record.basis=observed.basis;
+        else if((observed?.basis??null)!==context.record.basis){
+          leaveSession();
+          showCloudConflict(context,observed);
+          return;
+        }
+      }
+      if(!sameCloudSession(context)||!ownsSession)return;
+      const basis=context.record.basis;
+      const writeId=crypto.randomUUID();
+      const stateAtWrite=JSON.stringify(context.record.game);
+      const payload={game_state:{...JSON.parse(stateAtWrite),_cloudWriteId:writeId},schema_version:CLOUD_SCHEMA,
+        updated_at:new Date(Math.max(Date.now(),basis?Date.parse(basis)+1:0)).toISOString()};
+      context.record.pending=writeId;
+      cacheCloud(context);
+      renderCloudStatus('Saving');
+      const query=basis===null
+        ?saveQuery(context).upsert({user_id:context.id,...payload},{onConflict:'user_id',ignoreDuplicates:true})
+        :saveQuery(context).update(payload).eq('user_id',context.id).eq('updated_at',basis);
+      const {data,error}=await query.select(CLOUD_FIELDS).abortSignal(AbortSignal.timeout(10000)).maybeSingle();
+      if(!sameCloudSession(context)||!ownsSession)return;
+      if(error&&error.code!=='23505')throw error;
+      if(!data){
+        const remote=await readCloud(context);
+        if(!sameCloudSession(context)||!ownsSession)return;
+        leaveSession();
+        showCloudConflict(context,remote);
+        return;
+      }
+      const saved=checkCloudRow(data);
+      context.record.basis=saved.basis;
+      context.record.pending=null;
+      context.record.dirty=JSON.stringify(context.record.game)!==stateAtWrite;
+      cacheCloud(context);
+      context.retrying=false;
+      renderCloudStatus('Saved to Cloud');
+    }catch{
+      if(sameCloudSession(context)&&ownsSession){
+        context.retrying=true;
+        renderCloudStatus(online()?'Sync Failed':'Offline');
+      }
+    }finally{
+      context.inFlight=null;
+      if(sameCloudSession(context)&&ownsSession&&context.record.dirty){
+        scheduleCloud(context,false,context.retrying?30000:CLOUD_PERIOD);
+      }
+    }
+  });
+  return context.inFlight;
+}
+
 let state;
 try{state=readGame()}catch{state=initFinance(newGame())}
 let ownsSession=false,releaseSession=null,entering=false,clockSample=null,lastCheckpoint=0,lastClockPercent=-1;
 let gameplayFocused=true;
-function save(){
+function save(urgent=false){
   if(!ownsSession)return false;
   try{
-    localStorage.setItem(SAVE_KEY,JSON.stringify(state));
+    const payload=JSON.stringify(state);
+    if(cloudPlay){
+      if(cloudPlay.serialized!==payload){
+        cloudPlay.record.game=state;
+        cloudPlay.record.dirty=true;
+        cacheCloud(cloudPlay);
+        cloudPlay.serialized=payload;
+      }
+      if(cloudPlay.record.dirty)scheduleCloud(cloudPlay,urgent);
+    }else{
+      localStorage.setItem(SAVE_KEY,payload);
+    }
     lastCheckpoint=state.monthElapsed;
     return true;
   }catch{
@@ -402,6 +719,10 @@ function showSaveStatus(message){
   $('saveStatus').hidden=!message;
 }
 function leaveSession(){
+  sessionGeneration++;
+  if(cloudPlay)clearTimeout(cloudPlay.timer);
+  cloudPlay=null;
+  renderCloudStatus('');
   ownsSession=false;
   hideReportNotice();
   $('achievement').hidden=true;
@@ -416,25 +737,40 @@ function leaveSession(){
   releaseSession?.();
   releaseSession=null;
 }
-async function enterCity(){
+async function enterCity(mode='guest',resolution=null){
   if(entering||ownsSession)return;
+  const user=mode==='account'?playerAccount:null;
+  if(mode==='account'&&(!user||!cloudClient))return;
   if(!navigator.locks?.request){
     showSaveStatus('Open the game over HTTPS in a current browser to protect your save across tabs.');
     return;
   }
+  const generation=++sessionGeneration;
+  const context=user?{id:user.id,api:cloudClient,record:null,serialized:null,timer:null,inFlight:null,retrying:false}:null;
   entering=true;
-  $('play').disabled=true;
+  for(const id of ['play','playAccount','chooseLocal','chooseCloud'])$(id).disabled=true;
   showSaveStatus('Opening your game…');
   try{
-    await navigator.locks.request(SAVE_KEY,{mode:'exclusive',ifAvailable:true},async lock=>{
+    await navigator.locks.request(context?accountKey(context.id):SAVE_KEY,{mode:'exclusive',ifAvailable:true},async lock=>{
+      if(generation!==sessionGeneration)return;
       if(!lock){
-        showSaveStatus('Your game is open in another tab. Close it there, then try again.');
+        showSaveStatus('This save is open in another tab. Close it there, then try again.');
         return;
       }
-      try{state=readGame()}catch{
-        showSaveStatus('Your saved game could not be read. The stored progress was kept.');
-        return;
+      cloudPlay=context;
+      let loaded;
+      try{loaded=context?await prepareCloud(context,resolution):readGame()}catch(error){
+        if(generation!==sessionGeneration)return;
+        const message=error.message.startsWith('Connect to')?error.message:'Your saved game could not be loaded. The stored progress was kept.';
+        showSaveStatus(message);
       }
+      if(generation!==sessionGeneration)return;
+      if(!loaded){cloudPlay=null;renderCloudStatus('');return}
+      state=loaded;
+      if(context)context.serialized=JSON.stringify(state);
+      clearConflict();
+      player.x=cam.x=7.7;
+      player.y=cam.y=8.8;
       const untilExit=new Promise(resolve=>{releaseSession=resolve});
       ownsSession=true;
       started=true;
@@ -448,10 +784,13 @@ async function enterCity(){
       await untilExit;
     });
   }catch{
-    showSaveStatus('The browser could not open a protected game session. Try reloading this page.');
+    if(generation===sessionGeneration){
+      if(context===cloudPlay)leaveSession();
+      showSaveStatus('The browser could not open a protected game session. Try reloading this page.');
+    }
   }finally{
     entering=false;
-    $('play').disabled=false;
+    for(const id of ['play','playAccount','chooseLocal','chooseCloud'])$(id).disabled=false;
   }
 }
 function monthLabel(month){
@@ -743,7 +1082,7 @@ function showCashEffect(amount,label){
   clearTimeout(cashEffectTimer);
   cashEffectTimer=setTimeout(()=>effect.hidden=true,1250);
 }
-function updateHUD(persist=true){ miniDirty=true;collisionBoxes=null;showNear(); counter('cash',state.cash);counter('worth',worth());updateClock();let a=state.actions,m=!a.inspect?['Explore the city','Walk to a property sign and inspect the site.',15]:!a.buy?['Your first deal','Check the documents and buy a plot.',30]:!a.build?['Become a developer','Start construction on your own plot.',50]:!a.rent?['Earn passive income','Finish construction and rent your first house.',70]:worth()<10000000?['Build your empire','Grow your net worth to ₹1 crore.',Math.min(99,75+worth()/10000000*24)]:['Tycoon achieved!','Keep developing Palm Bay.',100];$('missionTitle').textContent=m[0];$('missionText').textContent=m[1];$('progress').firstElementChild.style.width=m[2]+'%';const earned=ownsSession?unlockMilestones():[];if(persist&&save())celebrate(earned);return earned}
+function updateHUD(persist=true){ miniDirty=true;collisionBoxes=null;showNear(); counter('cash',state.cash);counter('worth',worth());updateClock();let a=state.actions,m=!a.inspect?['Explore the city','Walk to a property sign and inspect the site.',15]:!a.buy?['Your first deal','Check the documents and buy a plot.',30]:!a.build?['Become a developer','Start construction on your own plot.',50]:!a.rent?['Earn passive income','Finish construction and rent your first house.',70]:worth()<10000000?['Build your empire','Grow your net worth to ₹1 crore.',Math.min(99,75+worth()/10000000*24)]:['Tycoon achieved!','Keep developing Palm Bay.',100];$('missionTitle').textContent=m[0];$('missionText').textContent=m[1];$('progress').firstElementChild.style.width=m[2]+'%';const earned=ownsSession?unlockMilestones():[];if(persist&&save(true))celebrate(earned);return earned}
 function resize(){
   W=cv.clientWidth||innerWidth;
   H=cv.clientHeight||innerHeight;
@@ -1284,7 +1623,7 @@ function settleMonth(){
   state.finance.opening=openingBalances(state);
   const earned=updateHUD(false);
   // One atomic save commits the period, next countdown and the updated balance.
-  if(!save())return;
+  if(!save(true))return;
   announceReport(report);
   celebrate(earned,false);
   if(rent)showCashEffect(rent,'Rental income');
@@ -1402,8 +1741,18 @@ function showFinance(){
     $('historyPeriod').onchange=e=>{if(e.target.value)showReport(Number(e.target.value))};
   }
   $('resume').onclick=close;
-  $('restart').onclick=()=>{
-    if(!confirm('Reset all progress?'))return;
+  $('restart').onclick=async()=>{
+    if(!confirm(cloudPlay?'Reset this account’s progress? Your guest save will be kept.':'Reset guest progress on this device?'))return;
+    if(cloudPlay){
+      const context=cloudPlay;
+      state=initFinance(newGame());
+      if(!save(true))return;
+      await syncCloud(context);
+      if(cloudPlay!==context)return;
+      leaveSession();
+      showSaveStatus('Account reset saved on this device.');
+      return;
+    }
     try{localStorage.removeItem(SAVE_KEY)}catch{toast('The save could not be reset.');return}
     leaveSession();
     location.reload();
@@ -1411,7 +1760,26 @@ function showFinance(){
 }
 $('inspect').onclick=inspect;
 $('touchAction').onclick=inspect;
-$('play').onclick=enterCity;
+$('play').onclick=()=>enterCity();
+$('playAccount').onclick=()=>enterCity('account');
+$('chooseCloud').onclick=()=>enterCity('account','cloud');
+$('chooseLocal').onclick=()=>enterCity('account','local');
+$('googleLogin').onclick=signInGoogle;
+$('welcomeSignOut').onclick=signOutPlayer;
+function showPlayerProfile(){
+  if(!started)return;
+  open(`<h2>Player profile</h2><p id="profileName"></p><p id="profileCloudStatus" role="status"></p>
+    <div class="actions">${!playerAccount?action('profileGoogle','Continue with Google'):action('profileSignOut','Sign out',false,true)}
+    ${cloudPlay?action('retryCloud','Sync now',false,true):''}
+    ${action('backToSettings','Back to Settings',false,true)}</div>`);
+  $('profileName').textContent=playerAccount?String(playerAccount.user_metadata?.full_name||
+    playerAccount.email||'Google player').slice(0,120):'Guest Mode';
+  if(!playerAccount)$('profileGoogle').onclick=signInGoogle;
+  else $('profileSignOut').onclick=signOutPlayer;
+  if(cloudPlay)$('retryCloud').onclick=()=>syncCloud(cloudPlay);
+  $('backToSettings').onclick=showSettings;
+  renderCloudStatus();
+}
 function showSettings(){
   if(!started||!ownsSession)return;
   open(`<div class="eyebrow">GAME MENU</div><h2>Settings</h2>
@@ -1427,6 +1795,7 @@ function showSettings(){
       <label><input id="audioAmbient" type="checkbox" ${audioPrefs.ambient?'checked':''}> Ambient city sounds</label>
       <label><input id="audioMute" type="checkbox" ${audioPrefs.muted?'checked':''}> Mute all</label>
       </fieldset>
+      ${action('profile','Player profile',false,true)}
       ${action('immersiveMode',immersive?'Exit immersive mode':'Enter immersive mode',false,true)}
       ${fullscreenAvailable?action('screenMode',activeFullscreen()?'Exit full screen':'Enter full screen',false,true):''}
       ${action('resume','Resume game')}${action('saveExit','Save & return to title',false,true)}
@@ -1450,13 +1819,22 @@ function showSettings(){
     $('screenMode').setAttribute('aria-pressed',String(Boolean(activeFullscreen())));
     $('screenMode').onclick=toggleFullscreen;
   }
+  $('profile').onclick=showPlayerProfile;
   $('immersiveMode').onclick=()=>{
     setImmersive(!immersive);
     close();
     $('compactBrand').focus({preventScroll:true});
   };
   $('resume').onclick=close;
-  $('saveExit').onclick=()=>{if(save())leaveSession()};
+  $('saveExit').onclick=async()=>{
+    if(!save())return;
+    const context=cloudPlay;
+    if(context)await syncCloud(context);
+    if(context&&cloudPlay!==context)return;
+    const pending=context?.record.dirty;
+    leaveSession();
+    if(pending)showSaveStatus('Progress saved on this device. Cloud sync will retry when you return.');
+  };
 }
 $('settings').onclick=showSettings;
 $('portfolio').onclick=showFinance;
@@ -1538,4 +1916,12 @@ if(fullscreenAvailable){
   document.addEventListener('webkitfullscreenchange',fullscreenChanged);
 }
 updateHUD();
+if(online())loadAccountClient().catch(()=>{
+  if(window.location?.search.includes('code='))showSaveStatus('Google sign-in could not finish. Try again when connected.');
+});
+window.addEventListener('online',()=>{
+  if(cloudPlay){cloudPlay.retrying=false;scheduleCloud(cloudPlay,true)}
+  else loadAccountClient().catch(()=>{});
+});
+window.addEventListener('offline',()=>{if(cloudPlay)renderCloudStatus('Offline')});
 </script></body></html>

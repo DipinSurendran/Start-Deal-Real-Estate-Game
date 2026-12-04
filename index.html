@@ -1,9 +1,16 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Start Deal — Real Estate World</title><style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#203c38;color:#fff;font:14px system-ui,sans-serif}button{font:inherit;font-weight:750;cursor:pointer;border:0;border-radius:10px;color:#172a22;background:#d7ef94;padding:12px 16px;touch-action:manipulation}button:disabled{opacity:.4;cursor:not-allowed}button.secondary{background:#344b48;color:white}button.small{padding:9px 12px;font-size:12px}#world{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}.glass{background:rgba(13,31,31,.92);border:1px solid #ffffff24;box-shadow:0 6px 24px #10232255;border-radius:16px;backdrop-filter:blur(8px)}#hud{position:absolute;top:18px;left:18px;right:18px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none;gap:10px}#brand{padding:13px 17px;min-width:200px}#brand b{font-size:10px;letter-spacing:3px;color:#d7ef94}#brand h1{font-size:20px;line-height:1;margin:5px 0}#brand small{color:#a7c6ba}#stats{display:flex;gap:21px;padding:12px 17px}#stats span{display:block;font-size:10px;letter-spacing:1px;color:#a7c6ba}#stats strong{display:block;font-size:19px;margin-top:3px;white-space:nowrap}#cash{color:#d7ef94}#mission{position:absolute;left:18px;top:115px;width:255px;padding:14px;pointer-events:none}#mission b{color:#e6cd84;font-size:10px;letter-spacing:2px}#mission h3{font-size:16px;margin:6px 0}#mission p{color:#d0ded7;margin:4px 0;font-size:12px;line-height:1.5}#progress{height:5px;background:#ffffff21;border-radius:8px;margin-top:10px;overflow:hidden}#progress i{display:block;height:100%;background:#d7ef94;transition:width .4s}#minibox{position:absolute;right:18px;bottom:19px;padding:9px;pointer-events:none}#mini{width:155px;height:122px;display:block;border-radius:8px}#minibox small{display:block;margin:3px 4px 0;font-size:10px;color:#b6d0c3}#bottom{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:95%;white-space:nowrap}#hint{padding:10px 13px;font-size:12px;color:#cfe1d7}kbd{background:#ffffff20;padding:3px 6px;border:1px solid #ffffff30;border-radius:4px;color:white;font:inherit}#tools{position:absolute;right:18px;top:115px;display:grid;gap:7px}#tools button{background:#102b29e8;color:white;border:1px solid #ffffff25;padding:10px;min-width:44px}#near{position:absolute;left:50%;bottom:94px;transform:translateX(-50%);padding:12px 14px;display:none;align-items:center;gap:12px;min-width:230px;justify-content:space-between}#near b{display:block}#near small{color:#bcd1c8}#toast{position:absolute;left:50%;top:100px;transform:translateX(-50%);background:#152c28ee;color:#e8f7d5;border:1px solid #b5e28b66;padding:10px 19px;border-radius:30px;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:80%}#panel{position:absolute;inset:0;background:#0d222688;display:none;align-items:center;justify-content:center;padding:16px;z-index:5}#panel.show{display:flex}#dialog{width:440px;max-height:92vh;overflow:auto;padding:23px;position:relative}#dialog h2{margin:7px 0;font-size:25px}#dialog p{line-height:1.55;color:#c6dbd0}#dialog .eyebrow{font-size:11px;letter-spacing:2px;color:#d7ef94}#dialog .actions{display:grid;gap:8px;margin-top:16px}#dialog .data{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}#dialog .data div{padding:12px;background:#ffffff09;border:1px solid #ffffff12;border-radius:9px}#dialog .data small{display:block;color:#a7c6ba;font-size:11px}#dialog .data b{display:block;margin-top:4px;font-size:17px}#close{position:absolute;right:12px;top:12px;background:#ffffff15;color:white;padding:7px 11px}#joy{display:none;position:absolute;left:22px;bottom:38px;width:106px;height:106px;background:#102c2a99;border:2px solid #ffffff44;border-radius:50%;touch-action:none}#knob{position:absolute;left:30px;top:30px;width:42px;height:42px;border-radius:50%;background:#e6f5c9aa;pointer-events:none}#touchAction{display:none;position:absolute;bottom:37px;right:24px;border-radius:50%;width:64px;height:64px;font-size:11px;z-index:2}#start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,#0c2426d9,#142f2c38);z-index:8;padding:20px}#start>div{max-width:470px;padding:30px}#start h1{font-size:clamp(34px,5vw,60px);line-height:.97;margin:14px 0;letter-spacing:-2px}#start p{color:#d5e4dc;line-height:1.6}#start .tag{color:#d7ef94;letter-spacing:3px;font-size:12px;font-weight:800}#start button{margin-top:10px;font-size:17px;padding:15px 24px}#start .note{font-size:11px;color:#a7c6ba;margin-top:16px}
+:root{
+  --brand-red:#D71920;--white:#FFFFFF;--charcoal:#171B22;--soft-grey:#F1F3F5;
+  --panel:#171b22f2;--panel-raised:#2a303a;--muted:#bfc5ce;--scrim:#0b0e15ae;
+  --shadow:#0b0e1570;--brand-border:#d7192070;--brand-text:#ff8990;
+  --gain:#79e3a5;--loss:#ff929a;
+}
+
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:var(--charcoal);color:var(--white);font:14px system-ui,sans-serif}button{font:inherit;font-weight:750;cursor:pointer;border:0;border-radius:10px;color:var(--white);background:var(--brand-red);padding:12px 16px;touch-action:manipulation}button:disabled{opacity:.4;cursor:not-allowed}button.secondary{background:var(--panel-raised);color:white}button.small{padding:9px 12px;font-size:12px}#world{position:absolute;inset:0;width:100%;height:100%;display:block;cursor:crosshair;touch-action:none}.glass{background:var(--panel);border:1px solid #ffffff24;box-shadow:0 6px 24px var(--shadow);border-radius:16px;backdrop-filter:blur(8px)}#hud{position:absolute;top:18px;left:18px;right:18px;display:flex;align-items:flex-start;justify-content:space-between;pointer-events:none;gap:10px}#brand{padding:13px 17px;min-width:200px}#brand b{font-size:10px;letter-spacing:3px;color:var(--brand-red)}#brand h1{font-size:20px;line-height:1;margin:5px 0}#brand small{color:var(--muted)}#stats{display:flex;gap:21px;padding:12px 17px}#stats span{display:block;font-size:10px;letter-spacing:1px;color:var(--muted)}#stats strong{display:block;font-size:19px;margin-top:3px;white-space:nowrap}#cash{color:var(--brand-red)}#mission{position:absolute;left:18px;top:115px;width:255px;padding:14px;pointer-events:none}#mission b{color:var(--muted);font-size:10px;letter-spacing:2px}#mission h3{font-size:16px;margin:6px 0}#mission p{color:var(--soft-grey);margin:4px 0;font-size:12px;line-height:1.5}#progress{height:5px;background:#ffffff21;border-radius:8px;margin-top:10px;overflow:hidden}#progress i{display:block;height:100%;background:var(--brand-red);transition:width .4s}#minibox{position:absolute;right:18px;bottom:19px;padding:9px;pointer-events:none}#mini{width:155px;height:122px;display:block;border-radius:8px}#minibox small{display:block;margin:3px 4px 0;font-size:10px;color:var(--muted)}#bottom{position:absolute;bottom:20px;left:50%;transform:translateX(-50%);display:flex;align-items:center;gap:8px;max-width:95%;white-space:nowrap}#hint{padding:10px 13px;font-size:12px;color:var(--soft-grey)}kbd{background:#ffffff20;padding:3px 6px;border:1px solid #ffffff30;border-radius:4px;color:white;font:inherit}#tools{position:absolute;right:18px;top:115px;display:grid;gap:7px}#tools button{background:var(--panel);color:white;border:1px solid #ffffff25;padding:10px;min-width:44px}#near{position:absolute;left:50%;bottom:94px;transform:translateX(-50%);padding:12px 14px;display:none;align-items:center;gap:12px;min-width:230px;justify-content:space-between}#near b{display:block}#near small{color:var(--muted)}#toast{position:absolute;left:50%;top:100px;transform:translateX(-50%);background:var(--panel);color:var(--white);border:1px solid var(--brand-border);padding:10px 19px;border-radius:30px;opacity:0;transition:opacity .25s;pointer-events:none;text-align:center;max-width:80%}#panel{position:absolute;inset:0;background:var(--scrim);display:none;align-items:center;justify-content:center;padding:16px;z-index:5}#panel.show{display:flex}#dialog{width:440px;max-height:92vh;overflow:auto;padding:23px;position:relative}#dialog h2{margin:7px 0;font-size:25px}#dialog p{line-height:1.55;color:var(--soft-grey)}#dialog .eyebrow{font-size:11px;letter-spacing:2px;color:var(--brand-red)}#dialog .actions{display:grid;gap:8px;margin-top:16px}#dialog .data{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:13px}#dialog .data div{padding:12px;background:#ffffff09;border:1px solid #ffffff12;border-radius:9px}#dialog .data small{display:block;color:var(--muted);font-size:11px}#dialog .data b{display:block;margin-top:4px;font-size:17px}#close{position:absolute;right:12px;top:12px;background:#ffffff15;color:white;padding:7px 11px}#joy{display:none;position:absolute;left:22px;bottom:38px;width:106px;height:106px;background:var(--panel);border:2px solid #ffffff44;border-radius:50%;touch-action:none}#knob{position:absolute;left:30px;top:30px;width:42px;height:42px;border-radius:50%;background:var(--brand-red);pointer-events:none}#touchAction{display:none;position:absolute;bottom:37px;right:24px;border-radius:50%;width:64px;height:64px;font-size:11px;z-index:2}#start{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;background:linear-gradient(90deg,var(--panel),transparent);z-index:8;padding:20px}#start>div{max-width:470px;padding:30px}#start h1{font-size:clamp(34px,5vw,60px);line-height:.97;margin:14px 0;letter-spacing:-2px}#start p{color:var(--soft-grey);line-height:1.6}#start .tag{color:var(--brand-red);letter-spacing:3px;font-size:12px;font-weight:800}#start button{margin-top:10px;font-size:17px;padding:15px 24px}#start .note{font-size:11px;color:var(--muted);margin-top:16px}
 [hidden]{display:none!important}
 html{overscroll-behavior:none}
 body{--safe-top:env(safe-area-inset-top,0px);--safe-right:env(safe-area-inset-right,0px);--safe-bottom:env(safe-area-inset-bottom,0px);--safe-left:env(safe-area-inset-left,0px)}
-button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
 #dialog{max-width:100%;max-height:calc(100dvh - 32px);overscroll-behavior:contain;touch-action:pan-y pinch-zoom}
 #close{width:44px;height:44px;padding:0}
 #dialog h2{padding-right:40px}
@@ -63,7 +70,102 @@ button:focus-visible{outline:2px solid #fff;outline-offset:2px}
   #dialog{width:min(100%,560px)}
   #start>div{max-height:100%;overflow:auto;touch-action:pan-y}
 }
-</style></head><body><canvas id="world" aria-label="Walkable isometric city"></canvas><div id="hud"><div id="brand" class="glass"><b>START DEAL</b><h1>REAL ESTATE WORLD</h1><small>PALM BAY • KERALA</small></div><div id="stats" class="glass"><div><span>CASH</span><strong id="cash"></strong></div><div class="worth"><span>NET WORTH</span><strong id="worth"></strong></div><div><span>MONTH</span><strong id="month"></strong></div></div></div><div id="mission" class="glass"><b>◈ YOUR MISSION</b><h3 id="missionTitle"></h3><p id="missionText"></p><div id="progress"><i></i></div></div><div id="tools"><button id="zoomIn" title="Zoom in">＋</button><button id="zoomOut" title="Zoom out">−</button><button id="portfolio" title="Portfolio">▤ Assets</button><button id="sound">♪ Off</button><button id="mapToggle" type="button" aria-controls="minibox" aria-expanded="true">Map</button><button id="fullscreen" type="button" aria-label="Enter full screen" hidden>⛶</button></div><div id="minibox" class="glass"><canvas id="mini" width="180" height="140"></canvas><small>● YOU &nbsp; ◆ PROPERTY</small></div><div id="near" class="glass"><div><b id="nearName"></b><small id="nearSub"></small></div><button id="inspect">Inspect [E]</button></div><div id="bottom"><div id="hint" class="glass"><kbd>W A S D</kbd> / arrows Walk &nbsp; <kbd>E</kbd> Interact &nbsp; Click ground to move</div><button id="next" class="secondary">Next month ▸</button></div><div id="joy"><div id="knob"></div></div><button id="touchAction" aria-label="Inspect nearby property" hidden>Inspect</button><div id="toast" role="status"></div><div id="panel"><div id="dialog" class="glass" role="dialog" aria-modal="true" aria-label="Game details" tabindex="-1"><button id="close" aria-label="Close panel">✕</button><div id="contents"></div></div></div><div id="start"><div class="glass"><div class="tag">START DEAL ORIGINAL • VERSION 0.3</div><h1>REAL ESTATE<br>WORLD</h1><p>Walk the streets of Palm Bay. Find your first plot, inspect its documents, meet the seller and turn it into a real estate empire.</p><button id="play">▶ Enter the city</button><div class="note">₹25,00,000 virtual starting capital • Offline • Fictional city and prices</div></div></div>
+#hud{flex-wrap:wrap}
+#calendar{min-width:142px;padding:8px 12px}
+#calendar>div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:center}
+#month{font-size:11px;font-weight:800;white-space:nowrap}
+#countdown{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
+#monthProgress{height:4px;border-radius:8px;background:#ffffff24;overflow:hidden;margin-top:5px}
+#monthProgress i{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:var(--brand-red);transition:transform .22s linear}
+@media (max-width:750px),(pointer:coarse){
+  #calendar{min-width:0;padding:6px 9px}
+  #calendar>div:first-child{gap:6px}
+  #countdown{font-size:12px}
+}
+@media (orientation:portrait) and (max-width:520px){
+  #calendar{position:absolute;top:54px;left:0;width:min(44vw,178px)}
+  #mission{top:calc(113px + var(--safe-top))}
+}
+.gain{color:var(--gain)}.loss{color:var(--loss)}
+#dialog .data .gain{color:var(--gain)}#dialog .data .loss{color:var(--loss)}
+#reportNotice{position:absolute;z-index:3;left:calc(8px + var(--safe-left));bottom:calc(72px + var(--safe-bottom));width:min(280px,90vw);padding:10px}
+#reportAnnouncement{font-variant-numeric:tabular-nums;line-height:1.55}
+#reportAnnouncement b{display:block}
+.notice-actions{display:flex;gap:6px;margin-top:5px}
+.notice-actions button{min-height:44px}
+#achievement{position:absolute;z-index:6;left:50%;top:calc(80px + var(--safe-top));transform:translateX(-50%);padding:0;border:none;opacity:0;pointer-events:none}
+#achievement.active{padding:12px 16px;border:1px solid #ffffff25;opacity:1}
+.finance-tabs{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 8px}
+.finance-tabs button{min-height:44px}
+.finance-chart{margin:0}
+.finance-chart svg{display:block;width:100%;height:auto;background:#ffffff09;border-radius:8px}
+.finance-chart label{display:block;font-size:12px;margin-top:10px}
+.finance-chart input{width:100%;margin:6px 0 0;min-height:32px}
+.finance-chart output{display:block;font-size:12px;min-height:24px}
+.report-picker{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:12px 0}
+.report-picker select{font:inherit;max-width:100%;min-height:44px;padding:6px;border-radius:8px}
+.property-list{padding-left:18px;line-height:1.5}
+@media (pointer:coarse),(max-width:750px),(orientation:landscape) and (max-height:520px){
+  #reportNotice{left:auto;right:calc(8px + var(--safe-right));bottom:calc(143px + var(--safe-bottom));width:min(204px,49vw);font-size:11px}
+  .notice-actions button{font-size:11px;padding-inline:10px}
+  #achievement{top:calc(59px + var(--safe-top));font-size:12px;width:max-content;max-width:85vw}
+}
+@media (orientation:landscape) and (max-height:520px){
+  #reportNotice{bottom:calc(85px + var(--safe-bottom))}
+}
+
+#brand .brand-wordmark,.brand-wordmark{display:inline-block;font-weight:900;letter-spacing:.08em;background:var(--brand-red);color:var(--white);border-radius:4px;padding:4px 7px}
+#brand h1{letter-spacing:.025em}
+#cash{color:var(--white)}
+#stats,#calendar{font-variant-numeric:tabular-nums}
+#stats strong{letter-spacing:-.035em}
+#mission,#dialog,#reportNotice{border-top:2px solid var(--brand-red)}
+#tools button{background:var(--panel);border-color:#ffffff22}
+#tools button:hover,#tools button[aria-expanded="true"]{border-color:var(--brand-border)}
+#tools{grid-template-columns:repeat(3,auto)}
+#knob{border:2px solid var(--white);box-shadow:0 4px 10px var(--shadow)}
+#joy{border:1px solid #ffffff60}
+#dialog{width:min(100%,510px)}
+#dialog .eyebrow{color:var(--brand-text)}
+#dialog h3{font-size:15px;margin:18px 0 6px}
+#dialog .data b{font-variant-numeric:tabular-nums}
+#start{background:linear-gradient(100deg,var(--scrim),transparent),var(--scrim)}
+#start>div{border-left:4px solid var(--brand-red);box-shadow:0 18px 68px var(--shadow)}
+#start .tag{display:flex;align-items:center;flex-wrap:wrap;gap:10px;color:var(--muted);letter-spacing:.09em}
+#start h1{font-weight:900;letter-spacing:-.065em}
+#start .note{color:var(--muted)}
+#play:disabled::after{content:"";display:inline-block;width:.8em;height:.8em;margin-left:.6em;border:2px solid #ffffff55;border-top-color:var(--white);border-radius:50%;animation:loading .7s linear infinite}
+#saveStatus{font-size:13px}
+.settings-zoom{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:12px}
+.settings-zoom button{min-height:44px}
+.chart-baseline{stroke:var(--muted);stroke-width:1}
+.chart-bar{fill:var(--gain);opacity:.55;cursor:pointer}
+.chart-bar.negative{fill:var(--loss)}
+.chart-bar.selected{opacity:1;stroke:var(--white);stroke-width:2}
+.finance-tabs [aria-pressed="true"]{background:var(--brand-red)}
+.finance-chart input{accent-color:var(--brand-red)}
+.report-picker select{background:var(--panel-raised);color:var(--white);border:1px solid #ffffff38}
+#reportNotice.arrive,#achievement.active{animation:arrive .24s ease-out}
+#achievement.active{border-top:2px solid var(--brand-red);font-weight:800}
+@keyframes arrive{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
+@keyframes loading{to{transform:rotate(1turn)}}
+@media (pointer:coarse),(max-width:750px){
+  #tools{gap:5px}
+  #tools button{padding-inline:7px}
+  #minibox{top:calc(123px + var(--safe-top))}
+}
+@media (orientation:portrait) and (max-width:380px){
+  #reportNotice{bottom:calc(135px + var(--safe-bottom));width:min(174px,49vw)}
+}
+@media (prefers-reduced-motion:reduce){
+  #reportNotice.arrive,#achievement.active,#play:disabled::after{animation:none}
+  #monthProgress i,#progress i,#toast{transition:none}
+}
+</style></head><body><canvas id="world" aria-label="Walkable isometric city"></canvas><div id="hud"><div id="brand" class="glass"><b class="brand-wordmark">START DEAL</b><h1>REAL ESTATE WORLD</h1><small>PALM BAY • KERALA</small></div><div id="stats" class="glass"><div><span>CASH</span><strong id="cash"></strong></div><div class="worth"><span>NET WORTH</span><strong id="worth"></strong></div></div><div id="calendar" class="glass"><div><span id="month"></span><time id="countdown">1:00</time></div><div id="monthProgress" role="progressbar" aria-label="Month elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div></div><div id="mission" class="glass"><b>◈ YOUR MISSION</b><h3 id="missionTitle"></h3><p id="missionText"></p><div id="progress"><i></i></div></div><div id="tools"><button id="portfolio" title="Financial dashboard">Finance</button><button id="mapToggle" type="button" aria-controls="minibox" aria-expanded="true">Map</button><button id="settings" type="button" title="Settings">Settings</button></div><div id="minibox" class="glass"><canvas id="mini" width="180" height="140"></canvas><small>● YOU &nbsp; ◆ PROPERTY</small></div><div id="near" class="glass"><div><b id="nearName"></b><small id="nearSub"></small></div><button id="inspect">Inspect [E]</button></div><div id="bottom"><div id="hint" class="glass"><kbd>W A S D</kbd> / arrows Walk &nbsp; <kbd>E</kbd> Interact &nbsp; Click ground to move</div></div><div id="joy"><div id="knob"></div></div><button id="touchAction" aria-label="Inspect nearby property" hidden>Inspect</button><aside id="reportNotice" class="glass" aria-label="Latest monthly financial report" hidden>
+  <div id="reportAnnouncement" role="status"></div>
+  <div class="notice-actions"><button id="viewReport">View report</button><button id="dismissReport" aria-label="Dismiss monthly report">×</button></div>
+</aside>
+<div id="achievement" class="glass" role="status"></div><div id="toast" role="status"></div><div id="panel"><div id="dialog" class="glass" role="dialog" aria-modal="true" aria-label="Game details" tabindex="-1"><button id="close" aria-label="Close panel">✕</button><div id="contents"></div></div></div><div id="start"><div class="glass"><div class="tag"><b class="brand-wordmark">START DEAL</b><span>VERSION 0.3.1</span></div><h1>REAL ESTATE<br>WORLD</h1><p>Walk the streets of Palm Bay. Find your first plot, inspect its documents, meet the seller and turn it into a real estate empire.</p><button id="play">▶ Enter the city</button><p id="saveStatus" role="status" hidden></p><div class="note">₹25,00,000 virtual starting capital • Offline • Fictional city and prices</div></div></div>
 <script>
 'use strict';const $=s=>document.getElementById(s), cv=$('world'),screen=cv.getContext('2d',{alpha:false}),mc=$('mini').getContext('2d');
 let ctx=screen;
@@ -73,6 +175,13 @@ miniLayer.width=180;
 miniLayer.height=140;
 const terrainPadding=144;
 let terrainView=null,miniDirty=true,miniMarker=null,zoomFactor=1;let W=0,H=0,dpr=1,zoom=1.04,cam={x:7.7,y:8.8},player={x:7.7,y:8.8,faceX:1,faceY:1,stride:0,walk:0},keys={},target=null,route=[],joy={x:0,y:0},started=false,dialogOpen=false,near=null,toastTimer,audio=null,sound=false;const ISOX=36,ISOY=18;
+const palette=getComputedStyle(document.documentElement);
+const CANVAS_THEME=Object.freeze({
+  red:palette.getPropertyValue('--brand-red').trim(),
+  white:palette.getPropertyValue('--white').trim(),
+  charcoal:palette.getPropertyValue('--charcoal').trim(),
+  grey:palette.getPropertyValue('--soft-grey').trim()
+});
 const map = {
   size: 36,
   walkLimit: 33.3,
@@ -86,7 +195,175 @@ const map = {
     { x: 23.1, y: 3.6, name: 'MARKET STREET', color: '#faf0dc' },
     { x: 6.5, y: 19.5, name: 'PALM GROVE', color: '#eef3d3' }
   ]
-};const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');const lots0=[{id:0,name:'Palm Grove Plot',x:5,y:5,price:650000,build:850000,rent:18000,desc:'A quiet residential plot lined with coconut palms.',risk:false},{id:1,name:'Canal View Land',x:13,y:5,price:480000,build:800000,rent:16000,desc:'Waterfront views, but verify the land-use records.',risk:true},{id:2,name:'Market Junction',x:21,y:5,price:1250000,build:1150000,rent:39000,desc:'High street frontage near local shops.',risk:false},{id:3,name:'Garden Residency',x:5,y:13,price:880000,build:900000,rent:22000,desc:'A growing family neighbourhood with good access.',risk:false},{id:4,name:'Hill View Plot',x:13,y:13,price:720000,build:860000,rent:20000,desc:'A spacious corner plot in a developing area.',risk:false},{id:5,name:'Sunset Villa Land',x:21,y:13,price:1050000,build:1100000,rent:29000,desc:'A premium location with a scenic outlook.',risk:false},{id:6,name:'Station Road Site',x:5,y:21,price:950000,build:1050000,rent:30000,desc:'A mixed-use neighbourhood with busy traffic.',risk:false},{id:7,name:'Green Meadows',x:13,y:21,price:550000,build:780000,rent:17000,desc:'An affordable plot outside the busy centre.',risk:true},{id:8,name:'Harbour Heights',x:21,y:21,price:1450000,build:1250000,rent:44000,desc:'An exclusive development opportunity near the harbour.',risk:false}];let state={cash:2500000,month:1,lots:lots0.map(x=>({...x,owned:false,checked:false,built:false,finish:0,rented:false})),actions:{inspect:0,buy:0,build:0,rent:0},news:'Welcome to Palm Bay.'};try{let s=JSON.parse(localStorage.getItem('sdworld-alpha1'));if(s&&s.lots?.length===9&&s.actions)state=s}catch(e){}function save(){try{localStorage.setItem('sdworld-alpha1',JSON.stringify(state))}catch(e){}}function worth(){return state.cash+state.lots.reduce((a,l)=>a+(l.owned?value(l):0),0)}function value(l){return Math.round(l.price+(l.built?l.build*1.28:l.finish?l.build*.8:0))}function beep(f=480){if(!sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.065,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.15);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.16)}catch(e){}}function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,3300)}function updateHUD(){ miniDirty=true;collisionBoxes=null;showNear(); $('cash').textContent=fmt(state.cash);$('worth').textContent=fmt(worth());$('month').textContent=String(state.month).padStart(2,'0');let a=state.actions,m=!a.inspect?['Explore the city','Walk to a property sign and inspect the site.',15]:!a.buy?['Your first deal','Check the documents and buy a plot.',30]:!a.build?['Become a developer','Start construction on your own plot.',50]:!a.rent?['Earn passive income','Finish construction and rent your first house.',70]:worth()<10000000?['Build your empire','Grow your net worth to ₹1 crore.',Math.min(99,75+worth()/10000000*24)]:['Tycoon achieved!','Keep developing Palm Bay.',100];$('missionTitle').textContent=m[0];$('missionText').textContent=m[1];$('progress').firstElementChild.style.width=m[2]+'%';save()}
+};const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');const lots0=[{id:0,name:'Palm Grove Plot',x:5,y:5,price:650000,build:850000,rent:18000,desc:'A quiet residential plot lined with coconut palms.',risk:false},{id:1,name:'Canal View Land',x:13,y:5,price:480000,build:800000,rent:16000,desc:'Waterfront views, but verify the land-use records.',risk:true},{id:2,name:'Market Junction',x:21,y:5,price:1250000,build:1150000,rent:39000,desc:'High street frontage near local shops.',risk:false},{id:3,name:'Garden Residency',x:5,y:13,price:880000,build:900000,rent:22000,desc:'A growing family neighbourhood with good access.',risk:false},{id:4,name:'Hill View Plot',x:13,y:13,price:720000,build:860000,rent:20000,desc:'A spacious corner plot in a developing area.',risk:false},{id:5,name:'Sunset Villa Land',x:21,y:13,price:1050000,build:1100000,rent:29000,desc:'A premium location with a scenic outlook.',risk:false},{id:6,name:'Station Road Site',x:5,y:21,price:950000,build:1050000,rent:30000,desc:'A mixed-use neighbourhood with busy traffic.',risk:false},{id:7,name:'Green Meadows',x:13,y:21,price:550000,build:780000,rent:17000,desc:'An affordable plot outside the busy centre.',risk:true},{id:8,name:'Harbour Heights',x:21,y:21,price:1450000,build:1250000,rent:44000,desc:'An exclusive development opportunity near the harbour.',risk:false}];const SAVE_KEY='sdworld-alpha1';
+const MONTH_MS=60_000;
+const CHECKPOINT_MS=1_000;
+const MAX_FRAME_GAP_MS=2_500;
+function newGame(){
+  return {cash:2500000,month:1,lots:lots0.map(x=>({...x,owned:false,checked:false,built:false,finish:0,rented:false})),
+          actions:{inspect:0,buy:0,build:0,rent:0},monthElapsed:0};
+}
+function readGame(){
+  const raw=localStorage.getItem(SAVE_KEY);
+  if(raw===null)return initFinance(newGame());
+  const data=JSON.parse(raw);
+  if(!Number.isFinite(data?.cash)||!Number.isInteger(data.month)||data.month<1||
+     data.lots?.length!==lots0.length||!data.actions)throw new Error('Invalid save');
+  data.monthElapsed=Number.isFinite(data.monthElapsed)?Math.max(0,Math.min(MONTH_MS-1,data.monthElapsed)):0;
+  return initFinance(data);
+}
+let state;
+try{state=readGame()}catch{state=initFinance(newGame())}
+let ownsSession=false,releaseSession=null,entering=false,clockSample=null,lastCheckpoint=0,lastClockPercent=-1;
+let gameplayFocused=true;
+function save(){
+  if(!ownsSession)return false;
+  try{
+    localStorage.setItem(SAVE_KEY,JSON.stringify(state));
+    lastCheckpoint=state.monthElapsed;
+    return true;
+  }catch{
+    leaveSession();
+    showSaveStatus('Progress could not be saved. Free browser storage and try again.');
+    return false;
+  }
+}
+function showSaveStatus(message){
+  $('saveStatus').textContent=message;
+  $('saveStatus').hidden=!message;
+}
+function leaveSession(){
+  ownsSession=false;
+  $('reportNotice').hidden=true;
+  $('achievement').classList.remove('active');
+  started=false;
+  clockSample=null;
+  close();
+  resetInput();
+  $('start').style.display='';
+  releaseSession?.();
+  releaseSession=null;
+}
+async function enterCity(){
+  if(entering||ownsSession)return;
+  if(!navigator.locks?.request){
+    showSaveStatus('Open the game over HTTPS in a current browser to protect your save across tabs.');
+    return;
+  }
+  entering=true;
+  $('play').disabled=true;
+  showSaveStatus('Opening your game…');
+  try{
+    await navigator.locks.request(SAVE_KEY,{mode:'exclusive',ifAvailable:true},async lock=>{
+      if(!lock){
+        showSaveStatus('Your game is open in another tab. Close it there, then try again.');
+        return;
+      }
+      try{state=readGame()}catch{
+        showSaveStatus('Your saved game could not be read. The stored progress was kept.');
+        return;
+      }
+      const untilExit=new Promise(resolve=>{releaseSession=resolve});
+      ownsSession=true;
+      started=true;
+      gameplayFocused=true;
+      clockSample=null;
+      $('start').style.display='none';
+      showSaveStatus('');
+      updateHUD();
+      if(ownsSession)toast('Walk to a yellow FOR SALE sign.');
+      await untilExit;
+    });
+  }catch{
+    showSaveStatus('The browser could not open a protected game session. Try reloading this page.');
+  }finally{
+    entering=false;
+    $('play').disabled=false;
+  }
+}
+function monthLabel(month){
+  return 'Year '+(Math.floor((month-1)/12)+1)+' · M'+((month-1)%12+1);
+}
+function updateClock(){
+  const label=monthLabel(state.month);
+  if($('month').textContent!==label)$('month').textContent=label;
+  const seconds=Math.ceil((MONTH_MS-state.monthElapsed)/1000);
+  const countdown=Math.floor(seconds/60)+':'+String(seconds%60).padStart(2,'0');
+  if($('countdown').textContent!==countdown)$('countdown').textContent=countdown;
+  const percent=Math.floor(state.monthElapsed/MONTH_MS*100);
+  if(percent!==lastClockPercent){
+    const progress=$('monthProgress');
+    progress.firstElementChild.style.transform='scaleX('+percent/100+')';
+    progress.setAttribute('aria-valuenow',String(percent));
+    lastClockPercent=percent;
+  }
+}
+function pauseClock(){
+  clockSample=null;
+  if(ownsSession)save();
+}
+function tickClock(now){
+  if(!started||!ownsSession||dialogOpen||document.hidden||!gameplayFocused){
+    clockSample=null;
+    return;
+  }
+  const delta=clockSample===null?0:now-clockSample;
+  clockSample=now;
+  if(delta<=0||delta>MAX_FRAME_GAP_MS)return;
+  state.monthElapsed+=delta;
+  if(state.monthElapsed>=MONTH_MS){
+    state.monthElapsed-=MONTH_MS;
+    settleMonth();
+  }else if(state.monthElapsed-lastCheckpoint>=CHECKPOINT_MS)save();
+  updateClock();
+}
+function propertyValue(data=state){return data.lots.reduce((sum,lot)=>sum+(lot.owned?value(lot):0),0)}
+function worth(data=state){
+  // There are no loans, payables or other liabilities in the current economy.
+  return data.cash+propertyValue(data);
+}
+function openingBalances(data){
+  return {cash:data.cash,worth:worth(data),verification:0,saleFees:0,investment:0,saleProceeds:0,developmentAdjustment:0};
+}
+function initFinance(data){
+  data.finance??={history:[],achievements:[],opening:openingBalances(data)};
+  return data;
+}
+const milestones=[5_000_000,10_000_000,50_000_000,100_000_000];
+let achievementTimer;
+function unlockMilestones(){
+  const earned=milestones.filter(mark=>worth()>=mark&&!state.finance.achievements.includes(mark));
+  state.finance.achievements.push(...earned);
+  return earned;
+}
+function celebrate(earned){
+  if(!earned.length)return;
+  const notice=$('achievement');
+  notice.textContent='Milestone reached · '+earned.map(mark=>fmt(mark)).join(' / ')+' net worth';
+  notice.classList.remove('active');
+  // Restart the entrance animation when a second milestone is reached.
+  void notice.offsetWidth;
+  notice.classList.add('active');
+  clearTimeout(achievementTimer);
+  achievementTimer=setTimeout(()=>notice.classList.remove('active'),6000);
+}
+const counters=new Map();
+function counter(id,amount){
+  const current=counters.get(id);
+  if(!current||!started){counters.set(id,{shown:amount,amount});$(id).textContent=fmt(amount);return}
+  if(current.amount!==amount)counters.set(id,{shown:current.shown,from:current.shown,amount,since:null});
+}
+function animateCounters(now){
+  for(const [id,entry] of counters){
+    if(entry.shown===entry.amount)continue;
+    entry.since??=now;
+    const t=window.matchMedia?.('(prefers-reduced-motion: reduce)').matches?1:Math.min(1,(now-entry.since)/460);
+    entry.shown=t===1?entry.amount:entry.from+(entry.amount-entry.from)*(1-Math.pow(1-t,3));
+    const text=fmt(entry.shown);
+    if($(id).textContent!==text)$(id).textContent=text;
+  }
+}
+function value(l){return Math.round(l.price+(l.built?l.build*1.28:l.finish?l.build*.8:0))}function beep(f=480){if(!sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.065,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.15);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.16)}catch(e){}}function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,3300)}function updateHUD(persist=true){ miniDirty=true;collisionBoxes=null;showNear(); counter('cash',state.cash);counter('worth',worth());updateClock();let a=state.actions,m=!a.inspect?['Explore the city','Walk to a property sign and inspect the site.',15]:!a.buy?['Your first deal','Check the documents and buy a plot.',30]:!a.build?['Become a developer','Start construction on your own plot.',50]:!a.rent?['Earn passive income','Finish construction and rent your first house.',70]:worth()<10000000?['Build your empire','Grow your net worth to ₹1 crore.',Math.min(99,75+worth()/10000000*24)]:['Tycoon achieved!','Keep developing Palm Bay.',100];$('missionTitle').textContent=m[0];$('missionText').textContent=m[1];$('progress').firstElementChild.style.width=m[2]+'%';const earned=ownsSession?unlockMilestones():[];if(persist&&save())celebrate(earned);return earned}
 function resize(){
   W=cv.clientWidth||innerWidth;
   H=cv.clientHeight||innerHeight;
@@ -154,7 +431,7 @@ function person(x,y,phase,main=false,motion=0,faceX=0,faceY=1,col='#e5b658'){
   if(main){
     ctx.beginPath();
     ctx.ellipse(px,py,12*s,6*s,0,0,Math.PI*2);
-    ctx.strokeStyle='#eaff9f';
+    ctx.strokeStyle=CANVAS_THEME.white;
     ctx.lineWidth=2*s;
     ctx.stroke();
   }
@@ -175,7 +452,7 @@ function person(x,y,phase,main=false,motion=0,faceX=0,faceY=1,col='#e5b658'){
   ellipse(px+side*s,py-33*s-bob,5.8*s,3.5*s,'#292f2c');
   if(!away)circle(px+side*3.2*s,py-30*s-bob,.8*s,'#28312b');
   if(main){
-    poly([[px,py-44*s-bob],[px-5*s,py-52*s-bob],[px+5*s,py-52*s-bob]],'#f2ffa5');
+    poly([[px,py-44*s-bob],[px-5*s,py-52*s-bob],[px+5*s,py-52*s-bob]],CANVAS_THEME.red);
   }
 }
 function roundedPath(x,y,w,h,r){
@@ -190,8 +467,8 @@ function roundedPath(x,y,w,h,r){
   ctx.arcTo(x,y,x+w,y,r);
   ctx.closePath();
 }
-function sign(l,t){let x=l.x+1.35,y=l.y+2.83,p=proj(x,y),q=proj(x,y,23),s=zoom;line(p,q,'#f2e4c3',2.5*s);ctx.fillStyle=l.owned?'#366f65':'#f0cd71';ctx.strokeStyle='#193c37';ctx.lineWidth=1.5*s;ctx.beginPath();roundedPath(q[0]-23*s,q[1]-12*s,46*s,19*s,3*s);ctx.fill();ctx.stroke();ctx.textAlign='center';ctx.font=`bold ${9*s}px system-ui`;ctx.fillStyle=l.owned?'#fff':'#193c37';ctx.fillText(l.owned?(l.built?'VILLA':l.finish?'BUILDING':'OWNED'):'FOR SALE',q[0],q[1]+1*s);if(near?.id===l.id){let q2=proj(x,y,49);circle(q2[0],q2[1]+Math.sin(t*4)*3*s,9*s,'#e6f39b');ctx.fillStyle='#1b372b';ctx.font=`bold ${11*s}px system-ui`;ctx.fillText('E',q2[0],q2[1]+4*s+Math.sin(t*4)*3*s)}}
-function lotGround(l){ground(l.x-.2,l.y-.2,3.65,3.65,'#c2c6a2');ground(l.x,l.y,map.plotSize,map.plotSize,l.owned?'#97b780':'#b5ca8c',near?.id===l.id?'#f1ffae':'#e1e9c6');ground(l.x+1.08,l.y+2.6,.55,.75,'#d6cdab');for(let i=0;i<4;i++){let dx=.18+(i*1.19)%2.8,dy=.22+(i*.77)%2.6;ground(l.x+dx,l.y+dy,.12,.1,'#90ac70')}if(!l.built&&!l.finish){for(let i=0;i<4;i++){let a=proj(l.x+.1+i*.78,l.y+.1),b=proj(l.x+.1+i*.78,l.y+.23);line(a,b,'#f4ebc9',2*zoom)}}}
+function sign(l,t){let x=l.x+1.35,y=l.y+2.83,p=proj(x,y),q=proj(x,y,23),s=zoom;line(p,q,'#f2e4c3',2.5*s);ctx.fillStyle=l.owned?CANVAS_THEME.charcoal:'#f0cd71';ctx.strokeStyle='#193c37';ctx.lineWidth=1.5*s;ctx.beginPath();roundedPath(q[0]-23*s,q[1]-12*s,46*s,19*s,3*s);ctx.fill();ctx.stroke();ctx.textAlign='center';ctx.font=`bold ${9*s}px system-ui`;ctx.fillStyle=l.owned?CANVAS_THEME.white:CANVAS_THEME.charcoal;ctx.fillText(l.owned?(l.built?'VILLA':l.finish?'BUILDING':'OWNED'):'FOR SALE',q[0],q[1]+1*s);if(near?.id===l.id){let q2=proj(x,y,49);circle(q2[0],q2[1]+Math.sin(t*4)*3*s,9*s,CANVAS_THEME.red);ctx.fillStyle=CANVAS_THEME.white;ctx.font=`bold ${11*s}px system-ui`;ctx.fillText('E',q2[0],q2[1]+4*s+Math.sin(t*4)*3*s)}}
+function lotGround(l){ground(l.x-.2,l.y-.2,3.65,3.65,'#c2c6a2');ground(l.x,l.y,map.plotSize,map.plotSize,l.owned?'#97b780':'#b5ca8c',near?.id===l.id?CANVAS_THEME.white:'#e1e9c6');ground(l.x+1.08,l.y+2.6,.55,.75,'#d6cdab');for(let i=0;i<4;i++){let dx=.18+(i*1.19)%2.8,dy=.22+(i*.77)%2.6;ground(l.x+dx,l.y+dy,.12,.1,'#90ac70')}if(!l.built&&!l.finish){for(let i=0;i<4;i++){let a=proj(l.x+.1+i*.78,l.y+.1),b=proj(l.x+.1+i*.78,l.y+.23);line(a,b,'#f4ebc9',2*zoom)}}}
 function lamp(x,y){let p=proj(x,y),q=proj(x,y,40);line(p,q,'#647a75',2.5*zoom);line(q,[q[0]+9*zoom,q[1]-3*zoom],'#647a75',2*zoom);ellipse(q[0]+9*zoom,q[1]-3*zoom,4*zoom,2*zoom,'#f2e8ae')}
 function car(x,y,dx,dy,color){
   const horizontal=dx!==0,w=horizontal?1.06:.52,d=horizontal?.52:1.06;
@@ -318,7 +595,7 @@ for(const vehicle of traffic){
   if(visible(x,y))objs.push({depth:x+y+.45,fn:()=>car(x,y,dx,dy,vehicle.color)});
 }
 objs.push({depth:player.x+player.y,fn:()=>person(player.x,player.y,player.stride,true,player.walk,player.faceX,player.faceY)});
-objs.sort((a,b)=>a.depth-b.depth);for(let o of objs)o.fn();if(target){let p=proj(target.x,target.y);ctx.beginPath();ctx.ellipse(...p,9*zoom,4*zoom,0,0,7);ctx.strokeStyle='#f6ffb2';ctx.lineWidth=1.8*zoom;ctx.stroke()}}
+objs.sort((a,b)=>a.depth-b.depth);for(let o of objs)o.fn();if(target){let p=proj(target.x,target.y);ctx.beginPath();ctx.ellipse(...p,9*zoom,4*zoom,0,0,7);ctx.strokeStyle=CANVAS_THEME.white;ctx.lineWidth=1.8*zoom;ctx.stroke()}}
 function nearest(){let best=null,d=2.1;for(let l of state.lots){let a=Math.hypot(player.x-(l.x+1.35),player.y-(l.y+2.83));if(a<d){best=l;d=a}}return best}let nearDisplay='';
 function showNear(){
   near=nearest();
@@ -478,7 +755,7 @@ function buildMinimap(){
     miniContext.fillRect(0,miniY(road),180,miniY(map.roadWidth));
   }
   for(const lot of state.lots){
-    miniContext.fillStyle=lot.owned?'#e0f192':'#e7bd65';
+    miniContext.fillStyle=lot.owned?CANVAS_THEME.grey:'#e7bd65';
     miniContext.fillRect(miniX(lot.x),miniY(lot.y),miniX(map.plotSize),miniY(map.plotSize));
     if(lot.built){
       miniContext.fillStyle='#a9624e';
@@ -495,9 +772,9 @@ function mini(){
   mc.drawImage(miniLayer,0,0);
   mc.beginPath();
   mc.arc(x,y,4,0,Math.PI*2);
-  mc.fillStyle='#fff';
+  mc.fillStyle=CANVAS_THEME.white;
   mc.fill();
-  mc.strokeStyle='#19372f';
+  mc.strokeStyle=CANVAS_THEME.red;
   mc.stroke();
   miniMarker={x,y};
 }
@@ -515,6 +792,8 @@ function loop(ms){
   const dt=last===null?0:Math.min(.04,(ms-last)/1000);
   last=ms;
   worldTime+=dt;
+  tickClock(ms);
+  animateCounters(ms);
   step(dt);
   draw(worldTime);
   mini();
@@ -528,6 +807,7 @@ function open(html){
   $('panel').classList.add('show');
   dialogOpen=true;
   resetInput();
+  pauseClock();
   showNear();
   const dialog=$('dialog');
   dialog.setAttribute('aria-label',$('contents').querySelector('h2')?.textContent||'Game details');
@@ -551,10 +831,191 @@ $('dialog').addEventListener('keydown',e=>{
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
   if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
 });
-function field(label,v){return `<div><small>${label}</small><b>${v}</b></div>`}function action(id,label,disabled=false,secondary=false){return `<button id="${id}" ${disabled?'disabled':''} class="${secondary?'secondary':''}">${label}</button>`}function inspect(){let l=nearest();if(!l){toast('Walk closer to a FOR SALE sign.');return}state.actions.inspect++;updateHUD();beep();let status=l.built?'Completed villa':l.finish?'Under construction':l.owned?'Owned land':'Land for sale';open(`<div class="eyebrow">${status.toUpperCase()} • PALM BAY</div><h2>${l.name}</h2><p>${l.desc} ${l.owned?'You own this property.':'The seller is ready to discuss a deal.'}</p><div class="data">${field('Market value',fmt(value(l)))}${field('Plot area','8 cents')}${field('Build cost',fmt(l.build))}${field('Potential monthly rent',fmt(l.rent))}</div><p>${l.checked?(l.risk?'⚠ Document check: land-use restriction. Construction is not permitted in this simulation.':'✓ Document check: clear for residential development.'):'Documents not yet verified. Check before buying.'}${l.finish?'<br>Construction completes in month '+l.finish+'.':''}${l.rented?'<br>✓ Tenant active.':''}</p><div class="actions">${!l.checked?action('check','Verify documents · ₹5,000',state.cash<5000,true):''}${!l.owned?action('buy','Buy property · '+fmt(value(l)),state.cash<value(l)):''}${l.owned&&!l.built&&!l.finish?action('build','Start villa construction · '+fmt(l.build),state.cash<l.build||l.risk):''}${l.owned&&l.built&&!l.rented?action('rent','Find tenant · '+fmt(l.rent)+'/month'):''}${l.owned?action('sell','Sell property · '+fmt(Math.round(value(l)*.97)),!!l.finish,true):''}</div>`);function bind(id,fn){if($(id))$(id).onclick=fn}bind('check',()=>{if(l.checked||state.cash<5000)return;state.cash-=5000;l.checked=true;updateHUD();inspect();toast(l.risk?'Land-use restriction found.':'Documents verified.');beep(620)});bind('buy',()=>{if(l.owned||state.cash<value(l))return;state.cash-=value(l);l.owned=true;state.actions.buy++;updateHUD();close();toast('Property purchased! '+l.name);beep(760)});bind('build',()=>{if(l.finish||l.built||l.risk||state.cash<l.build)return;state.cash-=l.build;l.finish=state.month+2;state.actions.build++;updateHUD();close();toast('Construction started. Visit again in 2 months.');beep(650)});bind('rent',()=>{if(!l.owned||!l.built||l.rented)return;l.rented=true;state.actions.rent++;updateHUD();close();toast('Tenant moved in! '+fmt(l.rent)+' per month.');beep(800)});bind('sell',()=>{if(!l.owned||l.finish)return;let p=Math.round(value(l)*.97);state.cash+=p;l.owned=false;l.rented=false;updateHUD();close();toast('Sale completed · '+fmt(p));beep(700)})}
-function nextMonth(){if(!started||dialogOpen)return;state.month++;let rent=0,done=0;for(let l of state.lots){l.price=Math.max(100000,Math.round(l.price*(.97+Math.random()*.09)/1000)*1000);if(l.finish&&l.finish<=state.month){l.finish=0;l.built=true;done++}if(l.owned&&l.rented)rent+=l.rent}state.cash+=rent;updateHUD();toast('Month '+state.month+' · '+(rent?'Rent received '+fmt(rent):'Market prices updated')+(done?' · '+done+' villa completed!':''));beep(550)}$('next').onclick=nextMonth;$('inspect').onclick=inspect;$('touchAction').onclick=inspect;$('play').onclick=()=>{started=true;$('start').style.display='none';toast('Walk to a yellow FOR SALE sign.');showNear()};$('zoomIn').onclick=()=>{if(zoom<1.65){zoomFactor*=1.15;updateZoom()}};$('zoomOut').onclick=()=>{if(zoom>.58){zoomFactor/=1.15;updateZoom()}};$('sound').onclick=()=>{sound=!sound;$('sound').textContent=sound?'♪ On':'♪ Off';beep()};$('portfolio').onclick=()=>{let owned=state.lots.filter(l=>l.owned);open(`<div class="eyebrow">YOUR BUSINESS</div><h2>Property portfolio</h2><div class="data">${field('Net worth',fmt(worth()))}${field('Monthly rent',fmt(owned.reduce((a,l)=>a+(l.rented?l.rent:0),0)))}</div><p>${owned.length?owned.map(l=>`${l.name} — ${l.built?'Villa':l.finish?'Construction':'Land'} · ${fmt(value(l))}`).join('<br>'):'No properties yet. Explore the city to find your first deal.'}</p><div class="actions">${action('resume','Back to city')}${action('restart','Start a new game',false,true)}</div>`);$('resume').onclick=close;$('restart').onclick=()=>{if(confirm('Reset all progress?')){try{localStorage.removeItem('sdworld-alpha1')}catch(e){}location.reload()}}};window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(!started)return;if(k==='escape'){close();return}if(dialogOpen)return;if(k.startsWith('arrow'))e.preventDefault();keys[k]=true;if(k==='e'&&!e.repeat)inspect()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',resetInput);
+function field(label,v){return `<div><small>${label}</small><b>${v}</b></div>`}function action(id,label,disabled=false,secondary=false){return `<button id="${id}" ${disabled?'disabled':''} class="${secondary?'secondary':''}">${label}</button>`}function inspect(){if(!started||!ownsSession)return;let l=nearest();if(!l){toast('Walk closer to a FOR SALE sign.');return}state.actions.inspect++;updateHUD();beep();let status=l.built?'Completed villa':l.finish?'Under construction':l.owned?'Owned land':'Land for sale';open(`<div class="eyebrow">${status.toUpperCase()} • PALM BAY</div><h2>${l.name}</h2><p>${l.desc} ${l.owned?'You own this property.':'The seller is ready to discuss a deal.'}</p><div class="data">${field('Market value',fmt(value(l)))}${field('Plot area','8 cents')}${field('Build cost',fmt(l.build))}${field('Potential monthly rent',fmt(l.rent))}</div><p>${l.checked?(l.risk?'⚠ Document check: land-use restriction. Construction is not permitted in this simulation.':'✓ Document check: clear for residential development.'):'Documents not yet verified. Check before buying.'}${l.finish?'<br>Construction completes in month '+l.finish+'.':''}${l.rented?'<br>✓ Tenant active.':''}</p><div class="actions">${!l.checked?action('check','Verify documents · ₹5,000',state.cash<5000,true):''}${!l.owned?action('buy','Buy property · '+fmt(value(l)),state.cash<value(l)):''}${l.owned&&!l.built&&!l.finish?action('build','Start villa construction · '+fmt(l.build),state.cash<l.build||l.risk):''}${l.owned&&l.built&&!l.rented?action('rent','Find tenant · '+fmt(l.rent)+'/month'):''}${l.owned?action('sell','Sell property · '+fmt(Math.round(value(l)*.97)),!!l.finish,true):''}</div>`);function bind(id,fn){if($(id))$(id).onclick=fn}bind('check',()=>{if(l.checked||state.cash<5000)return;state.cash-=5000;state.finance.opening.verification+=5000;l.checked=true;updateHUD();inspect();toast(l.risk?'Land-use restriction found.':'Documents verified.');beep(620)});bind('buy',()=>{if(l.owned||state.cash<value(l))return;const price=value(l);state.cash-=price;state.finance.opening.investment+=price;l.owned=true;state.actions.buy++;updateHUD();close();toast('Property purchased! '+l.name);beep(760)});bind('build',()=>{if(l.finish||l.built||l.risk||state.cash<l.build)return;const before=value(l);state.cash-=l.build;state.finance.opening.investment+=l.build;l.finish=state.month+2;state.finance.opening.developmentAdjustment+=value(l)-before-l.build;state.actions.build++;updateHUD();close();toast('Construction started. Visit again in 2 months.');beep(650)});bind('rent',()=>{if(!l.owned||!l.built||l.rented)return;l.rented=true;state.actions.rent++;updateHUD();close();toast('Tenant moved in! '+fmt(l.rent)+' per month.');beep(800)});bind('sell',()=>{if(!l.owned||l.finish)return;const gross=value(l),p=Math.round(gross*.97);state.finance.opening.saleProceeds+=gross;state.finance.opening.saleFees+=gross-p;state.cash+=p;l.owned=false;l.rented=false;updateHUD();close();toast('Sale completed · '+fmt(p));beep(700)})}
+function settleMonth(){
+  const closed=state.month;
+  const opening=state.finance.opening;
+  state.month++;
+  let rent=0,appreciation=0,completed=0;
+  let developmentAdjustment=opening.developmentAdjustment;
+  for(const lot of state.lots){
+    const beforePrice=lot.price;
+    lot.price=Math.max(100000,Math.round(lot.price*(.97+Math.random()*.09)/1000)*1000);
+    if(lot.owned)appreciation+=lot.price-beforePrice;
+    if(lot.finish&&lot.finish<=state.month){
+      const before=value(lot);
+      lot.finish=0;
+      lot.built=true;
+      completed++;
+      if(lot.owned)developmentAdjustment+=value(lot)-before;
+    }
+    if(lot.owned&&lot.rented)rent+=lot.rent;
+  }
+  state.cash+=rent;
+  const expenses=opening.verification+opening.saleFees;
+  const report={
+    month:closed,previousCash:opening.cash,cash:state.cash,rent,expenses,
+    verification:opening.verification,saleFees:opening.saleFees,
+    investment:opening.investment,saleProceeds:opening.saleProceeds,
+    operatingResult:rent-expenses,cashChange:state.cash-opening.cash,
+    appreciation,developmentAdjustment,propertyValue:propertyValue(),
+    previousWorth:opening.worth,worth:worth(),worthChange:worth()-opening.worth,
+    growthPercent:opening.worth?(worth()-opening.worth)/opening.worth*100:null,completed
+  };
+  state.finance.history.push(report);
+  state.finance.opening=openingBalances(state);
+  const earned=updateHUD(false);
+  // One atomic save commits the period, next countdown and the updated balance.
+  if(!save())return;
+  announceReport(report);
+  celebrate(earned);
+  beep(550);
+}
+function changeClass(amount){return amount>0?'gain':amount<0?'loss':''}
+function signedMoney(amount){return amount>0?'↑ +'+fmt(amount):amount<0?'↓ −'+fmt(-amount):fmt(0)}
+function signedField(label,amount){return field(label,'<span class="'+changeClass(amount)+'">'+signedMoney(amount)+'</span>')}
+function announceReport(report){
+  const notice=$('reportNotice');
+  $('reportAnnouncement').innerHTML='<b>'+monthLabel(report.month)+' closed</b>Cash <span class="'+changeClass(report.cashChange)+'">'+
+    signedMoney(report.cashChange)+'</span> · Wealth <span class="'+changeClass(report.worthChange)+'">'+signedMoney(report.worthChange)+'</span>';
+  notice.hidden=false;
+  notice.classList.remove('arrive');
+  void notice.offsetWidth;
+  notice.classList.add('arrive');
+}
+$('dismissReport').onclick=()=>{$('reportNotice').hidden=true};
+$('viewReport').onclick=()=>{
+  if(started&&ownsSession)showReport(state.finance.history.at(-1)?.month);
+};
+function showReport(month){
+  const report=state.finance.history.find(row=>row.month===month);
+  if(!report)return;
+  $('reportNotice').hidden=true;
+  const percent=report.growthPercent===null?'No opening balance':
+    (report.growthPercent>0?'+':'')+report.growthPercent.toFixed(2)+'%';
+  open(`<div class="eyebrow">MONTHLY FINANCIAL REPORT</div><h2>${monthLabel(month)}</h2>
+    <div class="report-picker"><label for="reportPeriod">Report period</label><select id="reportPeriod">
+    ${state.finance.history.slice().reverse().map(row=>`<option value="${row.month}" ${row.month===month?'selected':''}>${monthLabel(row.month)}</option>`).join('')}</select></div>
+    <h3>Cash activity</h3><div class="data">
+    ${field('Previous cash',fmt(report.previousCash))}${field('Current cash',fmt(report.cash))}
+    ${signedField('Rental income',report.rent)}${signedField('Monthly expenses',-report.expenses)}
+    ${signedField('Net monthly cash profit / loss',report.operatingResult)}${signedField('Total cash change',report.cashChange)}
+    ${signedField('Gross property sales',report.saleProceeds)}${signedField('Property investment',-report.investment)}</div>
+    <p>Expenses include ${fmt(report.verification)} in document checks and ${fmt(report.saleFees)} in selling fees. Total cash change includes property purchases, construction and sales.</p>
+    <h3>Property and wealth</h3><div class="data">
+    ${field('Total property value',fmt(report.propertyValue))}${field('Liabilities',fmt(0))}
+    ${signedField('Unrealized land price change',report.appreciation)}${signedField('Construction valuation adjustment',report.developmentAdjustment)}
+    ${field('Previous net worth',fmt(report.previousWorth))}${field('Current net worth',fmt(report.worth))}
+    ${signedField('Net worth growth',report.worthChange)}${field('Growth percentage',percent)}</div>
+    ${report.completed?`<p>Villas completed this month: ${report.completed}</p>`:''}
+    <div class="actions">${action('financeBack','Financial dashboard',false,true)}${action('resume','Back to city')}</div>`);
+  $('reportPeriod').onchange=e=>showReport(Number(e.target.value));
+  $('financeBack').onclick=showFinance;
+  $('resume').onclick=close;
+}
+const chartMetrics={
+  rent:{label:'Rental income',value:row=>row.rent},
+  expenses:{label:'Expenses',value:row=>-row.expenses},
+  wealth:{label:'Net worth growth',value:row=>row.worthChange}
+};
+function setupChart(reports){
+  let metric='rent',selected=reports.length-1;
+  const slider=$('chartPeriod');
+  function renderChart(){
+    const spec=chartMetrics[metric],values=reports.map(spec.value);
+    const low=Math.min(0,...values),high=Math.max(0,...values);
+    const position=value=>16+(high-value)/(high-low||1)*92;
+    const zero=position(0),slot=360/values.length;
+    $('chartGraphic').innerHTML=`<line x1="0" x2="360" y1="${zero}" y2="${zero}" class="chart-baseline"/>`+
+      values.map((value,i)=>`<rect data-index="${i}" class="chart-bar ${value<0?'negative':'positive'}${i===selected?' selected':''}" x="${i*slot+3}" y="${Math.min(zero,position(value))}" width="${slot-6}" height="${Math.max(3,Math.abs(position(value)-zero))}" rx="3"/>`).join('');
+    slider.value=selected;
+    slider.setAttribute('aria-valuetext',monthLabel(reports[selected].month));
+    $('chartValue').textContent=monthLabel(reports[selected].month)+' · '+spec.label+' '+signedMoney(values[selected]);
+    for(const key of Object.keys(chartMetrics))$('metric-'+key).setAttribute('aria-pressed',String(key===metric));
+  }
+  for(const key of Object.keys(chartMetrics))$('metric-'+key).onclick=()=>{metric=key;renderChart()};
+  slider.oninput=()=>{selected=Number(slider.value);renderChart()};
+  $('chartGraphic').onclick=e=>{
+    if(e.target.dataset.index!==undefined){selected=Number(e.target.dataset.index);renderChart()}
+  };
+  $('chartReport').onclick=()=>showReport(reports[selected].month);
+  renderChart();
+}
+function showFinance(){
+  if(!started||!ownsSession)return;
+  const owned=state.lots.filter(lot=>lot.owned),history=state.finance.history;
+  const reports=history.slice(-12);
+  open(`<div class="eyebrow">YOUR BUSINESS</div><h2>Financial dashboard</h2>
+    <div class="data">${field('Cash',fmt(state.cash))}${field('Net worth',fmt(worth()))}
+    ${field('Property value',fmt(propertyValue()))}
+    ${field('Expected monthly rent',fmt(owned.reduce((sum,lot)=>sum+(lot.rented?lot.rent:0),0)))}</div>
+    <h3>Monthly performance</h3>
+    ${reports.length?`<div class="finance-tabs" aria-label="Chart metric">
+      ${Object.entries(chartMetrics).map(([key,spec])=>action('metric-'+key,spec.label,false,true)).join('')}</div>
+      <figure class="finance-chart"><svg id="chartGraphic" viewBox="0 0 360 120" aria-hidden="true"></svg>
+      <label for="chartPeriod">Select a month from the last ${reports.length}</label>
+      <input id="chartPeriod" type="range" min="0" max="${reports.length-1}" step="1">
+      <output id="chartValue" for="chartPeriod" aria-live="polite"></output></figure>
+      <div class="actions">${action('chartReport','Open selected report',false,true)}</div>
+      <div class="report-picker"><label for="historyPeriod">All monthly reports</label>
+      <select id="historyPeriod"><option value="">Choose a month</option>
+      ${history.slice().reverse().map(row=>`<option value="${row.month}">${monthLabel(row.month)}</option>`).join('')}</select></div>`:
+      '<p>Your first report will appear after a full in-game month.</p>'}
+    <h3>Property portfolio</h3>
+    ${owned.length?`<ul class="property-list">${owned.map(lot=>`<li>${lot.name} · ${lot.built?'Villa':lot.finish?'Construction':'Land'} · ${fmt(value(lot))}${lot.rented?' · '+fmt(lot.rent)+'/month':''}</li>`).join('')}</ul>`:
+    '<p>No properties yet. Explore Palm Bay to find your first deal.</p>'}
+    <div class="actions">${action('resume','Back to city')}${action('restart','Start a new game',false,true)}</div>`);
+  if(reports.length){
+    setupChart(reports);
+    $('historyPeriod').onchange=e=>{if(e.target.value)showReport(Number(e.target.value))};
+  }
+  $('resume').onclick=close;
+  $('restart').onclick=()=>{
+    if(!confirm('Reset all progress?'))return;
+    try{localStorage.removeItem(SAVE_KEY)}catch{toast('The save could not be reset.');return}
+    leaveSession();
+    location.reload();
+  };
+}
+$('inspect').onclick=inspect;
+$('touchAction').onclick=inspect;
+$('play').onclick=enterCity;
+function showSettings(){
+  if(!started||!ownsSession)return;
+  open(`<div class="eyebrow">GAME MENU</div><h2>Settings</h2>
+    <div class="settings-zoom" aria-label="Camera zoom">
+      ${action('zoomOut','− Zoom out',false,true)}
+      ${action('zoomIn','+ Zoom in',false,true)}
+    </div>
+    <div class="actions">
+      ${action('sound',sound?'Sound on':'Sound off',false,true)}
+      ${fullscreenAvailable?action('screenMode',activeFullscreen()?'Exit full screen':'Enter full screen',false,true):''}
+      ${action('resume','Resume game')}${action('saveExit','Save & return to title',false,true)}
+    </div>`);
+  $('zoomIn').onclick=()=>{if(zoom<1.65){zoomFactor*=1.15;updateZoom()}};
+  $('zoomOut').onclick=()=>{if(zoom>.58){zoomFactor/=1.15;updateZoom()}};
+  $('sound').setAttribute('aria-pressed',String(sound));
+  $('sound').onclick=()=>{
+    sound=!sound;
+    $('sound').textContent=sound?'Sound on':'Sound off';
+    $('sound').setAttribute('aria-pressed',String(sound));
+    beep();
+  };
+  if(fullscreenAvailable){
+    $('screenMode').setAttribute('aria-pressed',String(Boolean(activeFullscreen())));
+    $('screenMode').onclick=toggleFullscreen;
+  }
+  $('resume').onclick=close;
+  $('saveExit').onclick=()=>{if(save())leaveSession()};
+}
+$('settings').onclick=showSettings;
+$('portfolio').onclick=showFinance;
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(!started)return;if(k==='escape'){close();return}if(dialogOpen)return;if(k.startsWith('arrow'))e.preventDefault();keys[k]=true;if(k==='e'&&!e.repeat)inspect()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>{gameplayFocused=false;resetInput();pauseClock()});
+window.addEventListener('focus',()=>{gameplayFocused=true;clockSample=null});
+window.addEventListener('pagehide',()=>{pauseClock();leaveSession()});
 document.addEventListener('visibilitychange',()=>{
-  if(document.hidden){resetInput();last=null}
+  clockSample=null;
+  if(document.hidden){resetInput();last=null;pauseClock()}
 });
 cv.addEventListener('pointerdown',e=>{
   if(!started||dialogOpen||e.button!==0)return;
@@ -596,29 +1057,30 @@ for(const event of ['pointerup','pointercancel','lostpointercapture']){
     $('knob').style.transform='';
   });
 }
-const fullscreen=$('fullscreen');
 const root=document.documentElement;
 const enterFullscreen=root.requestFullscreen||root.webkitRequestFullscreen;
 const leaveFullscreen=document.exitFullscreen||document.webkitExitFullscreen;
 function activeFullscreen(){return document.fullscreenElement||document.webkitFullscreenElement}
 function fullscreenChanged(){
   const active=Boolean(activeFullscreen());
-  fullscreen.setAttribute('aria-label',active?'Exit full screen':'Enter full screen');
-  fullscreen.setAttribute('aria-pressed',String(active));
+  const button=$('screenMode');
+  if(button){
+    button.textContent=active?'Exit full screen':'Enter full screen';
+    button.setAttribute('aria-pressed',String(active));
+  }
   resize();
 }
-const fullscreenAvailable=document.fullscreenEnabled??document.webkitFullscreenEnabled??true;
-if(enterFullscreen&&leaveFullscreen&&fullscreenAvailable){
-  fullscreen.hidden=false;
-  fullscreen.setAttribute('aria-pressed','false');
-  fullscreen.onclick=async()=>{
-    try {
-      if(activeFullscreen())await leaveFullscreen.call(document);
-      else await enterFullscreen.call(root);
-    } catch {
-      toast('Full screen is unavailable in this browser view.');
-    }
-  };
+const fullscreenAvailable=Boolean(enterFullscreen&&leaveFullscreen&&
+  (document.fullscreenEnabled??document.webkitFullscreenEnabled??true));
+async function toggleFullscreen(){
+  try {
+    if(activeFullscreen())await leaveFullscreen.call(document);
+    else await enterFullscreen.call(root);
+  }catch{
+    toast('Full screen is unavailable in this browser view.');
+  }
+}
+if(fullscreenAvailable){
   document.addEventListener('fullscreenchange',fullscreenChanged);
   document.addEventListener('webkitfullscreenchange',fullscreenChanged);
 }

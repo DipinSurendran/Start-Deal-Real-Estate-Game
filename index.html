@@ -20,23 +20,6 @@ button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
 #touchAction{padding:0 10px}
 @media (pointer:coarse),(max-width:750px),(orientation:landscape) and (max-height:520px){
   .glass{backdrop-filter:none}
-  #hud{top:calc(8px + var(--safe-top));left:calc(8px + var(--safe-left));right:calc(8px + var(--safe-right));gap:6px}
-  #brand{min-width:0;padding:8px 9px}
-  #brand h1{font-size:clamp(11px,3.5vw,15px)}
-  #brand b{font-size:8px;letter-spacing:1px}
-  #brand small{font-size:8px}
-  #stats{flex:none;padding:8px 9px;gap:8px}
-  #stats strong{font-size:clamp(10px,3vw,13px)}
-  #stats span{font-size:8px;letter-spacing:.45px}
-  #mission{left:calc(8px + var(--safe-left));top:calc(70px + var(--safe-top));width:min(44vw,178px);padding:8px}
-  #mission h3{font-size:12px;margin:4px 0}
-  #mission p{font-size:10px;margin:3px 0}
-  #mission b{font-size:8px}
-  #tools{right:calc(8px + var(--safe-right));top:calc(70px + var(--safe-top));grid-template-columns:repeat(3,auto);gap:4px;justify-items:stretch}
-  #tools button{padding:4px 7px;font-size:11px}
-  #minibox{right:calc(8px + var(--safe-right));top:calc(168px + var(--safe-top));bottom:auto;padding:5px}
-  #mini{width:80px;height:63px}
-  #minibox small{font-size:8px;margin:3px 0 0}
   #joy{display:block;left:calc(14px + var(--safe-left));bottom:calc(18px + var(--safe-bottom));width:108px;height:108px}
   #knob{left:calc(50% - 21px);top:calc(50% - 21px)}
   #touchAction{display:block;right:calc(14px + var(--safe-right));bottom:calc(18px + var(--safe-bottom));width:82px;height:54px;border-radius:18px}
@@ -54,38 +37,20 @@ button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
   #start>div{padding:22px}
 }
 @media (max-width:350px) and (orientation:portrait){
-  #brand h1{font-size:11px}
-  #stats{gap:5px;padding-inline:6px}
-  #stats strong{font-size:10px}
   #joy{width:90px;height:90px}
 }
 @media (orientation:landscape) and (max-height:520px){
-  #brand h1{font-size:13px}
-  #mission{width:min(29vw,176px);top:calc(65px + var(--safe-top))}
-  #mission p{display:none}
-  #tools{top:calc(61px + var(--safe-top));grid-template-columns:repeat(6,auto)}
-  #minibox{top:calc(114px + var(--safe-top))}
   #near{bottom:calc(72px + var(--safe-bottom))}
   #toast{bottom:calc(111px + var(--safe-bottom))}
   #dialog{width:min(100%,560px)}
   #start>div{max-height:100%;overflow:auto;touch-action:pan-y}
 }
-#hud{flex-wrap:wrap}
 #calendar{min-width:142px;padding:8px 12px}
 #calendar>div:first-child{display:flex;justify-content:space-between;gap:10px;align-items:center}
 #month{font-size:11px;font-weight:800;white-space:nowrap}
 #countdown{font-size:14px;font-weight:800;font-variant-numeric:tabular-nums}
 #monthProgress{height:4px;border-radius:8px;background:#ffffff24;overflow:hidden;margin-top:5px}
 #monthProgress i{display:block;width:100%;height:100%;transform:scaleX(0);transform-origin:left;background:var(--brand-red);transition:transform .22s linear}
-@media (max-width:750px),(pointer:coarse){
-  #calendar{min-width:0;padding:6px 9px}
-  #calendar>div:first-child{gap:6px}
-  #countdown{font-size:12px}
-}
-@media (orientation:portrait) and (max-width:520px){
-  #calendar{position:absolute;top:54px;left:0;width:min(44vw,178px)}
-  #mission{top:calc(113px + var(--safe-top))}
-}
 .gain{color:var(--gain)}.loss{color:var(--loss)}
 #dialog .data .gain{color:var(--gain)}#dialog .data .loss{color:var(--loss)}
 #reportNotice{position:absolute;z-index:3;left:calc(8px + var(--safe-left));bottom:calc(72px + var(--safe-bottom));width:min(280px,90vw);padding:10px}
@@ -149,11 +114,6 @@ button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
 #achievement.active{border-top:2px solid var(--brand-red);font-weight:800}
 @keyframes arrive{from{opacity:0;translate:0 8px}to{opacity:1;translate:0 0}}
 @keyframes loading{to{transform:rotate(1turn)}}
-@media (pointer:coarse),(max-width:750px){
-  #tools{gap:5px}
-  #tools button{padding-inline:7px}
-  #minibox{top:calc(123px + var(--safe-top))}
-}
 @media (orientation:portrait) and (max-width:380px){
   #reportNotice{bottom:calc(135px + var(--safe-bottom));width:min(174px,49vw)}
 }
@@ -161,7 +121,75 @@ button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
   #reportNotice.arrive,#achievement.active,#play:disabled::after{animation:none}
   #monthProgress i,#progress i,#toast{transition:none}
 }
-</style></head><body><canvas id="world" aria-label="Walkable isometric city"></canvas><div id="hud"><div id="brand" class="glass"><b class="brand-wordmark">START DEAL</b><h1>REAL ESTATE WORLD</h1><small>PALM BAY • KERALA</small></div><div id="stats" class="glass"><div><span>CASH</span><strong id="cash"></strong></div><div class="worth"><span>NET WORTH</span><strong id="worth"></strong></div></div><div id="calendar" class="glass"><div><span id="month"></span><time id="countdown">1:00</time></div><div id="monthProgress" role="progressbar" aria-label="Month elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div></div><div id="mission" class="glass"><b>◈ YOUR MISSION</b><h3 id="missionTitle"></h3><p id="missionText"></p><div id="progress"><i></i></div></div><div id="tools"><button id="portfolio" title="Financial dashboard">Finance</button><button id="mapToggle" type="button" aria-controls="minibox" aria-expanded="true">Map</button><button id="settings" type="button" title="Settings">Settings</button></div><div id="minibox" class="glass"><canvas id="mini" width="180" height="140"></canvas><small>● YOU &nbsp; ◆ PROPERTY</small></div><div id="near" class="glass"><div><b id="nearName"></b><small id="nearSub"></small></div><button id="inspect">Inspect [E]</button></div><div id="bottom"><div id="hint" class="glass"><kbd>W A S D</kbd> / arrows Walk &nbsp; <kbd>E</kbd> Interact &nbsp; Click ground to move</div></div><div id="joy"><div id="knob"></div></div><button id="touchAction" aria-label="Inspect nearby property" hidden>Inspect</button><aside id="reportNotice" class="glass" aria-label="Latest monthly financial report" hidden>
+/* The grid sizes both rows from their contents, including wrapped amounts. */
+#hud{
+  top:calc(18px + var(--safe-top));
+  left:calc(18px + var(--safe-left));
+  right:calc(18px + var(--safe-right));
+  display:grid;
+  grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);
+  grid-template-areas:"brand calendar stats" "mission . tools";
+  align-items:start;
+  gap:10px;
+}
+#brand{grid-area:brand;justify-self:start;min-width:0}
+#stats{grid-area:stats;justify-self:end}
+#calendar{grid-area:calendar}
+#mission{grid-area:mission;position:static;max-width:100%}
+#tools{grid-area:tools;position:static;justify-self:end}
+#tools button{pointer-events:auto}
+#minibox{
+  position:fixed;
+  right:calc(18px + var(--safe-right));
+  bottom:calc(19px + var(--safe-bottom));
+}
+@media (pointer:coarse),(max-width:750px),(orientation:landscape) and (max-height:520px){
+  #hud{
+    top:calc(6px + var(--safe-top));
+    left:calc(6px + var(--safe-left));
+    right:calc(6px + var(--safe-right));
+    grid-template-columns:minmax(0,1fr) minmax(0,1fr);
+    grid-template-areas:"brand stats" "calendar tools" "mission minimap";
+    gap:6px;
+  }
+  #brand,#stats,#calendar,#mission{justify-self:stretch;min-width:0;padding:6px 8px;border-radius:11px}
+  #brand .brand-wordmark{font-size:8px;line-height:1.15;padding:3px 5px}
+  #brand h1{font-size:clamp(11px,3.3vw,15px);line-height:1.16;margin:4px 0 1px;overflow-wrap:anywhere}
+  #brand small{display:block;font-size:8px;line-height:1.2}
+  #stats{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:5px}
+  #stats span{font-size:8px;line-height:1.15;letter-spacing:.04em}
+  #stats strong{font-size:clamp(10px,2.9vw,14px);line-height:1.2;white-space:normal;overflow-wrap:anywhere}
+  #calendar .calendar-readout{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px}
+  #month{font-size:10px;white-space:normal;line-height:1.2}
+  #countdown{font-size:13px;line-height:1.2}
+  #monthProgress{margin-top:5px}
+  #mission{width:auto}
+  #mission b{font-size:8px;letter-spacing:.08em}
+  #mission h3{font-size:11px;line-height:1.2;margin:3px 0}
+  #mission p{font-size:10px;line-height:1.25;margin:3px 0}
+  #progress{margin-top:5px}
+  #tools{
+    justify-self:stretch;
+    grid-template-columns:repeat(3,minmax(0,1fr));
+    gap:3px;
+  }
+  #tools button{min-width:0;min-height:44px;padding:4px 2px;font-size:clamp(8px,2.65vw,11px);overflow-wrap:anywhere}
+  #minibox{grid-area:minimap;position:static;justify-self:end;padding:4px;border-radius:10px}
+  #mini{width:72px;height:56px}
+  #minibox small{font-size:7px;margin:2px 0 0}
+  #minibox.minimized{display:none}
+}
+@media (orientation:landscape) and (max-height:520px){
+  #hud{
+    grid-template-columns:minmax(0,1fr) minmax(0,.8fr) minmax(0,1.35fr);
+    grid-template-areas:"brand calendar stats" "mission minimap tools";
+  }
+  #brand h1{font-size:13px}
+  #mission p{display:none}
+  #minibox{justify-self:center}
+  #mini{width:54px;height:42px}
+}
+</style></head><body><canvas id="world" aria-label="Walkable isometric city"></canvas><div id="hud"><div id="brand" class="glass"><b class="brand-wordmark">START DEAL</b><h1>REAL ESTATE WORLD</h1><small>PALM BAY • KERALA</small></div><div id="stats" class="glass"><div><span>CASH</span><strong id="cash"></strong></div><div class="worth"><span>NET WORTH</span><strong id="worth"></strong></div></div><div id="calendar" class="glass"><div class="calendar-readout"><span id="month"></span><time id="countdown" aria-label="Time remaining this month">1:00</time></div><div id="monthProgress" role="progressbar" aria-label="Month elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div><div id="mission" class="glass"><b>◈ YOUR MISSION</b><h3 id="missionTitle"></h3><p id="missionText"></p><div id="progress"><i></i></div></div><div id="tools"><button id="portfolio" title="Financial dashboard">Finance</button><button id="mapToggle" type="button" aria-controls="minibox" aria-expanded="true">Map</button><button id="settings" type="button" title="Settings">Settings</button></div><div id="minibox" class="glass"><canvas id="mini" width="180" height="140"></canvas><small>● YOU &nbsp; ◆ PROPERTY</small></div></div><div id="near" class="glass"><div><b id="nearName"></b><small id="nearSub"></small></div><button id="inspect">Inspect [E]</button></div><div id="bottom"><div id="hint" class="glass"><kbd>W A S D</kbd> / arrows Walk &nbsp; <kbd>E</kbd> Interact &nbsp; Click ground to move</div></div><div id="joy"><div id="knob"></div></div><button id="touchAction" aria-label="Inspect nearby property" hidden>Inspect</button><aside id="reportNotice" class="glass" aria-label="Latest monthly financial report" hidden>
   <div id="reportAnnouncement" role="status"></div>
   <div class="notice-actions"><button id="viewReport">View report</button><button id="dismissReport" aria-label="Dismiss monthly report">×</button></div>
 </aside>

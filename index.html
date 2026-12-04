@@ -189,11 +189,72 @@ button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
   #minibox{justify-self:center}
   #mini{width:54px;height:42px}
 }
-</style></head><body><canvas id="world" aria-label="Walkable isometric city"></canvas><div id="hud"><div id="brand" class="glass"><b class="brand-wordmark">START DEAL</b><h1>REAL ESTATE WORLD</h1><small>PALM BAY • KERALA</small></div><div id="stats" class="glass"><div><span>CASH</span><strong id="cash"></strong></div><div class="worth"><span>NET WORTH</span><strong id="worth"></strong></div></div><div id="calendar" class="glass"><div class="calendar-readout"><span id="month"></span><time id="countdown" aria-label="Time remaining this month">1:00</time></div><div id="monthProgress" role="progressbar" aria-label="Month elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div><div id="mission" class="glass"><b>◈ YOUR MISSION</b><h3 id="missionTitle"></h3><p id="missionText"></p><div id="progress"><i></i></div></div><div id="tools"><button id="portfolio" title="Financial dashboard">Finance</button><button id="mapToggle" type="button" aria-controls="minibox" aria-expanded="true">Map</button><button id="settings" type="button" title="Settings">Settings</button></div><div id="minibox" class="glass"><canvas id="mini" width="180" height="140"></canvas><small>● YOU &nbsp; ◆ PROPERTY</small></div></div><div id="near" class="glass"><div><b id="nearName"></b><small id="nearSub"></small></div><button id="inspect">Inspect [E]</button></div><div id="bottom"><div id="hint" class="glass"><kbd>W A S D</kbd> / arrows Walk &nbsp; <kbd>E</kbd> Interact &nbsp; Click ground to move</div></div><div id="joy"><div id="knob"></div></div><button id="touchAction" aria-label="Inspect nearby property" hidden>Inspect</button><aside id="reportNotice" class="glass" aria-label="Latest monthly financial report" hidden>
+/* Transient feedback shares one vertical stack, clear of both touch controls. */
+#notificationDock{
+  position:absolute;z-index:3;left:calc(12px + var(--safe-left));right:calc(12px + var(--safe-right));
+  bottom:calc(69px + var(--safe-bottom));max-width:340px;margin-inline:auto;
+  display:grid;justify-items:center;gap:5px;pointer-events:none;
+}
+#notificationDock :is(#near,#toast,#achievement,#reportNotice){
+  position:static;inset:auto;transform:none;width:100%;min-width:0;max-width:none;margin:0;
+}
+#notificationDock #near{padding:7px 10px}
+#notificationDock #near button,#notificationDock #reportNotice button{pointer-events:auto}
+#notificationDock #toast{opacity:1;padding:5px 8px;font-size:11px;border-radius:10px}
+#notificationDock #achievement{opacity:1;padding:7px 10px;text-align:center;font-size:12px}
+#notificationDock #reportNotice{padding:6px 8px;display:flex;align-items:center;gap:6px;justify-content:space-between}
+#reportAnnouncement{font-size:11px;line-height:1.25;min-width:0;overflow-wrap:anywhere}
+#reportAnnouncement b{margin-bottom:2px}
+.notice-actions{flex:none;margin:0;gap:3px}
+.notice-actions button{padding:4px 7px;min-height:44px;font-size:10px}
+#dismissReport{min-width:34px;background:var(--panel-raised);font-size:16px}
+@media (pointer:coarse),(max-width:750px),(orientation:landscape) and (max-height:520px){
+  #notificationDock{bottom:calc(134px + var(--safe-bottom));max-width:320px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  #notificationDock{left:calc(132px + var(--safe-left));right:calc(106px + var(--safe-right));bottom:calc(10px + var(--safe-bottom));width:auto;max-width:360px;margin-inline:auto;transform:none}
+}
+#stats>div{position:relative}
+.balance-direction{
+  position:absolute;top:0;right:0;line-height:1;font-size:10px;font-weight:900;font-style:normal;
+  background:var(--panel);padding-left:3px;pointer-events:none;
+}
+.balance-direction:empty{display:none}
+#cashEffect{
+  position:absolute;left:50%;top:49%;z-index:1;pointer-events:none;display:grid;justify-items:center;
+  transform:translateX(-50%);color:var(--gain);text-shadow:0 2px 8px var(--charcoal);
+}
+#cashEffect strong{font-size:clamp(18px,4vw,29px);font-weight:900}
+#cashEffect small{color:var(--white);font-weight:800}
+#cashEffect strong,#cashEffect small{animation:cash-rise 1.25s ease-out both}
+#cashEffect i{
+  position:absolute;left:50%;top:30%;width:7px;height:7px;border:1px solid #fff0ad;
+  border-radius:50%;background:#e8b64f;box-shadow:0 1px 5px #614417;
+  animation:coin-fall .85s ease-out both;animation-delay:calc(var(--coin)*42ms);
+}
+.chart-bar{transform-origin:50% var(--chart-zero);animation:chart-rise .32s cubic-bezier(.2,.8,.2,1) both;animation-delay:var(--bar-delay)}
+#achievement.active{box-shadow:0 0 14px #e8b64f36;border-color:#e8b64f88;border-top:2px solid #e8b64f}
+.audio-settings{display:grid;gap:5px;margin:0;padding:8px 10px;border:1px solid #ffffff36;border-radius:9px}
+.audio-settings label{display:flex;align-items:center;gap:8px;min-height:34px}
+.audio-settings output{margin-left:auto}
+.audio-settings input{accent-color:var(--brand-red)}
+#audioVolume{width:100%;min-height:32px;margin:0}
+@keyframes cash-rise{0%{opacity:0;transform:translateY(8px)}20%,62%{opacity:1}100%{opacity:0;transform:translateY(-25px)}}
+@keyframes coin-fall{0%{opacity:0;transform:translate(0,-3px)}20%{opacity:1}100%{opacity:0;transform:translate(calc((var(--coin) - 2.5)*18px),30px) scale(.45)}}
+@keyframes chart-rise{from{transform:scaleY(.04);opacity:.15}to{transform:scaleY(1)}}
+@media (prefers-reduced-motion:reduce){
+  #cashEffect strong,#cashEffect small,.chart-bar{animation:none}
+  #cashEffect i{display:none}
+}
+</style></head><body><canvas id="world" aria-label="Walkable isometric city"></canvas><div id="hud"><div id="brand" class="glass"><b class="brand-wordmark">START DEAL</b><h1>REAL ESTATE WORLD</h1><small>PALM BAY • KERALA</small></div><div id="stats" class="glass"><div><span>CASH</span><strong id="cash"></strong><i id="cashDirection" class="balance-direction" aria-hidden="true"></i></div><div class="worth"><span>NET WORTH</span><strong id="worth"></strong><i id="worthDirection" class="balance-direction" aria-hidden="true"></i></div></div><div id="calendar" class="glass"><div class="calendar-readout"><span id="month"></span><time id="countdown" aria-label="Time remaining this month">1:00</time></div><div id="monthProgress" role="progressbar" aria-label="Month elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div><div id="mission" class="glass"><b>◈ YOUR MISSION</b><h3 id="missionTitle"></h3><p id="missionText"></p><div id="progress"><i></i></div></div><div id="tools"><button id="portfolio" title="Financial dashboard">Finance</button><button id="mapToggle" type="button" aria-controls="minibox" aria-expanded="true">Map</button><button id="settings" type="button" title="Settings">Settings</button></div><div id="minibox" class="glass"><canvas id="mini" width="180" height="140"></canvas><small>● YOU &nbsp; ◆ PROPERTY</small></div></div><div id="bottom"><div id="hint" class="glass"><kbd>W A S D</kbd> / arrows Walk &nbsp; <kbd>E</kbd> Interact &nbsp; Click ground to move</div></div><div id="joy"><div id="knob"></div></div><button id="touchAction" aria-label="Inspect nearby property" hidden>Inspect</button><div id="notificationDock" aria-label="Game notifications">
+<div id="achievement" class="glass" role="status" hidden></div>
+<div id="toast" role="status" hidden></div>
+<aside id="reportNotice" class="glass" aria-label="Latest monthly financial report" hidden>
   <div id="reportAnnouncement" role="status"></div>
   <div class="notice-actions"><button id="viewReport">View report</button><button id="dismissReport" aria-label="Dismiss monthly report">×</button></div>
 </aside>
-<div id="achievement" class="glass" role="status"></div><div id="toast" role="status"></div><div id="panel"><div id="dialog" class="glass" role="dialog" aria-modal="true" aria-label="Game details" tabindex="-1"><button id="close" aria-label="Close panel">✕</button><div id="contents"></div></div></div><div id="start"><div class="glass"><div class="tag"><b class="brand-wordmark">START DEAL</b><span>VERSION 0.3.1</span></div><h1>REAL ESTATE<br>WORLD</h1><p>Walk the streets of Palm Bay. Find your first plot, inspect its documents, meet the seller and turn it into a real estate empire.</p><button id="play">▶ Enter the city</button><p id="saveStatus" role="status" hidden></p><div class="note">₹25,00,000 virtual starting capital • Offline • Fictional city and prices</div></div></div>
+<div id="near" class="glass"><div><b id="nearName"></b><small id="nearSub"></small></div><button id="inspect">Inspect [E]</button></div></div>
+<div id="cashEffect" aria-hidden="true" hidden></div><div id="panel"><div id="dialog" class="glass" role="dialog" aria-modal="true" aria-label="Game details" tabindex="-1"><button id="close" aria-label="Close panel">✕</button><div id="contents"></div></div></div><div id="start"><div class="glass"><div class="tag"><b class="brand-wordmark">START DEAL</b><span>VERSION 0.3.2</span></div><h1>REAL ESTATE<br>WORLD</h1><p>Walk the streets of Palm Bay. Find your first plot, inspect its documents, meet the seller and turn it into a real estate empire.</p><button id="play">▶ Enter the city</button><p id="saveStatus" role="status" hidden></p><div class="note">₹25,00,000 virtual starting capital • Offline • Fictional city and prices</div><div class="note">Audio controls are in Settings</div></div></div>
 <script>
 'use strict';const $=s=>document.getElementById(s), cv=$('world'),screen=cv.getContext('2d',{alpha:false}),mc=$('mini').getContext('2d');
 let ctx=screen;
@@ -202,7 +263,7 @@ const miniLayer=document.createElement('canvas'), miniContext=miniLayer.getConte
 miniLayer.width=180;
 miniLayer.height=140;
 const terrainPadding=144;
-let terrainView=null,miniDirty=true,miniMarker=null,zoomFactor=1;let W=0,H=0,dpr=1,zoom=1.04,cam={x:7.7,y:8.8},player={x:7.7,y:8.8,faceX:1,faceY:1,stride:0,walk:0},keys={},target=null,route=[],joy={x:0,y:0},started=false,dialogOpen=false,near=null,toastTimer,audio=null,sound=false;const ISOX=36,ISOY=18;
+let terrainView=null,miniDirty=true,miniMarker=null,zoomFactor=1;let W=0,H=0,dpr=1,zoom=1.04,cam={x:7.7,y:8.8},player={x:7.7,y:8.8,faceX:1,faceY:1,stride:0,walk:0},keys={},target=null,route=[],joy={x:0,y:0},started=false,dialogOpen=false,near=null,toastTimer;const ISOX=36,ISOY=18;
 const palette=getComputedStyle(document.documentElement);
 const CANVAS_THEME=Object.freeze({
   red:palette.getPropertyValue('--brand-red').trim(),
@@ -262,9 +323,12 @@ function showSaveStatus(message){
 }
 function leaveSession(){
   ownsSession=false;
-  $('reportNotice').hidden=true;
-  $('achievement').classList.remove('active');
+  hideReportNotice();
+  $('achievement').hidden=true;
+  $('toast').hidden=true;
+  $('cashEffect').hidden=true;
   started=false;
+  syncAudio();
   clockSample=null;
   close();
   resetInput();
@@ -299,6 +363,7 @@ async function enterCity(){
       $('start').style.display='none';
       showSaveStatus('');
       updateHUD();
+      syncAudio();
       if(ownsSession)toast('Walk to a yellow FOR SALE sign.');
       await untilExit;
     });
@@ -364,22 +429,32 @@ function unlockMilestones(){
   state.finance.achievements.push(...earned);
   return earned;
 }
-function celebrate(earned){
+function celebrate(earned,withSound=true){
   if(!earned.length)return;
   const notice=$('achievement');
   notice.textContent='Milestone reached · '+earned.map(mark=>fmt(mark)).join(' / ')+' net worth';
+  notice.hidden=false;
   notice.classList.remove('active');
   // Restart the entrance animation when a second milestone is reached.
   void notice.offsetWidth;
   notice.classList.add('active');
   clearTimeout(achievementTimer);
-  achievementTimer=setTimeout(()=>notice.classList.remove('active'),6000);
+  achievementTimer=setTimeout(()=>{notice.hidden=true;notice.classList.remove('active')},4500);
+  if(withSound)playCue('achievement');
 }
 const counters=new Map();
 function counter(id,amount){
   const current=counters.get(id);
   if(!current||!started){counters.set(id,{shown:amount,amount});$(id).textContent=fmt(amount);return}
-  if(current.amount!==amount)counters.set(id,{shown:current.shown,from:current.shown,amount,since:null});
+  if(current.amount===amount)return;
+  const direction=$(id+'Direction');
+  const up=amount>current.amount;
+  direction.textContent=up?'↑':'↓';
+  direction.className='balance-direction '+(up?'gain':'loss');
+  const previousTimeout=current.directionTimeout;
+  clearTimeout(previousTimeout);
+  const directionTimeout=setTimeout(()=>direction.textContent='',1900);
+  counters.set(id,{shown:current.shown,from:current.shown,amount,since:null,directionTimeout});
 }
 function animateCounters(now){
   for(const [id,entry] of counters){
@@ -391,7 +466,175 @@ function animateCounters(now){
     if($(id).textContent!==text)$(id).textContent=text;
   }
 }
-function value(l){return Math.round(l.price+(l.built?l.build*1.28:l.finish?l.build*.8:0))}function beep(f=480){if(!sound)return;try{audio??=new (window.AudioContext||window.webkitAudioContext)();audio.resume();let o=audio.createOscillator(),g=audio.createGain();o.type='sine';o.frequency.value=f;g.gain.setValueAtTime(.065,audio.currentTime);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+.15);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+.16)}catch(e){}}function toast(t){$('toast').textContent=t;$('toast').style.opacity=1;clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.opacity=0,3300)}function updateHUD(persist=true){ miniDirty=true;collisionBoxes=null;showNear(); counter('cash',state.cash);counter('worth',worth());updateClock();let a=state.actions,m=!a.inspect?['Explore the city','Walk to a property sign and inspect the site.',15]:!a.buy?['Your first deal','Check the documents and buy a plot.',30]:!a.build?['Become a developer','Start construction on your own plot.',50]:!a.rent?['Earn passive income','Finish construction and rent your first house.',70]:worth()<10000000?['Build your empire','Grow your net worth to ₹1 crore.',Math.min(99,75+worth()/10000000*24)]:['Tycoon achieved!','Keep developing Palm Bay.',100];$('missionTitle').textContent=m[0];$('missionText').textContent=m[1];$('progress').firstElementChild.style.width=m[2]+'%';const earned=ownsSession?unlockMilestones():[];if(persist&&save())celebrate(earned);return earned}
+function value(l){return Math.round(l.price+(l.built?l.build*1.28:l.finish?l.build*.8:0))}
+const AUDIO_PREFS_KEY='start-deal-audio-v1';
+function readAudioPrefs(){
+  const defaults={volume:55,effects:true,ambient:true,muted:true};
+  try{
+    const stored=JSON.parse(localStorage.getItem(AUDIO_PREFS_KEY));
+    if(!stored)return defaults;
+    return {
+      volume:Number.isFinite(stored.volume)?Math.max(0,Math.min(100,stored.volume)):defaults.volume,
+      effects:typeof stored.effects==='boolean'?stored.effects:defaults.effects,
+      ambient:typeof stored.ambient==='boolean'?stored.ambient:defaults.ambient,
+      muted:typeof stored.muted==='boolean'?stored.muted:defaults.muted
+    };
+  }catch{return defaults}
+}
+const audioPrefs=readAudioPrefs();
+let audioContext,masterBus,effectsBus,ambientBus,cityBed;
+let cueEnd=0,nextTraffic=0,buttonAt=-Infinity;
+const activeCues=new Set();
+const gameAudio={
+  button:[[275,.045,.025]],
+  month:[[294,.08,.07],[392,.09,.065]],
+  rent:[[440,.07,.105],[587,.08,.085],[698,.12,.06]],
+  cash:[[540,.08,.10],[720,.08,.07]],
+  growth:[[370,.095,.095],[494,.12,.07]],
+  purchase:[[220,.09,.11],[330,.10,.06]],
+  sale:[[330,.08,.10],[440,.12,.075]],
+  construction:[[247,.07,.09],[370,.09,.085],[494,.13,.06]],
+  achievement:[[330,.11,.10],[415,.10,.085],[494,.12,.08],[660,.18,.07]],
+  loss:[[277,.09,.05],[233,.14,.045]]
+};
+function primeAudio(){
+  if(document.hidden||audioPrefs.muted||audioPrefs.volume===0||(!audioPrefs.effects&&!audioPrefs.ambient))return;
+  try{
+    if(!audioContext){
+      const Audio=window.AudioContext||window.webkitAudioContext;
+      if(!Audio)return;
+      audioContext=new Audio();
+      masterBus=audioContext.createGain();
+      effectsBus=audioContext.createGain();
+      ambientBus=audioContext.createGain();
+      effectsBus.connect(masterBus);
+      ambientBus.connect(masterBus);
+      masterBus.connect(audioContext.destination);
+    }
+    syncAudio();
+  }catch{/* Audio is optional when a browser cannot start an output device. */}
+}
+function audioLevel(bus,value){
+  const now=audioContext.currentTime;
+  bus.gain.cancelScheduledValues(now);
+  bus.gain.setTargetAtTime(value,now,.025);
+}
+function clearCues(){
+  for(const source of activeCues){
+    try{source.stop()}catch{/* The source may already have ended. */}
+  }
+  activeCues.clear();
+  cueEnd=0;
+}
+function syncAudio(){
+  if(!audioContext)return;
+  const audible=started&&!document.hidden&&gameplayFocused&&!audioPrefs.muted&&audioPrefs.volume>0;
+  audioLevel(masterBus,audible?audioPrefs.volume/100:0);
+  if(!audible||!audioPrefs.effects)clearCues();
+  audioLevel(effectsBus,audioPrefs.effects?1:0);
+  audioLevel(ambientBus,audible&&audioPrefs.ambient&&!dialogOpen?.13:0);
+  if(audible&&(audioPrefs.effects||audioPrefs.ambient)){
+    if(audioContext.state==='suspended'||audioContext.state==='interrupted')audioContext.resume().catch(()=>{});
+    if(audioPrefs.ambient&&!dialogOpen&&!cityBed)startCityBed();
+  }else if(audioContext.state==='running')audioContext.suspend().catch(()=>{});
+}
+function startCityBed(){
+  try{
+    const length=audioContext.sampleRate*2;
+    const buffer=audioContext.createBuffer(1,length,audioContext.sampleRate);
+    const samples=buffer.getChannelData(0);
+    // A dedicated deterministic noise generator keeps sound independent of market prices.
+    let seed=713,smoothed=0;
+    for(let i=0;i<length;i++){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      smoothed=smoothed*.88+(seed/2147483648-1)*.12;
+      samples[i]=smoothed*.15;
+    }
+    const filter=audioContext.createBiquadFilter();
+    filter.type='lowpass';
+    filter.frequency.value=440;
+    const source=audioContext.createBufferSource();
+    source.buffer=buffer;
+    source.loop=true;
+    source.connect(filter);
+    filter.connect(ambientBus);
+    source.start();
+    cityBed=source;
+  }catch{/* The settlement and HUD remain available without the ambient bed. */}
+}
+function tone(frequency,duration,level,at,bus,endFrequency=frequency){
+  const oscillator=audioContext.createOscillator();
+  const envelope=audioContext.createGain();
+  oscillator.type='sine';
+  oscillator.frequency.setValueAtTime(frequency,at);
+  oscillator.frequency.linearRampToValueAtTime(endFrequency,at+duration);
+  envelope.gain.setValueAtTime(.0001,at);
+  envelope.gain.linearRampToValueAtTime(level,at+Math.min(duration*.35,.05));
+  envelope.gain.exponentialRampToValueAtTime(.0001,at+duration);
+  oscillator.connect(envelope);
+  envelope.connect(bus);
+  if(bus===effectsBus)activeCues.add(oscillator);
+  oscillator.onended=()=>{activeCues.delete(oscillator);oscillator.disconnect();envelope.disconnect()};
+  oscillator.start(at);
+  oscillator.stop(at+duration+.01);
+}
+function playCue(...keys){
+  if(audioContext?.state!=='running'||!started||document.hidden||!gameplayFocused||
+     audioPrefs.muted||!audioPrefs.effects||audioPrefs.volume===0)return;
+  const now=audioContext.currentTime;
+  const button=keys[0]==='button';
+  if(button&&(now<buttonAt+.12||now<cueEnd))return;
+  if(button)buttonAt=now;
+  const end=now+1.2;
+  let at=Math.max(now,cueEnd);
+  for(const key of new Set(keys)){
+    for(const [frequency,duration,level] of gameAudio[key]){
+      if(at+duration>end)return;
+      try{tone(frequency,duration,level,at,effectsBus)}catch{return}
+      at+=duration+.018;
+      cueEnd=at;
+    }
+  }
+}
+function updateCityAudio(){
+  if(audioContext?.state!=='running'||!started||dialogOpen||document.hidden||
+     !gameplayFocused||audioPrefs.muted||!audioPrefs.ambient||audioPrefs.volume===0)return;
+  const now=audioContext.currentTime;
+  if(now<nextTraffic)return;
+  nextTraffic=now+15;
+  try{tone(85,1.35,.073,now,ambientBus,52)}catch{/* Optional passing-vehicle sound. */}
+}
+function persistAudioPrefs(){
+  try{localStorage.setItem(AUDIO_PREFS_KEY,JSON.stringify(audioPrefs))}catch{/* Keep preferences for this page. */}
+  syncAudio();
+}
+function audioGesture(event){
+  if(!event.isTrusted||(!started&&event.target?.id!=='play'))return;
+  primeAudio();
+}
+document.addEventListener('click',audioGesture,true);
+document.addEventListener('keydown',audioGesture,true);
+document.addEventListener('click',event=>{
+  if(event.isTrusted&&event.target?.closest?.('button'))playCue('button');
+});
+function toast(text){
+  const notice=$('toast');
+  notice.textContent=text;
+  notice.hidden=false;
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>notice.hidden=true,3300);
+}
+let cashEffectTimer;
+function showCashEffect(amount,label){
+  if(amount<=0)return;
+  const effect=$('cashEffect');
+  effect.innerHTML='<strong>+'+fmt(amount)+'</strong><small>'+label+'</small>'+
+    Array.from({length:6},(_,i)=>'<i style="--coin:'+i+'"></i>').join('');
+  effect.hidden=false;
+  clearTimeout(cashEffectTimer);
+  cashEffectTimer=setTimeout(()=>effect.hidden=true,1250);
+}
+function updateHUD(persist=true){ miniDirty=true;collisionBoxes=null;showNear(); counter('cash',state.cash);counter('worth',worth());updateClock();let a=state.actions,m=!a.inspect?['Explore the city','Walk to a property sign and inspect the site.',15]:!a.buy?['Your first deal','Check the documents and buy a plot.',30]:!a.build?['Become a developer','Start construction on your own plot.',50]:!a.rent?['Earn passive income','Finish construction and rent your first house.',70]:worth()<10000000?['Build your empire','Grow your net worth to ₹1 crore.',Math.min(99,75+worth()/10000000*24)]:['Tycoon achieved!','Keep developing Palm Bay.',100];$('missionTitle').textContent=m[0];$('missionText').textContent=m[1];$('progress').firstElementChild.style.width=m[2]+'%';const earned=ownsSession?unlockMilestones():[];if(persist&&save())celebrate(earned);return earned}
 function resize(){
   W=cv.clientWidth||innerWidth;
   H=cv.clientHeight||innerHeight;
@@ -822,6 +1065,7 @@ function loop(ms){
   worldTime+=dt;
   tickClock(ms);
   animateCounters(ms);
+  updateCityAudio();
   step(dt);
   draw(worldTime);
   mini();
@@ -834,6 +1078,7 @@ function open(html){
   $('contents').innerHTML=html;
   $('panel').classList.add('show');
   dialogOpen=true;
+  syncAudio();
   resetInput();
   pauseClock();
   showNear();
@@ -845,6 +1090,7 @@ function open(html){
 function close(){
   if(!dialogOpen)return;
   dialogOpen=false;
+  syncAudio();
   $('panel').classList.remove('show');
   showNear();
   if(previousFocus?.isConnected)previousFocus.focus({preventScroll:true});
@@ -854,13 +1100,14 @@ $('close').onclick=close;
 $('panel').addEventListener('click',e=>{if(e.target===$('panel'))close()});
 $('dialog').addEventListener('keydown',e=>{
   if(e.key!=='Tab')return;
-  const buttons=$('dialog').querySelectorAll('button:not(:disabled)');
+  const buttons=$('dialog').querySelectorAll('button:not(:disabled),input:not(:disabled),select:not(:disabled)');
   const first=buttons[0],last=buttons[buttons.length-1];
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
   if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
 });
-function field(label,v){return `<div><small>${label}</small><b>${v}</b></div>`}function action(id,label,disabled=false,secondary=false){return `<button id="${id}" ${disabled?'disabled':''} class="${secondary?'secondary':''}">${label}</button>`}function inspect(){if(!started||!ownsSession)return;let l=nearest();if(!l){toast('Walk closer to a FOR SALE sign.');return}state.actions.inspect++;updateHUD();beep();let status=l.built?'Completed villa':l.finish?'Under construction':l.owned?'Owned land':'Land for sale';open(`<div class="eyebrow">${status.toUpperCase()} • PALM BAY</div><h2>${l.name}</h2><p>${l.desc} ${l.owned?'You own this property.':'The seller is ready to discuss a deal.'}</p><div class="data">${field('Market value',fmt(value(l)))}${field('Plot area','8 cents')}${field('Build cost',fmt(l.build))}${field('Potential monthly rent',fmt(l.rent))}</div><p>${l.checked?(l.risk?'⚠ Document check: land-use restriction. Construction is not permitted in this simulation.':'✓ Document check: clear for residential development.'):'Documents not yet verified. Check before buying.'}${l.finish?'<br>Construction completes in month '+l.finish+'.':''}${l.rented?'<br>✓ Tenant active.':''}</p><div class="actions">${!l.checked?action('check','Verify documents · ₹5,000',state.cash<5000,true):''}${!l.owned?action('buy','Buy property · '+fmt(value(l)),state.cash<value(l)):''}${l.owned&&!l.built&&!l.finish?action('build','Start villa construction · '+fmt(l.build),state.cash<l.build||l.risk):''}${l.owned&&l.built&&!l.rented?action('rent','Find tenant · '+fmt(l.rent)+'/month'):''}${l.owned?action('sell','Sell property · '+fmt(Math.round(value(l)*.97)),!!l.finish,true):''}</div>`);function bind(id,fn){if($(id))$(id).onclick=fn}bind('check',()=>{if(l.checked||state.cash<5000)return;state.cash-=5000;state.finance.opening.verification+=5000;l.checked=true;updateHUD();inspect();toast(l.risk?'Land-use restriction found.':'Documents verified.');beep(620)});bind('buy',()=>{if(l.owned||state.cash<value(l))return;const price=value(l);state.cash-=price;state.finance.opening.investment+=price;l.owned=true;state.actions.buy++;updateHUD();close();toast('Property purchased! '+l.name);beep(760)});bind('build',()=>{if(l.finish||l.built||l.risk||state.cash<l.build)return;const before=value(l);state.cash-=l.build;state.finance.opening.investment+=l.build;l.finish=state.month+2;state.finance.opening.developmentAdjustment+=value(l)-before-l.build;state.actions.build++;updateHUD();close();toast('Construction started. Visit again in 2 months.');beep(650)});bind('rent',()=>{if(!l.owned||!l.built||l.rented)return;l.rented=true;state.actions.rent++;updateHUD();close();toast('Tenant moved in! '+fmt(l.rent)+' per month.');beep(800)});bind('sell',()=>{if(!l.owned||l.finish)return;const gross=value(l),p=Math.round(gross*.97);state.finance.opening.saleProceeds+=gross;state.finance.opening.saleFees+=gross-p;state.cash+=p;l.owned=false;l.rented=false;updateHUD();close();toast('Sale completed · '+fmt(p));beep(700)})}
+function field(label,v){return `<div><small>${label}</small><b>${v}</b></div>`}function action(id,label,disabled=false,secondary=false){return `<button id="${id}" ${disabled?'disabled':''} class="${secondary?'secondary':''}">${label}</button>`}function inspect(){if(!started||!ownsSession)return;let l=nearest();if(!l){toast('Walk closer to a FOR SALE sign.');return}state.actions.inspect++;updateHUD();let status=l.built?'Completed villa':l.finish?'Under construction':l.owned?'Owned land':'Land for sale';open(`<div class="eyebrow">${status.toUpperCase()} • PALM BAY</div><h2>${l.name}</h2><p>${l.desc} ${l.owned?'You own this property.':'The seller is ready to discuss a deal.'}</p><div class="data">${field('Market value',fmt(value(l)))}${field('Plot area','8 cents')}${field('Build cost',fmt(l.build))}${field('Potential monthly rent',fmt(l.rent))}</div><p>${l.checked?(l.risk?'⚠ Document check: land-use restriction. Construction is not permitted in this simulation.':'✓ Document check: clear for residential development.'):'Documents not yet verified. Check before buying.'}${l.finish?'<br>Construction completes in month '+l.finish+'.':''}${l.rented?'<br>✓ Tenant active.':''}</p><div class="actions">${!l.checked?action('check','Verify documents · ₹5,000',state.cash<5000,true):''}${!l.owned?action('buy','Buy property · '+fmt(value(l)),state.cash<value(l)):''}${l.owned&&!l.built&&!l.finish?action('build','Start villa construction · '+fmt(l.build),state.cash<l.build||l.risk):''}${l.owned&&l.built&&!l.rented?action('rent','Find tenant · '+fmt(l.rent)+'/month'):''}${l.owned?action('sell','Sell property · '+fmt(Math.round(value(l)*.97)),!!l.finish,true):''}</div>`);function bind(id,fn){if($(id))$(id).onclick=fn}bind('check',()=>{if(l.checked||state.cash<5000)return;state.cash-=5000;state.finance.opening.verification+=5000;l.checked=true;updateHUD();inspect();toast(l.risk?'Land-use restriction found.':'Documents verified.');playCue('loss')});bind('buy',()=>{if(l.owned||state.cash<value(l))return;const price=value(l);state.cash-=price;state.finance.opening.investment+=price;l.owned=true;state.actions.buy++;updateHUD();close();toast('Property purchased! '+l.name);playCue('purchase')});bind('build',()=>{if(l.finish||l.built||l.risk||state.cash<l.build)return;const before=value(l);state.cash-=l.build;state.finance.opening.investment+=l.build;l.finish=state.month+2;state.finance.opening.developmentAdjustment+=value(l)-before-l.build;state.actions.build++;updateHUD();close();toast('Construction started. Visit again in 2 months.');playCue('button')});bind('rent',()=>{if(!l.owned||!l.built||l.rented)return;l.rented=true;state.actions.rent++;updateHUD();close();toast('Tenant moved in! '+fmt(l.rent)+' per month.');playCue('button')});bind('sell',()=>{if(!l.owned||l.finish)return;const gross=value(l),p=Math.round(gross*.97);state.finance.opening.saleProceeds+=gross;state.finance.opening.saleFees+=gross-p;state.cash+=p;l.owned=false;l.rented=false;updateHUD();close();if(ownsSession){toast('Sale completed · '+fmt(p));showCashEffect(p,'Sale proceeds');playCue('sale','cash')}})}
 function settleMonth(){
+  const preCloseWorth=worth();
   const closed=state.month;
   const opening=state.finance.opening;
   state.month++;
@@ -896,13 +1143,26 @@ function settleMonth(){
   // One atomic save commits the period, next countdown and the updated balance.
   if(!save())return;
   announceReport(report);
-  celebrate(earned);
-  beep(550);
+  celebrate(earned,false);
+  if(rent)showCashEffect(rent,'Rental income');
+  const wealthDelta=report.worth-preCloseWorth;
+  const cue=earned.length?['achievement']:['month'];
+  if(rent)cue.push('rent');
+  if(completed)cue.push('construction');
+  if(!earned.length&&(wealthDelta<0||report.worthChange<0))cue.push('loss');
+  else if(!earned.length&&wealthDelta>0&&report.worthChange>0&&!rent&&!completed)cue.push('growth');
+  playCue(...cue);
 }
 function changeClass(amount){return amount>0?'gain':amount<0?'loss':''}
 function signedMoney(amount){return amount>0?'↑ +'+fmt(amount):amount<0?'↓ −'+fmt(-amount):fmt(0)}
 function signedField(label,amount){return field(label,'<span class="'+changeClass(amount)+'">'+signedMoney(amount)+'</span>')}
+let reportTimer;
+function hideReportNotice(){
+  clearTimeout(reportTimer);
+  $('reportNotice').hidden=true;
+}
 function announceReport(report){
+  clearTimeout(reportTimer);
   const notice=$('reportNotice');
   $('reportAnnouncement').innerHTML='<b>'+monthLabel(report.month)+' closed</b>Cash <span class="'+changeClass(report.cashChange)+'">'+
     signedMoney(report.cashChange)+'</span> · Wealth <span class="'+changeClass(report.worthChange)+'">'+signedMoney(report.worthChange)+'</span>';
@@ -910,15 +1170,16 @@ function announceReport(report){
   notice.classList.remove('arrive');
   void notice.offsetWidth;
   notice.classList.add('arrive');
+  reportTimer=setTimeout(hideReportNotice,5000);
 }
-$('dismissReport').onclick=()=>{$('reportNotice').hidden=true};
+$('dismissReport').onclick=hideReportNotice;
 $('viewReport').onclick=()=>{
   if(started&&ownsSession)showReport(state.finance.history.at(-1)?.month);
 };
 function showReport(month){
   const report=state.finance.history.find(row=>row.month===month);
   if(!report)return;
-  $('reportNotice').hidden=true;
+  hideReportNotice();
   const percent=report.growthPercent===null?'No opening balance':
     (report.growthPercent>0?'+':'')+report.growthPercent.toFixed(2)+'%';
   open(`<div class="eyebrow">MONTHLY FINANCIAL REPORT</div><h2>${monthLabel(month)}</h2>
@@ -955,7 +1216,7 @@ function setupChart(reports){
     const position=value=>16+(high-value)/(high-low||1)*92;
     const zero=position(0),slot=360/values.length;
     $('chartGraphic').innerHTML=`<line x1="0" x2="360" y1="${zero}" y2="${zero}" class="chart-baseline"/>`+
-      values.map((value,i)=>`<rect data-index="${i}" class="chart-bar ${value<0?'negative':'positive'}${i===selected?' selected':''}" x="${i*slot+3}" y="${Math.min(zero,position(value))}" width="${slot-6}" height="${Math.max(3,Math.abs(position(value)-zero))}" rx="3"/>`).join('');
+      values.map((value,i)=>`<rect data-index="${i}" style="--bar-delay:${i*24}ms;--chart-zero:${zero}px" class="chart-bar ${value<0?'negative':'positive'}${i===selected?' selected':''}" x="${i*slot+3}" y="${Math.min(zero,position(value))}" width="${slot-6}" height="${Math.max(3,Math.abs(position(value)-zero))}" rx="3"/>`).join('');
     slider.value=selected;
     slider.setAttribute('aria-valuetext',monthLabel(reports[selected].month));
     $('chartValue').textContent=monthLabel(reports[selected].month)+' · '+spec.label+' '+signedMoney(values[selected]);
@@ -1016,19 +1277,31 @@ function showSettings(){
       ${action('zoomIn','+ Zoom in',false,true)}
     </div>
     <div class="actions">
-      ${action('sound',sound?'Sound on':'Sound off',false,true)}
+      <fieldset class="audio-settings"><legend>Audio</legend>
+      <label for="audioVolume">Master volume <output id="volumeValue" for="audioVolume">${audioPrefs.volume}%</output></label>
+      <input id="audioVolume" type="range" min="0" max="100" value="${audioPrefs.volume}">
+      <label><input id="audioEffects" type="checkbox" ${audioPrefs.effects?'checked':''}> Sound effects</label>
+      <label><input id="audioAmbient" type="checkbox" ${audioPrefs.ambient?'checked':''}> Ambient city sounds</label>
+      <label><input id="audioMute" type="checkbox" ${audioPrefs.muted?'checked':''}> Mute all</label>
+      </fieldset>
       ${fullscreenAvailable?action('screenMode',activeFullscreen()?'Exit full screen':'Enter full screen',false,true):''}
       ${action('resume','Resume game')}${action('saveExit','Save & return to title',false,true)}
     </div>`);
   $('zoomIn').onclick=()=>{if(zoom<1.65){zoomFactor*=1.15;updateZoom()}};
   $('zoomOut').onclick=()=>{if(zoom>.58){zoomFactor/=1.15;updateZoom()}};
-  $('sound').setAttribute('aria-pressed',String(sound));
-  $('sound').onclick=()=>{
-    sound=!sound;
-    $('sound').textContent=sound?'Sound on':'Sound off';
-    $('sound').setAttribute('aria-pressed',String(sound));
-    beep();
+  $('audioVolume').oninput=e=>{
+    audioPrefs.volume=Number(e.target.value);
+    if(e.isTrusted&&!audioContext)primeAudio();
+    $('volumeValue').textContent=audioPrefs.volume+'%';
+    persistAudioPrefs();
   };
+  for(const [id,key] of [['audioEffects','effects'],['audioAmbient','ambient'],['audioMute','muted']]){
+    $(id).onchange=e=>{
+      audioPrefs[key]=e.target.checked;
+      if(e.isTrusted)primeAudio();
+      persistAudioPrefs();
+    };
+  }
   if(fullscreenAvailable){
     $('screenMode').setAttribute('aria-pressed',String(Boolean(activeFullscreen())));
     $('screenMode').onclick=toggleFullscreen;
@@ -1038,11 +1311,12 @@ function showSettings(){
 }
 $('settings').onclick=showSettings;
 $('portfolio').onclick=showFinance;
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(!started)return;if(k==='escape'){close();return}if(dialogOpen)return;if(k.startsWith('arrow'))e.preventDefault();keys[k]=true;if(k==='e'&&!e.repeat)inspect()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>{gameplayFocused=false;resetInput();pauseClock()});
-window.addEventListener('focus',()=>{gameplayFocused=true;clockSample=null});
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(!started)return;if(k==='escape'){close();return}if(dialogOpen)return;if(k.startsWith('arrow'))e.preventDefault();keys[k]=true;if(k==='e'&&!e.repeat)inspect()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>{gameplayFocused=false;syncAudio();resetInput();pauseClock()});
+window.addEventListener('focus',()=>{gameplayFocused=true;clockSample=null;syncAudio()});
 window.addEventListener('pagehide',()=>{pauseClock();leaveSession()});
 document.addEventListener('visibilitychange',()=>{
   clockSample=null;
+  syncAudio();
   if(document.hidden){resetInput();last=null;pauseClock()}
 });
 cv.addEventListener('pointerdown',e=>{

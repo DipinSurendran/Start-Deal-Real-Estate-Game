@@ -5,10 +5,10 @@ function value(l){return Math.round(l.price+(l.built?l.build*1.28:l.finish?l.bui
 function propertyValue(data=state){return data.lots.reduce((sum,lot)=>sum+(lot.owned?value(lot):0),0)}
 function worth(data=state){
   // There are no loans, payables or other liabilities in the current economy.
-  return data.cash+propertyValue(data);
+  return data.cash+propertyValue(data)+fleetValue(data);
 }
 function openingBalances(data){
-  return {cash:data.cash,worth:worth(data),verification:0,saleFees:0,investment:0,saleProceeds:0,developmentAdjustment:0};
+  return {cash:data.cash,worth:worth(data),verification:0,saleFees:0,investment:0,saleProceeds:0,developmentAdjustment:0,...Object.fromEntries(VEHICLE_MONTH_FIELDS.map(key=>[key,0]))};
 }
 function initFinance(data){
   data.finance??={history:[],achievements:[],opening:openingBalances(data)};
@@ -17,7 +17,7 @@ function initFinance(data){
 
 function newLot(plot){return {...plot,owned:false,checked:false,built:plot.prebuilt===true,finish:0,rented:false,occupied:false,invested:0,actualIncome:0,actualExpense:0}}
 function newGame(){
-  return {worldVersion:2,cash:2500000,month:1,lots:lots0.map(newLot),
+  return {worldVersion:3,cash:2500000,month:1,vehicles:[],nextVehicleId:1,lots:lots0.map(newLot),
           actions:{inspect:0,buy:0,build:0,rent:0},monthElapsed:0};
 }
 const ledgerFields=['previousCash','cash','rent','expenses','verification','saleFees','investment','saleProceeds',
@@ -27,11 +27,14 @@ function numericFields(source,fields){
   if(!source||!fields.every(key=>Number.isFinite(source[key])))throw Error('Invalid save');
   return Object.fromEntries(fields.map(key=>[key,source[key]]));
 }
+function optionalLedger(row,fields){
+  return Object.fromEntries(fields.map(key=>[key,Number.isFinite(row?.[key])?row[key]:0]));
+}
 function decodeGame(data){
   if(!Number.isFinite(data?.cash)||!Number.isSafeInteger(data.month)||data.month<1||
-     !Array.isArray(data.lots)||![9,lots0.length].includes(data.lots.length)||!data.actions||(data.worldVersion!==undefined&&data.worldVersion!==2))throw Error('Invalid save');
+     !Array.isArray(data.lots)||![9,lots0.length].includes(data.lots.length)||!data.actions||(data.worldVersion!==undefined&&![2,3].includes(data.worldVersion)))throw Error('Invalid save');
   const game={
-    worldVersion:2,cash:data.cash,month:data.month,
+    worldVersion:3,...decodeFleet(data),cash:data.cash,month:data.month,
     monthElapsed:Number.isFinite(data.monthElapsed)?Math.max(0,Math.min(MONTH_MS-1,data.monthElapsed)):0,
     actions:numericFields(data.actions,Object.keys(newGame().actions)),
     // Plot names, descriptions and coordinates come only from the game's trusted map.
@@ -52,14 +55,14 @@ function decodeGame(data){
   if(data.finance){
     if(!Array.isArray(data.finance.history)||!Array.isArray(data.finance.achievements))throw Error('Invalid save');
     game.finance={
-      opening:numericFields(data.finance.opening,openingFields),
+      opening:{...numericFields(data.finance.opening,openingFields),...optionalLedger(data.finance.opening,VEHICLE_MONTH_FIELDS)},
       achievements:data.finance.achievements.filter(value=>[5000000,10000000,50000000,100000000].includes(value)),
       history:data.finance.history.map(row=>{
         if(!Number.isSafeInteger(row?.month)||row.month<1||row.month>=game.month)throw Error('Invalid save');
         const growthPercent=row.growthPercent;
         if(growthPercent!==null&&!Number.isFinite(growthPercent))throw Error('Invalid save');
         const extra={};
-        for(const field of ['maintenance','farmIncome','hotelIncome','vacancies'])extra[field]=Number.isFinite(row[field])?row[field]:0;
+        for(const field of ['maintenance','farmIncome','hotelIncome','vacancies',...VEHICLE_REPORT_FIELDS])extra[field]=Number.isFinite(row[field])?row[field]:0;
         return {month:row.month,...numericFields(row,ledgerFields),...extra,growthPercent};
       })
     };
@@ -106,14 +109,16 @@ function advanceEconomy(game, random=Math.random){
     }
   }
   const income=rent+farmIncome+hotelIncome;
-  game.cash+=income-maintenance;
-  const expenses=opening.verification+opening.saleFees+maintenance;
+  const vehicle=settleVehicleMonth(game);
+  game.cash+=income-maintenance-vehicle.maintenance;
+  const expenses=opening.verification+opening.saleFees+maintenance+vehicle.maintenance+opening.vehicleFuel+opening.vehicleService;
   const currentWorth=worth(game);
   const report={
     month:closed,previousCash:opening.cash,cash:game.cash,rent,expenses,
     verification:opening.verification,saleFees:opening.saleFees,
     investment:opening.investment,saleProceeds:opening.saleProceeds,
-    maintenance,farmIncome,hotelIncome,vacancies,
+    maintenance,farmIncome,hotelIncome,vacancies,...optionalLedger(opening,VEHICLE_MONTH_FIELDS),
+    vehicleMaintenance:vehicle.maintenance,vehicleDepreciation:vehicle.depreciation,vehicleAssetValue:fleetValue(game),
     operatingResult:income-expenses,cashChange:game.cash-opening.cash,
     appreciation,developmentAdjustment,propertyValue:propertyValue(game),
     previousWorth:opening.worth,worth:currentWorth,worthChange:currentWorth-opening.worth,

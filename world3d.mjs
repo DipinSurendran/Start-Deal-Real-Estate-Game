@@ -350,6 +350,35 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
       paint('ball',kind==='spire'?'hub':'foliage',x,1.46,y,.60,.58,.60,0,0,true);
     }
   }
+  if(world.showroom){
+    const b=world.showroom.building,w=b.right-b.left,d=b.bottom-b.top,cx=(b.left+b.right)/2,cz=(b.top+b.bottom)/2;
+    box('pavement',cx,.067,b.bottom+.43,w+.34,.043,.91);
+    box('concrete',cx,.097,cz,w,.19,d);
+    box('concrete',cx,.63,b.top+.09,w,1.10,.17,true);
+    box('roof',cx,1.28,cz,w+.21,.16,d+.28,true);
+    for(const x of [b.left+.11,cx,b.right-.11]){
+      box('trim',x,.65,b.bottom-.03,.10,1.14,.10,true);
+      box('dark',x,.64,b.top+.03,.12,1.10,.10);
+    }
+    for(const s of [-1,1]){
+      const x=cx+s*(w*.5-.09);
+      box('shopfront',x,.69,cz,.07,.76,d*.77);
+      box('dark',x,1.002,cz,.082,.055,d*.82);
+    }
+    box('red',cx,1.12,b.bottom+.035,w,.22,.12);
+    for(const bay of world.bays){
+      box('pavement',bay.x,.060,bay.y,.91,.034,.98);
+      for(const side of [-1,1])box('stripe',bay.x+side*.39,.088,bay.y,.025,.006,.88);
+    }
+    for(const station of world.fuelStations){
+      const pump=world.fuelPump(station);
+      box('concrete',pump.x,.085,pump.y,.61,.08,.44);
+      box('red',pump.x,.37,pump.y,.19,.57,.22);
+      box('ink',pump.x,.48,pump.y+.124,.12,.10,.014);
+      box('light',pump.x,.62,pump.y+.125,.12,.047,.02);
+      box('dark',pump.x-.16,.33,pump.y,.026,.29,.028);
+    }
+  }
   for(const {type,kind,casts,parts} of batches.values()){
     const source=geometry(type,'batch:'+kind);
     source.material=material(kind);
@@ -595,6 +624,127 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
     }
     return root;
   });
+  function facilitySign(label,x,y,z,width){
+    const board=B.MeshBuilder.CreatePlane(label,{width,height:.27,sideOrientation:B.Mesh.DOUBLESIDE},scene);
+    board.position.set(x,y,z);
+    board.isPickable=false;
+    board.billboardMode=B.Mesh.BILLBOARDMODE_Y;
+    const material=new B.StandardMaterial(label,scene);
+    const texture=new B.DynamicTexture(label,{width:512,height:96},scene,false);
+    texture.drawText(label.toUpperCase(),null,62,'bold 35px sans-serif','#fff','#23343c',true);
+    material.diffuseTexture=texture;material.emissiveTexture=texture;
+    material.disableLighting=true;material.emissiveColor=rgb('#d9d9d9');
+    board.material=material;
+  }
+
+  function ownedModel(model,color,name){
+    const spec=world.vehicleModels[model],root=new B.TransformNode(name,scene);
+    const {width:w,length:l,roof}=spec;
+    const wheels=[],signals=[];
+    const bike=model==='moto';
+    let door=null;
+    const part=(type,c,x,y,z,sx,sy,sz,parent=root)=>solid(parent,type,c,x,y,z,sx,sy,sz);
+    if(bike){
+      part('underbody',color,0,.20,.035,w,.17,l*.72);
+      part('ball',color,0,.255,.06,w*.87,.12,l*.38);
+      part('shoe','ink',0,.274,-.083,w*.84,.06,l*.45);
+      part('pole','dark',0,.218,l*.32,.034,.20,.031);
+      part('box','hub',0,.334,l*.29,w*1.26,.02,.026);
+      part('ball','light',0,.264,l*.4,.094,.075,.061);
+      part('ball','tail',0,.215,-l*.45,.09,.041,.035);
+    }else{
+      const flat=model==='sport'||model==='luxury';
+      part('underbody',color,0,.137,0,w,.228,l);
+      part('greenhouse','glazing',0,.236+roof*.14,-l*.067,w*.77,roof,l*(model==='pickup'?.46:.61));
+      part('underbody',color,0,.265+roof*.36,-l*.075,w*.70,.053,l*(model==='pickup'?.26:.31));
+      part('box','dark',0,.102,l*.498,w*.70,.045,.021);
+      part('box','dark',0,.117,-l*.498,w*.77,.042,.020);
+      if(model==='pickup'){
+        part('box','dark',0,.222,-l*.316,w*.76,.029,l*.30);
+        for(const side of [-1,1])part('box',color,side*w*.422,.25,-l*.315,.043,.074,l*.31);
+      }
+      for(const side of [-1,1]){
+        part('box','hub',side*w*.465,.188,-.018,.009,.016,.054);
+        part('ball','dark',side*w*.46,.242,l*.11,.095,.036,.063);
+        part('box','light',side*w*.326,.155,l*.477,w*.23,flat?.026:.048,.028);
+        part('box','tail',side*w*.346,.153,-l*.477,w*.24,flat?.027:.044,.026);
+        const a=part('box','gold',side*w*.408,.159,l*.492,w*.115,.025,.028);
+        const b=part('box','gold',side*w*.41,.159,-l*.490,w*.10,.022,.026);
+        a.setEnabled(false);b.setEnabled(false);signals.push({side,a,b});
+      }
+      door=new B.TransformNode('door hinge',scene);
+      door.parent=root;door.position.set(-w*.457,.178,l*.118);
+      part('box',color,0,0,-l*.115,.018,.083,l*.215,door);
+      part('box','hub',-.013,.017,-l*.179,.016,.012,.035,door);
+    }
+    const wheelWidth=bike?.048:.083;
+    for(const ax of [-1,1])for(const s of bike?[0]:[-1,1]){
+      const pivot=new B.TransformNode('steering axle',scene);
+      pivot.parent=root;pivot.position.set(s*w*.435,.078,laneAxle(ax,l));
+      const roll=new B.TransformNode('wheel rolling',scene);roll.parent=pivot;
+      const tyre=part('tyre','ink',0,0,0,bike?.168:.158,wheelWidth,.163,roll);
+      tyre.rotation.z=Math.PI/2;
+      const hub=part('pole','hub',(s||1)*wheelWidth*.50,0,0,.086,.019,.086,roll);
+      hub.rotation.z=Math.PI/2;
+      part('box','dark',(s||1)*wheelWidth*.62,0,0,.01,.057,.015,roll);
+      wheels.push({pivot,roll,front:ax===1});
+    }
+    return {root,wheels,door,signals};
+  }
+  function laneAxle(sign,length){return length*(sign>0?.31:-.30)}
+  const ownerMeshes=new Map();
+  let preview,previewKey='';
+  if(world.showroom){
+    const b=world.showroom.building,depth=(b.top+b.bottom)/2+.1;
+    for(const [index,model,color] of [[0,'sport','red'],[2,'hatch','trim']]){
+      const display=ownedModel(model,color,'showroom '+model);
+      display.root.position.set(b.left+.78+1.54*index,.181,depth);
+      display.root.rotation.y=-.43;
+    }
+    facilitySign(world.showroom.name,(b.left+b.right)/2,1.17,b.bottom+.11,3.56);
+    for(const f of world.fuelStations){const pump=world.fuelPump(f);facilitySign(f.name,pump.x,.84,pump.y,1.94)}
+  }
+  function showFleet(frame){
+    if(world.showroom&&Math.hypot(world.showroom.x-frame.player.x,world.showroom.y-frame.player.y)<30){
+      const choice=frame.showroomPreview??{model:'premium',color:'teal'};
+      const key=choice.model+'/'+choice.color;
+      if(previewKey!==key){
+        preview?.root.dispose();
+        preview=ownedModel(choice.model,choice.color,'showroom display');
+        const b=world.showroom.building;
+        preview.root.position.set(b.left+2.32,.181,(b.top+b.bottom)/2+.1);
+        preview.root.rotation.y=-.43;
+        previewKey=key;
+      }
+    }
+    const active=frame.driving?.car?.id;
+    const visible=new Set();
+    for(const v of frame.vehicles??[]){
+      if(v.id!==active&&Math.hypot(v.x-frame.player.x,v.y-frame.player.y)>25)continue;
+      visible.add(v.id);
+      let mesh=ownerMeshes.get(v.id);
+      if(!mesh){mesh=ownedModel(v.model,v.color,'owned vehicle '+v.id);ownerMeshes.set(v.id,mesh)}
+      mesh.root.position.set(v.x,.073,v.y);
+      mesh.root.rotation.y=v.heading;
+      const motion=v.id===active?frame.driving:null;
+      for(const w of mesh.wheels){
+        if(w.front)w.pivot.rotation.y=(motion?.steer??0)*.34;
+        if(motion)w.roll.rotation.x=motion.wheel;
+      }
+      if(mesh.door){
+        const remaining=frame.doorPulse?.id===v.id?frame.doorPulse.until-frame.time:0;
+        mesh.door.rotation.y=remaining>0?-Math.sin(Math.PI*Math.min(1,remaining/.53))*.82:0;
+      }
+      for(const signal of mesh.signals){
+        const on=motion&&motion.steer===signal.side&&Math.abs(motion.speed)<2.2&&Math.floor(frame.time*3)%2===0;
+        signal.a.setEnabled(Boolean(on));signal.b.setEnabled(Boolean(on));
+      }
+    }
+    for(const [id,mesh] of ownerMeshes){
+      if(visible.has(id))continue;
+      mesh.root.dispose();ownerMeshes.delete(id);
+    }
+  }
   const cursor=solid(null,'pole','gold',0,.09,0,.27,.026,.27);
   cursor.setEnabled(false);
   setQuality(quality);
@@ -690,7 +840,7 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
     engine.setHardwareScalingLevel(1/resolution);
     engine.resize();
   }
-  let heading=0,lastX=NaN,lastZ=NaN,revision,streamX=Infinity,streamZ=Infinity;
+  let heading=0,lastX=NaN,lastZ=NaN,revision,streamX=Infinity,streamZ=Infinity,followingCar=null,lastCarHeading=0,footZoom=6.7;
   function render(frame){
     if(revision!==frame.revision||Math.hypot(frame.player.x-streamX,frame.player.y-streamZ)>2){
       syncPlots(frame.lots,frame.month,frame.player);
@@ -700,9 +850,26 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
     const dx=player.x-lastX,dz=player.y-lastZ;
     if(player.walk&&Math.hypot(dx,dz)>.001)heading=Math.atan2(dx,dz);
     lastX=player.x;lastZ=player.y;
-    pointActor(avatar,lastX,lastZ,heading,player.walk,player.stride,time,dt,player.running);
-    contact.position.set(lastX,.081,lastZ);
-    const position=v(lastX,.58,lastZ);
+    const vehicle=frame.driving?.car;
+    avatar.root.setEnabled(!vehicle);
+    contact.setEnabled(!vehicle);
+    if(!vehicle){
+      pointActor(avatar,lastX,lastZ,heading,player.walk,player.stride,time,dt,player.running);
+      contact.position.set(lastX,.081,lastZ);
+      if(followingCar!==null){camera.radius=footZoom;followingCar=null}
+    }else{
+      if(followingCar!==vehicle.id){
+        footZoom=camera.radius;
+        camera.radius=Math.max(5.5,Math.min(camera.radius,7.5));
+        camera.alpha=-Math.PI/2-vehicle.heading;
+        followingCar=vehicle.id;lastCarHeading=vehicle.heading;
+      }
+      const turn=Math.atan2(Math.sin(vehicle.heading-lastCarHeading),Math.cos(vehicle.heading-lastCarHeading));
+      camera.alpha-=turn*(1-Math.exp(-dt*8));
+      lastCarHeading+=turn*(1-Math.exp(-dt*8));
+    }
+    showFleet(frame);
+    const position=v(lastX,vehicle ? .42 : .58,lastZ);
     B.Vector3.LerpToRef(center,position,B.Vector3.DistanceSquared(center,position)>16?1:1-Math.exp(-dt*9),center);
     camera.target.copyFrom(center);
     const crowdRange=14+camera.radius*.55;

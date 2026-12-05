@@ -24,3 +24,13 @@ The rollback checkpoint for this expansion is the Version 0.5.1 development comm
 The saved game JSON carries worldVersion 2 while the Supabase row schema version stays unchanged. Nine-property saves initialize the additional catalog entries as unowned and preserve the original cash, clock and ledger. Capital invested for legacy holdings is estimated from the information available in their saves. Cloud authentication and sync use the same interface as before.
 
 Art uses original procedural geometry and textures, with no imported models, external texture packs or licensed audio additions. Distant property models simplify before unloading. Terrain and main roads remain batched, while active parcel models and signs load near the player. Classic 2D supports the same expanded property catalog and collision map with simplified graphics.
+
+## Version 0.5.3
+
+The rollback checkpoint is the Version 0.5.2 development commit a99485b55b8d72d2957e8fbd98fbee292979e4e6. Finance opens My vehicles. From the garage, navigate to Palm Bay Motor House, an owned vehicle, or one of three fuel and service stops. The dealership displays original fictional models and updates its central display to match the selected model and paint.
+
+Enter an owned parked vehicle with E or the contextual touch button. Use WASD or arrows, Space for handbrake, H for horn, F for service, and E to exit after slowing down. On touchscreens, the driving HUD replaces the walking joystick. A map selection remains a waypoint while driving. Third-person orbit and zoom still work. If access is blocked, the garage can recover an owned vehicle to a free showroom bay.
+
+Vehicle data and pure driving calculations are in vehicle-data.js. Vehicle interactions and HUD are in vehicles.js. Vehicle sound synthesis uses the existing settings and effects bus through vehicle-audio.js. world3d.mjs builds and animates the original procedural vehicles. No third-party vehicle meshes, brands, or audio files were added. Classic 2D retains vehicle ownership and driving with simplified visuals.
+
+Game JSON advances to worldVersion 3. Earlier saves load with empty garages, and the original player-save table, row schema version, account permissions and credentials are unchanged. Vehicle purchases and sales are capital flows. Fuel, service fees and maintenance are cash expenses. Monthly depreciation and condition changes affect vehicle asset value separately.

@@ -348,12 +348,49 @@ button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
 .market-results li{margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid #ffffff23}
 .market-results button,.market-legend button{min-height:44px;margin-top:5px}
 .city-map{display:block;width:min(100%,360px);margin:auto;border-radius:11px}
+#driveHud{position:absolute;inset:0;z-index:3;pointer-events:none}
+.drive-gauge{
+  position:absolute;top:calc(100px + var(--safe-top));left:calc(11px + var(--safe-left));
+  display:grid;gap:2px;padding:9px 12px;min-width:105px;background:#171b22d9
+}
+#driveSpeed{font-size:22px;font-variant-numeric:tabular-nums}
+#driveFuel,#driveWaypoint{font-size:11px;color:var(--muted)}
+.drive-bottom{position:absolute;bottom:calc(12px + var(--safe-bottom));left:calc(10px + var(--safe-left));right:calc(10px + var(--safe-right));display:flex;justify-content:space-between;align-items:end;gap:5px}
+.drive-steer,.drive-pedals,.drive-actions{display:flex;gap:4px;flex-wrap:wrap;align-items:center}
+.drive-actions{justify-content:center;max-width:235px;margin:auto}
+#driveHud button{pointer-events:auto;min-height:44px;min-width:44px;padding:5px 7px;font-size:11px;touch-action:none;background:#171b22df;color:var(--white);border:1px solid #ffffff38}
+#driveHud button.pressed,#driveHud button:active,#driveHud [data-drive="throttle"]{background:var(--brand-red)}
+#driveHud [data-drive="throttle"],#driveHud [data-drive="brake"]{min-height:55px}
+.driving #notificationDock{bottom:calc(131px + var(--safe-bottom))}
+.driving #joy,.driving #bottom,.driving #touchAction{display:none!important}
+#garageVehicle{display:block;width:100%;min-height:44px;padding:6px;background:var(--panel-raised);color:var(--white);border:1px solid #ffffff38;border-radius:8px;margin:5px 0}
+@media (pointer:coarse),(max-width:750px){
+  .drive-bottom{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .drive-pedals{grid-column:2;grid-row:2;justify-content:end}
+  .drive-steer{grid-column:1;grid-row:2}
+  .drive-actions{grid-column:1/-1;grid-row:1;max-width:none}
+  #driveSpeed{font-size:17px}
+  .drive-gauge{padding:6px 8px}
+}
+@media (orientation:landscape) and (max-height:520px){
+  .drive-gauge{top:calc(61px + var(--safe-top))}
+  .drive-bottom{display:flex}
+  .drive-actions{max-width:240px}
+  .driving #notificationDock{bottom:calc(73px + var(--safe-bottom))}
+}
 </style></head><body><canvas id="world" aria-label="Walkable isometric city"></canvas><canvas id="world3d" aria-label="Interactive 3D world" hidden></canvas><div id="rendererStatus" class="glass" role="status" hidden></div><div id="hud"><div id="hudBar" class="glass"><button id="compactBrand" type="button" aria-pressed="false" aria-label="Start Deal immersive mode">SD</button><div id="brand" class="glass"><b class="brand-wordmark">START DEAL</b><h1>REAL ESTATE WORLD</h1><small>PALM BAY • KERALA</small></div><div id="stats" class="glass"><div><span>CASH</span><strong id="cash"></strong><strong class="compact-amount" id="cashCompact" aria-hidden="true"></strong><button type="button" class="balance-detail" id="cashDetail" aria-haspopup="dialog" aria-label="Show exact cash"></button><i id="cashDirection" class="balance-direction" aria-hidden="true"></i></div><div class="worth"><span>NET WORTH</span><strong id="worth"></strong><strong class="compact-amount" id="worthCompact" aria-hidden="true"></strong><button type="button" class="balance-detail" id="worthDetail" aria-haspopup="dialog" aria-label="Show exact net worth"></button><i id="worthDirection" class="balance-direction" aria-hidden="true"></i></div></div><div id="calendar" class="glass" role="group"><div class="calendar-readout"><span id="month"></span><span id="compactMonth" aria-hidden="true"></span><time id="countdown" aria-label="Time remaining this month">1:00</time></div><div id="monthProgress" role="progressbar" aria-label="Month elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div></div><div id="mission" class="glass"><b>◈ YOUR MISSION</b><h3 id="missionTitle"></h3><p id="missionText"></p><div id="progress"><i></i></div></div><nav id="tools" aria-label="Game controls">
 <button id="portfolio" type="button" title="Financial dashboard" aria-label="Financial dashboard"><span class="tool-icon" aria-hidden="true">₹</span><span class="tool-label">Finance</span></button>
 <button id="mapToggle" type="button" title="Map" aria-controls="minibox" aria-expanded="false" aria-label="Show minimap"><span class="tool-icon" aria-hidden="true">⌖</span><span class="tool-label">Map</span></button>
 <button id="missionToggle" type="button" title="Mission" aria-controls="mission" aria-expanded="false" aria-label="Show current mission"><span class="tool-icon" aria-hidden="true">◇</span></button>
 <button id="settings" type="button" title="Settings" aria-label="Settings"><span class="tool-icon" aria-hidden="true">⚙</span><span class="tool-label">Settings</span></button>
-<span id="cloudStatus" class="cloud-status" role="status" hidden></span></nav><div id="minibox" class="glass"><canvas id="mini" width="180" height="140"></canvas><small>● YOU &nbsp; ◆ PROPERTY</small></div></div><div id="bottom"><div id="hint" class="glass"><span id="hint2d"><kbd>W A S D</kbd> / arrows Walk · <kbd>E</kbd> Inspect · Click to move</span><span id="hint3d" hidden><kbd>W A S D</kbd> / arrows Walk · <kbd>E</kbd> Inspect · Drag or <kbd>Q / R</kbd> Orbit · Scroll Zoom</span></div></div><div id="joy"><div id="knob"></div></div><button id="touchAction" aria-label="Inspect nearby property" hidden>Inspect</button><div id="notificationDock" aria-label="Game notifications">
+<span id="cloudStatus" class="cloud-status" role="status" hidden></span></nav><div id="minibox" class="glass"><canvas id="mini" width="180" height="140"></canvas><small>● YOU &nbsp; ◆ PROPERTY</small></div></div><div id="bottom"><div id="hint" class="glass"><span id="hint2d"><kbd>W A S D</kbd> / arrows Walk · <kbd>E</kbd> Inspect · Click to move</span><span id="hint3d" hidden><kbd>W A S D</kbd> / arrows Walk · <kbd>E</kbd> Inspect · Drag or <kbd>Q / R</kbd> Orbit · Scroll Zoom</span></div></div><div id="joy"><div id="knob"></div></div><button id="touchAction" aria-label="Inspect nearby property" hidden>Inspect</button><div id="driveHud" hidden aria-label="Driving controls">
+  <div class="drive-gauge glass"><strong id="driveSpeed">0 km/h</strong><span id="driveFuel"></span><span id="driveWaypoint" hidden></span></div>
+  <div class="drive-bottom">
+    <div class="drive-steer"><button type="button" data-drive="left" aria-label="Steer left">◀</button><button type="button" data-drive="right" aria-label="Steer right">▶</button><button type="button" data-drive="handbrake" aria-label="Handbrake">Handbrake</button></div>
+    <div class="drive-actions"><button type="button" id="driveHorn">Horn</button><button type="button" id="driveExit">Exit</button><button type="button" id="driveService" hidden>Fuel &amp; service</button><button type="button" id="driveGarage">Garage</button></div>
+    <div class="drive-pedals"><button type="button" data-drive="brake" aria-label="Brake or reverse">Brake / R</button><button type="button" data-drive="throttle" aria-label="Accelerate">Accelerate</button></div>
+  </div>
+</div><div id="notificationDock" aria-label="Game notifications">
 <div id="achievement" class="glass" role="status" hidden></div>
 <div id="toast" role="status" hidden></div>
 <aside id="reportNotice" class="glass" aria-label="Latest monthly financial report" hidden>
@@ -361,7 +398,7 @@ button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
   <div class="notice-actions"><button id="viewReport">View report</button><button id="dismissReport" aria-label="Dismiss monthly report">×</button></div>
 </aside>
 <div id="near" class="glass"><div><b id="nearName"></b><small id="nearSub"></small></div><button id="inspect">Inspect [E]</button></div></div>
-<div id="cashEffect" aria-hidden="true" hidden></div><div id="panel"><div id="dialog" class="glass" role="dialog" aria-modal="true" aria-label="Game details" tabindex="-1"><button id="close" aria-label="Close panel">✕</button><div id="contents"></div></div></div><div id="start"><div class="glass"><div class="tag"><b class="brand-wordmark">START DEAL</b><span>VERSION 0.5.2</span></div><h1>REAL ESTATE<br>WORLD</h1><p>Walk the streets of Palm Bay. Find your first plot, inspect its documents, meet the seller and turn it into a real estate empire.</p><div class="entry-actions">
+<div id="cashEffect" aria-hidden="true" hidden></div><div id="panel"><div id="dialog" class="glass" role="dialog" aria-modal="true" aria-label="Game details" tabindex="-1"><button id="close" aria-label="Close panel">✕</button><div id="contents"></div></div></div><div id="start"><div class="glass"><div class="tag"><b class="brand-wordmark">START DEAL</b><span>VERSION 0.5.3</span></div><h1>REAL ESTATE<br>WORLD</h1><p>Walk the streets of Palm Bay. Find your first plot, inspect its documents, meet the seller and turn it into a real estate empire.</p><div class="entry-actions">
   <small id="playerName">Guest Mode</small>
   <button id="googleLogin" type="button"><span aria-hidden="true">G</span> Continue with Google</button>
   <button id="playAccount" type="button" hidden>Continue on this account</button>
@@ -374,7 +411,7 @@ button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
   <button id="chooseCloud" type="button">Continue with cloud save</button>
   <button id="chooseLocal" class="secondary" type="button">Replace cloud with this device’s save</button>
 </section><div class="note">₹25,00,000 virtual starting capital • Fictional city and prices</div><div class="note">Audio controls are in Settings</div></div></div>
-<script src="./city.js"></script><script src="./economy.js"></script><script src="./market.js"></script><script src="./accounts.js"></script><script src="./audio.js"></script>
+<script src="./city.js"></script><script src="./vehicle-data.js"></script><script src="./vehicles.js"></script><script src="./economy.js"></script><script src="./market.js"></script><script src="./accounts.js"></script><script src="./audio.js"></script><script src="./vehicle-audio.js"></script>
 <script>
 'use strict';const $=s=>document.getElementById(s), cv=$('world'),screen=cv.getContext('2d',{alpha:false}),mc=$('mini').getContext('2d');
 let ctx=screen;
@@ -445,6 +482,7 @@ function leaveSession(){
   cloudPlay=null;
   renderCloudStatus('');
   ownsSession=false;
+  stopVehicleMode();
   disableWorldRenderer();
   hideReportNotice();
   $('achievement').hidden=true;
@@ -665,7 +703,7 @@ function rendererStatus(text){
   status.hidden=!text;
 }
 function frameForRenderer(dt,t){
-  return {player,dt,time:t,target,revision:worldRevision,lots:state.lots,month:state.month};
+  return {player,dt,time:t,target,revision:worldRevision,lots:state.lots,month:state.month,vehicles:state.vehicles,driving,doorPulse,showroomPreview};
 }
 function disableWorldRenderer(message=''){
   rendererTicket++;
@@ -695,7 +733,7 @@ async function enableWorldRenderer(){
     canvas3d.classList.add('preparing');
     rendererEngine=new B.Engine(canvas3d,false,{stencil:false,preserveDrawingBuffer:false,doNotHandleContextLost:true});
     renderer=createPalmBay3D(B,rendererEngine,canvas3d,
-      {map,fixed,scenery,walkers:pedestrians,vehicles:traffic,sampleRoute:followLoop,roads:CITY_ROADS,districts:CITY_DISTRICTS,markers:CITY_VISUALS,landmarks:CITY_LANDMARKS,extent:CITY_SIZE},
+      {map,fixed,scenery,walkers:pedestrians,vehicles:traffic,sampleRoute:followLoop,roads:CITY_ROADS,districts:CITY_DISTRICTS,markers:CITY_VISUALS,landmarks:CITY_LANDMARKS,extent:CITY_SIZE,vehicleModels:VEHICLE_MODELS,showroom:SHOWROOM,bays:VEHICLE_BAYS,fuelStations:FUEL_STATIONS,fuelPump},
       {active:()=>started&&!dialogOpen,navigate:navigateWorld},
       {mobile:Boolean(mobileHud?.matches),quality:renderQuality});
     renderer.render(frameForRenderer(0,worldTime));
@@ -965,13 +1003,28 @@ for(const vehicle of traffic){
   const {x,y,dx,dy}=followLoop(vehicle,t);
   if(visible(x,y))objs.push({depth:x+y+.45,fn:()=>car(x,y,dx,dy,vehicle.color)});
 }
-objs.push({depth:player.x+player.y,fn:()=>person(player.x,player.y,player.stride,true,player.walk,player.faceX,player.faceY)});
+if(visible(SHOWROOM.x,SHOWROOM.y)){
+  objs.push({depth:SHOWROOM.x+SHOWROOM.y,fn:()=>{
+    const b=SHOWROOM.building;
+    box(b.left,b.top,b.right-b.left,b.bottom-b.top,0,63,'#b5c4ba','#64736c','#517175');
+    const [x,y]=proj(SHOWROOM.x,SHOWROOM.y,45);
+    ctx.fillStyle='#f6e8cf';ctx.font='bold 11px system-ui';ctx.textAlign='center';ctx.fillText(SHOWROOM.name,x,y);
+  }});
+}
+for(const pump of FUEL_STATIONS)if(visible(pump.x,pump.y))objs.push({depth:pump.x+pump.y,fn:()=>{
+  const p=fuelPump(pump);
+  box(p.x-.10,p.y-.10,.24,.24,0,25,'#f0c993','#ae473d','#782f35');
+}});
+for(const v of state.vehicles)if(visible(v.x,v.y))objs.push({depth:v.x+v.y,fn:()=>car(v.x,v.y,Math.abs(Math.sin(v.heading))>.71?'x':'y',
+  ({red:'#bd3536',trim:'#dad8cf',teal:'#488380',ink:'#353e45',blue:'#587690'})[v.color])});
+if(!driving)objs.push({depth:player.x+player.y,fn:()=>person(player.x,player.y,player.stride,true,player.walk,player.faceX,player.faceY)});
 objs.sort((a,b)=>a.depth-b.depth);for(let o of objs)o.fn();if(target){let p=proj(target.x,target.y);ctx.beginPath();ctx.ellipse(...p,9*zoom,4*zoom,0,0,7);ctx.strokeStyle=CANVAS_THEME.white;ctx.lineWidth=1.8*zoom;ctx.stroke()}}
 function nearest(){let best=null,d=2.1;for(let l of state.lots){if(l.id!==l.parcel)continue;let a=Math.hypot(player.x-(l.x+1.35),player.y-(l.y+2.83));if(a<d){best=l;d=a}}return best}let nearDisplay='';
 function showNear(){
   near=nearest();
-  const item=dialogOpen||!started?null:near;
-  const sub=item?(item.unit?'Select floor and unit':item.owned?'Your property':fmt(item.price)+' · For sale'):'';
+  const vehicle=started&&!dialogOpen&&!driving?vehicleContext():null;
+  const item=dialogOpen||!started||driving?null:vehicle??near;
+  const sub=item?(item.hint??(item.unit?'Select floor and unit':item.owned?'Your property':fmt(item.price)+' · For sale')):'';
   const display=item?item.name+'|'+sub:'';
   if(display===nearDisplay)return;
   nearDisplay=display;
@@ -980,7 +1033,10 @@ function showNear(){
   if(item){
     $('nearName').textContent=item.name;
     $('nearSub').textContent=sub;
-    $('touchAction').setAttribute('aria-label','Inspect '+item.name);
+    const label=vehicle?vehicle.type==='enter'?'Enter':vehicle.type==='station'?'Service':'Showroom':'Inspect';
+    $('touchAction').textContent=label;
+    $('touchAction').setAttribute('aria-label',label+' '+item.name);
+    $('inspect').textContent=label+' [E]';
   }
 }
 const playerRadius=.12;
@@ -992,7 +1048,7 @@ let collisionBoxes;
 function obstacles(){
   if(collisionBoxes)return collisionBoxes;
   const b=map.developments;
-  return collisionBoxes=cityObstacles.concat(CITY_WATER_BOXES,CITY_LANDMARKS.map(item=>({left:item.x-.61,right:item.x+.61,top:item.y-.60,bottom:item.y+.60})),state.lots.filter(l=>l.id===l.parcel&&(l.built||l.finish)).map(l=>({
+  return collisionBoxes=cityObstacles.concat(SHOWROOM.building,CITY_WATER_BOXES,CITY_LANDMARKS.map(item=>({left:item.x-.61,right:item.x+.61,top:item.y-.60,bottom:item.y+.60})),state.lots.filter(l=>l.id===l.parcel&&(l.built||l.finish)).map(l=>({
     left:l.x+b.left-playerRadius, right:l.x+b.right+playerRadius,
     top:l.y+b.top-playerRadius, bottom:l.y+b.bottom+playerRadius
   })));
@@ -1031,7 +1087,8 @@ function findRoute(start,goal,boxes){
 }
 function clearRoute(){target=null;route=[]}
 function resetInput(){
-  keys={};
+  keys={};clearTouchDrive();
+  if(driving){driving.speed=0;silenceVehicleAudio()}
   joy={x:0,y:0};
   joyId=null;
   $('joy').classList.remove('engaged');
@@ -1042,6 +1099,7 @@ function resetInput(){
 function step(dt){
   if(!started||dialogOpen||dt<=0)return;
   if(renderer&&(keys.q||keys.r))renderer.rotate(((keys.r?1:0)-(keys.q?1:0))*dt*1.6);
+  if(driving){stepVehicle(dt);cam.x+=(player.x-cam.x)*Math.min(1,dt*7);cam.y+=(player.y-cam.y)*Math.min(1,dt*7);return}
   const sx=(keys.d||keys.arrowright?1:0)-(keys.a||keys.arrowleft?1:0)+joy.x;
   const sy=(keys.s||keys.arrowdown?1:0)-(keys.w||keys.arrowup?1:0)+joy.y;
   const strength=Math.hypot(sx,sy);
@@ -1215,6 +1273,8 @@ $('dialog').addEventListener('keydown',e=>{
 });
 function field(label,v){return `<div><small>${label}</small><b>${v}</b></div>`}function action(id,label,disabled=false,secondary=false){return `<button id="${id}" ${disabled?'disabled':''} class="${secondary?'secondary':''}">${label}</button>`}function inspect(){
   if(!started||!ownsSession)return;
+  if(driving){leaveVehicle();return}
+  if(interactVehicle(vehicleContext()))return;
   const property=nearest();
   if(!property){toast('Walk closer to a property sign.');return}
   state.actions.inspect++;updateHUD();
@@ -1277,6 +1337,13 @@ ${signedField('Rental income',report.rent)}${signedField('Farm operating revenue
     ${signedField('Net monthly cash profit / loss',report.operatingResult)}${signedField('Total cash change',report.cashChange)}
     ${signedField('Gross property sales',report.saleProceeds)}${signedField('Property investment',-report.investment)}</div>
     <p>Expenses include ${fmt(report.verification)} in document checks and ${fmt(report.saleFees)} in selling fees, plus ${fmt(report.maintenance??0)} in property maintenance. Total cash change includes property purchases, construction and sales.</p>
+    <h3>Vehicles</h3><div class="data">
+      ${signedField('Vehicle purchases',-(report.vehiclePurchases??0))}${signedField('Vehicle resale received',report.vehicleSales??0)}
+      ${signedField('Vehicle selling fees',-(report.vehicleFees??0))}${signedField('Fuel expenses',-(report.vehicleFuel??0))}
+      ${signedField('Repairs and service',-(report.vehicleService??0))}${signedField('Monthly fleet maintenance',-(report.vehicleMaintenance??0))}
+      ${signedField('Depreciation',report.vehicleDepreciation??0)}${signedField('Condition value change',report.vehicleWear??0)}
+      ${field('Vehicle asset value',fmt(report.vehicleAssetValue??0))}
+    </div>
     <h3>Property and wealth</h3><div class="data">
     ${field('Total property value',fmt(report.propertyValue))}${field('Liabilities',fmt(0))}
     ${signedField('Unrealized land price change',report.appreciation)}${signedField('Construction valuation adjustment',report.developmentAdjustment)}
@@ -1323,7 +1390,7 @@ function showFinance(){
   const reports=history.slice(-12);
   open(`<div class="eyebrow">YOUR BUSINESS</div><h2>Financial dashboard</h2>
     <div class="data">${field('Cash',fmt(state.cash))}${field('Net worth',fmt(worth()))}
-    ${field('Property value',fmt(propertyValue()))}
+    ${field('Property value',fmt(propertyValue()))}${field('Vehicle value',fmt(fleetValue(state)))}
     ${field('Expected monthly rent',fmt(owned.reduce((sum,lot)=>sum+(lot.rented&&lot.mode==='rent'?lot.rent:0),0)))}</div>
     <h3>Monthly performance</h3>
     ${reports.length?`<div class="finance-tabs" aria-label="Chart metric">
@@ -1337,11 +1404,12 @@ function showFinance(){
       <select id="historyPeriod"><option value="">Choose a month</option>
       ${history.slice().reverse().map(row=>`<option value="${row.month}">${monthLabel(row.month)}</option>`).join('')}</select></div>`:
       '<p>Your first report will appear after a full in-game month.</p>'}
-    <div class="actions">${action('propertyMarket','Property market')}${action('myProperties','My properties',false,true)}${action('worldMap','City map',false,true)}</div>
+    <div class="actions">${action('garageFinance','My vehicles',false,true)}${action('propertyMarket','Property market')}${action('myProperties','My properties',false,true)}${action('worldMap','City map',false,true)}</div>
     <h3>Property portfolio</h3>
     ${owned.length?`<ul class="property-list">${owned.map(lot=>`<li>${lot.name} · ${lot.built?'Villa':lot.finish?'Construction':'Land'} · ${fmt(value(lot))}${lot.rented?' · '+fmt(lot.rent)+'/month':''}</li>`).join('')}</ul>`:
     '<p>No properties yet. Explore Palm Bay to find your first deal.</p>'}
     <div class="actions">${action('resume','Back to city')}${action('restart','Start a new game',false,true)}</div>`);
+  $('garageFinance').onclick=()=>showGarage();
   $('propertyMarket').onclick=showMarket;
   $('myProperties').onclick=showPortfolio;
   $('worldMap').onclick=()=>showCityMap();
@@ -1468,7 +1536,7 @@ function showSettings(){
 }
 $('settings').onclick=showSettings;
 $('portfolio').onclick=showFinance;
-window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(!started)return;if(k==='escape'){close();return}if(dialogOpen)return;if(k.startsWith('arrow'))e.preventDefault();keys[k]=true;if(k==='e'&&!e.repeat)inspect()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>{gameplayFocused=false;syncAudio();resetInput();pauseClock()});
+window.addEventListener('keydown',e=>{let k=e.key.toLowerCase();if(!started)return;if(k==='escape'){close();return}if(dialogOpen)return;if(k.startsWith('arrow')||driving&&k===' ')e.preventDefault();keys[k]=true;if(k==='e'&&!e.repeat)inspect();if(driving&&k==='h'&&!e.repeat)playCue('horn');if(driving&&k==='f'&&!e.repeat)showService()});window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>{gameplayFocused=false;syncAudio();resetInput();pauseClock()});
 window.addEventListener('focus',()=>{gameplayFocused=true;clockSample=null;syncAudio()});
 window.addEventListener('pagehide',()=>{pauseClock();leaveSession()});
 document.addEventListener('visibilitychange',()=>{
@@ -1478,12 +1546,15 @@ document.addEventListener('visibilitychange',()=>{
 });
 function navigateWorld(goal){
   if(!started||dialogOpen)return;
+  let destinationLot;
   if(goal.id!==undefined){
     const lot=state.lots.find(item=>item.id===goal.id);
     if(!lot)return;
-    if(!goal.routeOnly&&nearest()?.parcel===lot.parcel){inspectAsset(lot);return}
+    destinationLot=lot;
+    if(!driving&&!goal.routeOnly&&nearest()?.parcel===lot.parcel){inspectAsset(lot);return}
     goal={x:lot.x+1.35,y:lot.y+3.08};
   }
+  if(driving){chooseVehicleDestination(goal,destinationLot);return}
   const bound=value=>Math.max(.2,Math.min(map.walkLimit-.2,value));
   goal={x:bound(goal.x),y:bound(goal.y)};
   route=findRoute(player,goal,obstacles());
@@ -1553,6 +1624,7 @@ if(fullscreenAvailable){
   document.addEventListener('fullscreenchange',fullscreenChanged);
   document.addEventListener('webkitfullscreenchange',fullscreenChanged);
 }
+bindDriveControls();
 updateHUD();
 if(online())loadAccountClient().catch(()=>{
   if(window.location?.search.includes('code='))showSaveStatus('Google sign-in could not finish. Try again when connected.');

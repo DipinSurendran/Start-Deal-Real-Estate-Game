@@ -92,11 +92,12 @@ function cityMapMarkup(selected){
   return '<svg class="city-map" viewBox="0 0 102 102" role="img" aria-label="Palm Bay map. You are marked in white. The selected parcel is red.">'+
     '<rect width="102" height="102" fill="#789967"/>'+districts+
     '<rect x="34" width="5" height="102" fill="#527f94"/>'+roads+
+    marker(SHOWROOM.x,SHOWROOM.y,'#f4bf56')+FUEL_STATIONS.map(f=>marker(f.x,f.y,'#81d5dd')).join('')+
     marker(player.x,player.y,'white')+(selected?marker(selected.x+1.35,selected.y+2.83,'#d71920'):'')+'</svg>';
 }
 function showCityMap(selected=null){
   open('<h2>City map</h2>'+cityMapMarkup(selected)+
-    '<p>White: your position'+(selected?' · Red: '+selected.name:'')+'</p>'+
+    '<p>White: your position · Gold: dealership · Blue: fuel'+(selected?' · Red: '+selected.name:'')+'</p>'+
     '<ol class="market-legend" id="districtRoutes">'+CITY_DISTRICTS.map(d=>'<li><button type="button" class="secondary" data-district="'+d.id+'">'+d.name+'</button> · '+d.landmark+'</li>').join('')+'</ol>'+
     '<div class="actions">'+(selected?action('routeSelected','Navigate to property'):'')+action('discover','Property market',false,true)+'</div>');
   $('districtRoutes').onclick=e=>{

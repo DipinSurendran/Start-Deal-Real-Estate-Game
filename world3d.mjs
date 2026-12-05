@@ -1,3 +1,5 @@
+import {makeWorldGeometry,residentStyles} from './world-art.mjs';
+
 // Babylon is loaded on demand. The existing 2D canvas remains usable offline.
 const ENGINE_URL = 'https://cdn.jsdelivr.net/npm/babylonjs@8.0.0/babylon.js';
 let engineSource;
@@ -44,7 +46,11 @@ const colors = {
   soil:'#bb9e79', concrete:'#b2afa0', steel:'#d2b16c', gold:'#e4c17a',
   owned:'#77966e', vacant:'#b4c48a', ink:'#263747', skin:'#b98963',
   shirt:'#d71920', light:'#fff4ce', red:'#a95a4e', teal:'#547f82',
-  blue:'#6588a0', pink:'#bd8494', ochre:'#c39b58', foam:'#c2d6c8'
+  blue:'#6588a0', pink:'#bd8494', ochre:'#c39b58', foam:'#c2d6c8', deepSkin:'#926344', warmSkin:'#cf9874',
+  blackHair:'#25201d', brownHair:'#412d24', charcoalCloth:'#35464a', sandCloth:'#a4977c',
+  laterite:'#a9795c', kerb:'#b7b2a2',
+  hub:'#b7b9aa', tail:'#ba4340', fern:'#436844', foliage:'#5d864d', cement:'#969c91',
+  shopfront:'#679093', glazing:'#35545f'
 };
 
 export function createPalmBay3D(B, engine, canvas, world, input, { mobile = false, quality = 'balanced' } = {}) {
@@ -78,33 +84,64 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
   let shadow, disposed = false;
   let resolution=1,cap=1,lastFrame=0,frameCount=0,frameSum=0;
 
-  function material(color) {
-    if (!materials.has(color)) {
-      const mat = new B.StandardMaterial(color, scene);
-      mat.diffuseColor = rgb(colors[color]);
-      mat.specularColor = color === 'water' ? rgb('#47666c') : rgb('#171c19');
-      mat.specularPower = color === 'water' ? 32 : 12;
-      mat.freeze();
-      materials.set(color, mat);
+  const surfacePatterns={road:5,grass:6,verge:6,park:6,soil:8,water:3,tile:5,pavement:5};
+  function surface(color){
+    const texture=new B.DynamicTexture('procedural '+color,{width:64,height:64},scene,true);
+    const context=texture.getContext(),pixels=context.createImageData(64,64);
+    const strength=surfacePatterns[color];
+    let seed=7919;
+    for(let i=0;i<4096;i++){
+      seed=(Math.imul(seed,1664525)+1013904223)>>>0;
+      const y=i>>6,x=i&63;
+      const wave=color==='water'?Math.sin(y*.46+x*.10)*2:0;
+      const grain=242+(seed%13-6)*strength/4+wave;
+      pixels.data.set([grain,grain,grain,255],i*4);
     }
-    return materials.get(color);
+    context.putImageData(pixels,0,0);
+    texture.update();
+    texture.uScale=texture.vScale=color==='water'?4:7;
+    texture.anisotropicFilteringLevel=2;
+    return texture;
   }
+  function treatment(color){
+    if(['grass','verge','park'].includes(color))return 'grass';
+    if(['frond','leafLight'].includes(color))return 'frond';
+    return surfacePatterns[color]?color:'plain';
+  }
+  function material(kind) {
+    if(!materials.has(kind)){
+      const mat=new B.StandardMaterial('surface:'+kind,scene);
+      mat.diffuseColor=B.Color3.White();
+      mat.specularColor=kind==='water'?rgb('#47666c'):rgb('#171c19');
+      mat.specularPower=kind==='water'?32:12;
+      if(surfacePatterns[kind])mat.diffuseTexture=surface(kind);
+      if(kind==='frond')mat.backFaceCulling=false;
+      mat.freeze();
+      materials.set(kind,mat);
+    }
+    return materials.get(kind);
+  }
+  const tint=color=>B.Color4.FromHexString(colors[color]+'ff');
   function geometry(type, name) {
+    const original=makeWorldGeometry(B,scene,type,name);
+    if(original)return original;
     if (type === 'ball') return B.MeshBuilder.CreateSphere(name, { diameter:1, segments:6 }, scene);
     if (type === 'pole') return B.MeshBuilder.CreateCylinder(name, { height:1, diameterTop:.65, diameterBottom:1, tessellation:6 }, scene);
     return B.MeshBuilder.CreateBox(name, { size:1 }, scene);
   }
   function solid(parent, type, color, x, y, z, sx, sy, sz, yaw=0, tilt=0) {
-    const key=type+'/'+color;
+    const kind=treatment(color),key=type+'/'+kind;
     if(!shared.has(key)){
-      const source=geometry(type,'shared:'+color);
-      source.material=material(color);
+      const source=geometry(type,'shared:'+kind);
+      source.material=material(kind);
+      source.registerInstancedBuffer('instanceColor',4);
       source.isVisible=false;
       source.isPickable=false;
       source.receiveShadows=true;
       shared.set(key,source);
     }
     const mesh=shared.get(key).createInstance(color);
+    mesh.instancedBuffers.instanceColor=tint(color);
     mesh.parent = parent;
     mesh.position.set(x,y,z);
     mesh.scaling.set(sx,sy,sz);
@@ -114,10 +151,10 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
     return mesh;
   }
   function paint(type,color,x,y,z,sx,sy,sz,yaw=0,tilt=0,casts=false) {
-    const key = type+'/'+color+'/'+casts;
-    if (!batches.has(key)) batches.set(key,{type,color,casts,transforms:[]});
-    batches.get(key).transforms.push(B.Matrix.Compose(v(sx,sy,sz),
-      B.Quaternion.RotationYawPitchRoll(yaw,0,tilt),v(x,y,z)));
+    const kind=treatment(color),key=type+'/'+kind+'/'+casts;
+    if(!batches.has(key))batches.set(key,{type,kind,casts,parts:[]});
+    const transform=B.Matrix.Compose(v(sx,sy,sz),B.Quaternion.RotationYawPitchRoll(yaw,0,tilt),v(x,y,z));
+    batches.get(key).parts.push({transform,color});
   }
   const strip = (x,z,w,d,color,y=.015) => paint('box',color,x+w/2,y,z+d/2,w,.026,d);
   const box = (color,x,y,z,w,h,d,shadow=false) => paint('box',color,x,y,z,w,h,d,0,0,shadow);
@@ -142,11 +179,24 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
     box('ripple',x,.011,i*.87-3,.62+(i%3)*.16,.006,.024);
   }
   const roadLength=world.map.canal, roadWidth=world.map.roadWidth;
+  for(let i=0;i<14;i++){
+    const x=world.map.canal-.54,z=2+2.2*i;
+    box('laterite',x,.18,z,.17,.32,.17);
+    if(i<13)box('laterite',x,.25,z+1.1,.092,.055,2.18);
+  }
   for (const n of world.map.roads) {
     strip(n-.24,0,roadWidth+.48,roadLength,'pavement',.041);
     strip(0,n-.24,roadLength,roadWidth+.48,'pavement',.042);
     strip(n,0,roadWidth,roadLength,'road',.057);
     strip(0,n,roadLength,roadWidth,'road',.059);
+    for(let i=1;i<world.map.roads.length;i++){
+      const start=world.map.roads[i-1]+roadWidth+.23,end=world.map.roads[i]-.23;
+      const center=(start+end)*.5,length=end-start;
+      for(const side of [-.09,roadWidth+.09]){
+        box('kerb',n+side,.064,center,.074,.042,length);
+        box('kerb',center,.065,n+side,length,.042,.074);
+      }
+    }
     for (let k=0;k<roadLength;k+=1.36) {
       if(world.map.roads.some(q=>k>=q-.5&&k<=q+roadWidth+.12))continue;
       box('stripe',n+roadWidth/2,.078,k,.028,.005,.44);
@@ -155,12 +205,22 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
   }
   for(const x of [8,16,24]) {
     for(let i=0;i<5;i++)box('stripe',x+.22+i*.34,.076,x+2.32,.16,.006,.46);
+    box('stripe',x+1.48,.075,x+2.70,.75,.008,.045);
+  }
+  // Landscaped corners use existing verge space, keeping walkable plot approaches clear.
+  for(const [x,z] of [[4,4],[12,4.1],[4,12],[20,4],[4,20],[19.7,28.1],[26,4],[25.8,11.1],[26.2,20],[26,27]]){
+    box('laterite',x,.065,z,.83,.09,.38);
+    for(let i=0;i<3;i++){
+      paint('ball',i%2?'foliage':'fern',x+(i-1)*.23,.19+i*.025,z,.35,.36,.30);
+    }
   }
 
   function house(draw,x,z,w,d,variant,floors=1,shop=false) {
     const h=floors*(shop?.67:.64);
     draw('box','concrete',x+w/2,.12,z+d/2,w,.16,d);
-    draw('box',variant===1?'plaster':'wall',x+w/2,.2+h/2,z+d/2,w*.95,h,d*.95,0,0,true);
+    const shell=variant===1?'plaster':'wall';
+    draw('box',shell,x+w/2,.2+h/2,z+d/2,w*.95,h,d*.95,0,0,true);
+    draw('box',floors>2?'cement':'laterite',x+w*.087,.2+h/2,z+d*.5,w*.09,h*.95,d*.965);
     for(let storey=0;storey<floors;storey++){
       const y=.47+storey*(shop?.67:.64);
       const columns=shop?2:Math.max(2,Math.round(w/.7));
@@ -179,20 +239,38 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
       }
       if(storey>0){
         draw('box','concrete',x+w/2,y-.22,z+d*.91,w,.075,d*.22);
-        draw('box','trim',x+w/2,y-.12,z+d*1.01,w*.96,.14,.035);
+        draw('box','glass',x+w/2,y-.11,z+d*1.02,w*.79,.15,.024);
+        draw('box','trim',x+w/2,y-.031,z+d*1.028,w*.84,.027,.042);
       }
     }
-    draw('box','door',x+w*.235,.39,z+d*.99,Math.min(.32,w*.28),.41,.05);
+    if(shop){
+      draw('box','shopfront',x+w*.50,.42,z+d*.998,w*.81,.44,.047);
+      for(const fraction of [.13,.55,.87])draw('box','dark',x+w*fraction,.43,z+d*1.019,.027,.47,.033);
+      draw('box','dark',x+w*.5,.67,z+d*1.011,w*.85,.105,.036);
+      draw('box','light',x+w*.27,.67,z+d*1.028,w*.28,.019,.015);
+    }else{
+      draw('box','trim',x+w*.235,.397,z+d*.988,Math.min(.38,w*.31),.46,.056);
+      draw('box','door',x+w*.235,.39,z+d*1.002,Math.min(.30,w*.24),.41,.035);
+      draw('box','hub',x+w*.269,.395,z+d*1.017,.043,.014,.014);
+      draw('box','concrete',x+w*.235,.082,z+d*1.012,.48,.065,.25);
+    }
     const eave=h+.23;
     if(variant===1||floors>2||shop){
       draw('box','roof',x+w/2,eave,z+d/2,w*1.03,.13,d*1.03,0,0,true);
-      if(shop)draw('box','red',x+w/2,.71,z+d*.98,w,.075,.21);
+      if(shop){
+        for(let i=0;i<5;i++)draw('box',i%2?'trim':'red',x+w*(i+.5)/5,.62,z+d*1.056,w/5,.04,.25);
+      }else{
+        draw('box','concrete',x+w*.5,eave+.07,z+d*.47,w*.89,.075,d*.91);
+      }
       if(floors>2)draw('box','concrete',x+w*.66,eave+.17,z+d*.47,w*.32,.31,d*.32);
     }else{
       const angle=.39, span=w*.53;
+      draw('gable',shell,x+w*.5,eave-.025,z+d*.5,w*.95,w*.41,d*.96);
+      draw('box','dark',x+w*.5,eave-.027,z+d*.5,w*1.045,.031,d*1.046);
       draw('box','tile',x+w*.25,eave+Math.sin(angle)*span*.55,z+d/2,span,.105,d*1.04,0,angle,true);
       draw('box','tile',x+w*.75,eave+Math.sin(angle)*span*.55,z+d/2,span,.105,d*1.04,0,-angle,true);
       draw('box','tile',x+w/2,eave+Math.sin(angle)*span*.98,z+d/2,.1,.09,d*1.055);
+      draw('box','tile',x+w*.25,.625,z+d*.94,w*.57,.065,d*.25);
     }
     if(!shop&&floors<3){
       for(const f of [.12,.84])draw('box','trim',x+w*f,.38,z+d*.94,.075,.46,.07);
@@ -203,12 +281,14 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
     else house(paint,b.x,b.y,2.62,2.13,b.s,i===4||i===8?4:b.s===1?2:1);
   }
   function palm(x,z,height){
-    paint('pole','trunk',x,height*.5,z,.16,height,.16,.3,-.1,true);
-    for(let j=0;j<6;j++){
-      const a=j*Math.PI/3;
-      paint('ball',j%2?'frond':'leafLight',x+Math.cos(a)*.39,height+.03,z+Math.sin(a)*.39,.95,.14,.28,-a,-.18,true);
+    paint('pole','trunk',x+.035,height*.28,z,.17,height*.58,.17,0,-.08,true);
+    paint('pole','trunk',x+.112,height*.76,z,.123,height*.51,.123,0,-.13,true);
+    for(let j=0;j<7;j++){
+      const angle=j*2*Math.PI/7+(x%1)*.64;
+      const length=.74+(j%3)*.12;
+      paint('frond',j%2?'frond':'leafLight',x+.159,height+.024,z,length,.72+(j%2)*.27,.54,angle,-.055,true);
     }
-    paint('ball','frond',x,height,z,.35,.39,.34);
+    paint('ball','frond',x+.15,height-.08,z,.24,.27,.24);
   }
   for(const [i,item] of world.scenery.entries()){
     const {x,y:z,kind}=item;
@@ -217,19 +297,25 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
       paint('pole','trunk',x,.48,z,.19,.96,.2,0,0,true);
       paint('ball','leaf',x,1.07,z,1.09,.96,1.02,0,0,true);
       paint('ball','leafLight',x+.19,1.31,z-.1,.72,.66,.76,0,0,true);
+      paint('ball','foliage',x-.39,1.19,z+.18,.66,.56,.67,0,0,true);
     }else{
       box('dark',x,.63,z,.05,1.26,.05);
       box('light',x+.1,1.23,z,.22,.068,.105);
     }
   }
-  for(const {type,color,casts,transforms} of batches.values()){
-    const source=geometry(type,'batch:'+color);
-    source.material=material(color);
+  for(const {type,kind,casts,parts} of batches.values()){
+    const source=geometry(type,'batch:'+kind);
+    source.material=material(kind);
     source.isPickable=false;
     source.receiveShadows=true;
-    const matrices=new Float32Array(transforms.length*16);
-    transforms.forEach((matrix,i)=>matrix.copyToArray(matrices,i*16));
+    const matrices=new Float32Array(parts.length*16),tints=new Float32Array(parts.length*4);
+    parts.forEach(({transform,color},i)=>{
+      transform.copyToArray(matrices,i*16);
+      const ink=tint(color);
+      tints.set([ink.r,ink.g,ink.b,1],i*4);
+    });
     source.thinInstanceSetBuffer('matrix',matrices,16,true);
+    source.thinInstanceSetBuffer('color',tints,4,true);
     if(casts)casters.add(source);
   }
   batches.clear();
@@ -314,31 +400,53 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
     if(changed)shadow?.getShadowMap().resetRefreshCounter();
   }
 
-  function character(name,color,main=false) {
+  function character(name,style,main=false) {
     const root=new B.TransformNode(name,scene);
-    const part=(type,c,x,y,z,sx,sy,sz,parent=root)=>solid(parent,type,c,x,y,z,sx,sy,sz);
-    part('box',color,0,.24,0,.15,.18,.095);
-    part('ball','skin',0,.39,.012,.105,.115,.095);
-    part('ball','ink',0,.427,-.009,.111,.056,.103);
+    const core=new B.TransformNode('body',scene);
+    core.parent=root;
+    core.scaling.set(style.width,style.height,1);
+    const part=(type,color,x,y,z,sx,sy,sz,parent=core)=>solid(parent,type,color,x,y,z,sx,sy,sz);
+    const joint=(name,parent,x,y,z)=>{
+      const node=new B.TransformNode(name,scene);
+      node.parent=parent;
+      node.position.set(x,y,z);
+      return node;
+    };
+    part('pelvis',style.bottom,0,.267,0,.153,.085,.11);
+    const torso=joint('upper body',core,0,.285,0);
+    part('torso',style.top,0,.094,0,.173,.177,.112,torso);
+    part('limb',style.skin,0,.187,0,.052,.055,.049,torso);
+    part('head',style.skin,0,.244,.002,.087,.108,.092,torso);
+    part('hair',style.hair,0,.279,-.008,.091,style.style===2?.063:.047,.093,torso);
+    for(const side of [-1,1])part('ball',style.skin,side*.040,.243,0,.017,.024,.022,torso);
+    part('ball',style.skin,0,.239,.044,.024,.027,.023,torso);
+    if(main||style.style===0){
+      for(const side of [-1,1])part('box',main?'trim':style.top,side*.023,.165,.049,.021,.032,.008,torso);
+    }
     if(main){
-      part('box','trim',0,.28,.051,.025,.022,.01);
-      part('box','light',0,.57,0,.10,.08,.035).billboardMode=B.Mesh.BILLBOARDMODE_Y;
+      part('box','trim',-.045,.133,.050,.021,.015,.007,torso);
+      const marker=part('ball','light',0,.65,0,.05,.05,.05);
+      marker.billboardMode=B.Mesh.BILLBOARDMODE_Y;
     }
     const limbs=[];
     for(const side of [-1,1]){
-      const leg=new B.TransformNode('leg',scene);
-      leg.parent=root;leg.position.set(side*.048,.15,0);
-      part('box','ink',0,-.071,0,.061,.147,.063,leg);
-      part('box','dark',0,-.14,.018,.068,.034,.086,leg);
-      const arm=new B.TransformNode('arm',scene);
-      arm.parent=root;arm.position.set(side*.101,.30,0);
-      part('box',color,0,-.032,0,.047,.072,.062,arm);
-      part('box','skin',0,-.086,0,.039,.066,.052,arm);
-      limbs.push({leg,arm,side});
+      const hip=joint('hip',core,side*.043,.266,0);
+      part('limb',style.bottom,0,-.065,0,.082,.145,.087,hip);
+      const knee=joint('knee',hip,0,-.128,0);
+      part('limb',style.bottom,0,-.055,0,.066,.13,.068,knee);
+      const ankle=joint('ankle',knee,0,-.116,0);
+      part('shoe','dark',0,.006,.026,.063,.046,.112,ankle);
+      const shoulder=joint('shoulder',torso,side*.077,.137,0);
+      part('limb',style.top,0,-.034,0,.065,.081,.066,shoulder);
+      part('limb',style.skin,0,-.066,0,.046,.062,.052,shoulder);
+      const elbow=joint('elbow',shoulder,0,-.090,0);
+      part('limb',style.skin,0,-.039,0,.048,.093,.048,elbow);
+      part('shoe',style.skin,0,-.087,.001,.044,.057,.036,elbow);
+      limbs.push({hip,knee,ankle,shoulder,elbow,side});
     }
-    return {root,limbs};
+    return {root,core,torso,limbs,heading:0,weight:0,style};
   }
-  const avatar=character('player','shirt',true);
+  const avatar=character('player',{top:'shirt',bottom:'charcoalCloth',skin:'skin',hair:'blackHair',height:1.04,width:1.07,pace:1,style:0},true);
   const contact=B.MeshBuilder.CreateDisc('player contact shadow',{radius:.15,tessellation:12,sideOrientation:B.Mesh.DOUBLESIDE},scene);
   const contactMaterial=new B.StandardMaterial('contact shadow',scene);
   contactMaterial.disableLighting=true;
@@ -348,25 +456,53 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
   contact.rotation.x=Math.PI/2;
   contact.scaling.y=.73;
   contact.isPickable=false;
-  const walkers=world.walkers.map((_,i)=>character('pedestrian '+i,['ochre','pink','blue','teal','red'][i%5]));
+  const walkers=world.walkers.map((_,i)=>character('pedestrian '+i,residentStyles[i%residentStyles.length]));
   const cars=world.vehicles.map((_,i)=>{
     const root=new B.TransformNode('traffic '+i,scene);
-    solid(root,'box',['ochre','trim','teal','red'][i%4],0,.14,0,.37,.17,.64);
-    solid(root,'box','glass',0,.248,-.036,.30,.114,.30);
-    for(const x of [-.16,.16])for(const z of [-.19,.19])solid(root,'ball','ink',x,.081,z,.11,.13,.13);
-    for(const x of [-.103,.103])solid(root,'box','light',x,.15,.322,.063,.041,.013);
+    const color=['ochre','trim','teal','red'][i%4];
+    const length=[.80,.69,.84,.73][i%4],width=[.36,.33,.39,.34][i%4];
+    const tall=i%3===2;
+    solid(root,'underbody',color,0,.137,0,width,.229,length);
+    solid(root,'greenhouse','glazing',0,.254,-length*.071,width*.77,tall?.184:.139,length*.60);
+    solid(root,'underbody',color,0,tall?.327:.303,-length*.092,width*.70,.055,length*(tall?.39:.29));
+    solid(root,'box','dark',0,.11,length*.490,width*.63,.037,.018);
+    for(const side of [-1,1]){
+      for(const at of [-.31,.30]){
+        const x=side*width*.43,z=length*at;
+        solid(root,'tyre','ink',x,.074,z,.156,.087,.156,0,Math.PI/2);
+        solid(root,'pole','hub',x+side*.039,.074,z,.089,.024,.089,0,Math.PI/2);
+      }
+      solid(root,'box','light',side*width*.33,.154,length*.479,.061,.042,.016);
+      solid(root,'box','tail',side*width*.35,.155,-length*.480,.061,.043,.017);
+      solid(root,'ball','dark',side*width*.455,.235,length*.076,.103,.038,.060);
+    }
     return root;
   });
   const cursor=solid(null,'pole','gold',0,.09,0,.27,.026,.27);
   cursor.setEnabled(false);
   setQuality(quality);
 
-  function pointActor(actor,x,z,angle,swing){
-    actor.root.position.set(x,.073,z);
-    actor.root.rotation.y=angle;
-    for(const {leg,arm,side} of actor.limbs){
-      leg.rotation.x=side*swing;
-      arm.rotation.x=-side*swing*.65;
+  function pointActor(actor,x,z,angle,motion,phase,time,dt){
+    const {root,core,torso,limbs,style}=actor;
+    const blend=1-Math.exp(-dt*11);
+    const turn=Math.atan2(Math.sin(angle-actor.heading),Math.cos(angle-actor.heading));
+    actor.heading+=turn*(1-Math.exp(-dt*14));
+    actor.weight+=(motion-actor.weight)*blend;
+    const weight=actor.weight, sway=Math.sin(phase), lift=Math.abs(sway);
+    const idle=Math.sin(time*2.6+style.style*2);
+    root.position.set(x,.088,z);
+    root.rotation.y=actor.heading;
+    core.position.set(Math.cos(phase)*.011*weight,.012*lift*weight+idle*.004*(1-weight),0);
+    torso.rotation.set(.08*weight + idle*.016*(1-weight),sway*.12*weight,.045*sway*weight+idle*.018*(1-weight));
+    for(const {hip,knee,ankle,shoulder,elbow,side} of limbs){
+      const cycle=phase+(side===1?Math.PI:0), swing=Math.sin(cycle);
+      const bend=Math.max(0,Math.cos(cycle));
+      hip.rotation.x=(swing*.47-bend*.12)*weight;
+      knee.rotation.x=bend*.77*weight;
+      ankle.rotation.x=(-hip.rotation.x-knee.rotation.x)*.50;
+      shoulder.rotation.x=(-swing*.39-.05)*weight;
+      shoulder.rotation.z=side*(.12+.035*weight);
+      elbow.rotation.x=-.15-.31*Math.max(0,-swing)*weight;
     }
   }
 
@@ -444,17 +580,24 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
     const dx=player.x-lastX,dz=player.y-lastZ;
     if(player.walk&&Math.hypot(dx,dz)>.001)heading=Math.atan2(dx,dz);
     lastX=player.x;lastZ=player.y;
-    pointActor(avatar,lastX,lastZ,heading,Math.sin(player.stride)*player.walk*.55);
+    pointActor(avatar,lastX,lastZ,heading,player.walk,player.stride,time,dt);
     contact.position.set(lastX,.081,lastZ);
     const position=v(lastX,.58,lastZ);
     B.Vector3.LerpToRef(center,position,B.Vector3.DistanceSquared(center,position)>16?1:1-Math.exp(-dt*9),center);
     camera.target.copyFrom(center);
+    const crowdRange=14+camera.radius*.55;
     for(const [i,walker] of walkers.entries()){
       const p=world.sampleRoute(world.walkers[i],time);
-      pointActor(walker,p.x,p.y,Math.atan2(p.dx,p.dy),Math.sin(time*world.walkers[i].speed*5)*.42);
+      const nearby=(p.x-lastX)**2+(p.y-lastZ)**2<crowdRange**2;
+      if(walker.root.isEnabled()!==nearby)walker.root.setEnabled(nearby);
+      if(!nearby)continue;
+      pointActor(walker,p.x,p.y,Math.atan2(p.dx,p.dy),.62,time*world.walkers[i].speed*6.7*walker.style.pace+i*1.12,time,dt);
     }
     for(const [i,car] of cars.entries()){
       const p=world.sampleRoute(world.vehicles[i],time);
+      const nearby=(p.x-lastX)**2+(p.y-lastZ)**2<(crowdRange+4)**2;
+      if(car.isEnabled()!==nearby)car.setEnabled(nearby);
+      if(!nearby)continue;
       car.position.set(p.x,.063,p.y);
       car.rotation.y=Math.atan2(p.dx,p.dy);
     }

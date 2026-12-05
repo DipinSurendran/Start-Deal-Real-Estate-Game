@@ -15,8 +15,9 @@ function initFinance(data){
   return data;
 }
 
+function newLot(plot){return {...plot,owned:false,checked:false,built:plot.prebuilt===true,finish:0,rented:false,occupied:false,invested:0,actualIncome:0,actualExpense:0}}
 function newGame(){
-  return {cash:2500000,month:1,lots:lots0.map(x=>({...x,owned:false,checked:false,built:false,finish:0,rented:false})),
+  return {worldVersion:2,cash:2500000,month:1,lots:lots0.map(newLot),
           actions:{inspect:0,buy:0,build:0,rent:0},monthElapsed:0};
 }
 const ledgerFields=['previousCash','cash','rent','expenses','verification','saleFees','investment','saleProceeds',
@@ -28,18 +29,24 @@ function numericFields(source,fields){
 }
 function decodeGame(data){
   if(!Number.isFinite(data?.cash)||!Number.isSafeInteger(data.month)||data.month<1||
-     !Array.isArray(data.lots)||data.lots.length!==lots0.length||!data.actions)throw Error('Invalid save');
+     !Array.isArray(data.lots)||![9,lots0.length].includes(data.lots.length)||!data.actions||(data.worldVersion!==undefined&&data.worldVersion!==2))throw Error('Invalid save');
   const game={
-    cash:data.cash,month:data.month,
+    worldVersion:2,cash:data.cash,month:data.month,
     monthElapsed:Number.isFinite(data.monthElapsed)?Math.max(0,Math.min(MONTH_MS-1,data.monthElapsed)):0,
     actions:numericFields(data.actions,Object.keys(newGame().actions)),
     // Plot names, descriptions and coordinates come only from the game's trusted map.
     lots:lots0.map((plot,i)=>{
       const saved=data.lots[i];
+      if(!saved&&data.lots.length===9&&i>=9)return newLot(plot);
       const {price,finish}=numericFields(saved,['price','finish']);
       if(saved.id!==plot.id||!Number.isSafeInteger(finish)||finish<0||price<100000)throw Error('Invalid save');
-      return {...plot,price,finish,owned:saved.owned===true,checked:saved.checked===true,
-        built:saved.built===true,rented:saved.rented===true};
+      const built=plot.prebuilt===true||saved.built===true;
+      const positive=(value,fallback=0)=>Number.isFinite(value)&&value>=0?value:fallback;
+      return {...plot,price,finish,owned:saved.owned===true,checked:saved.checked===true,built,
+        rented:saved.rented===true,occupied:saved.occupied===undefined?saved.rented===true:saved.occupied===true,
+        invested:positive(saved.invested,saved.owned?price+(built||finish?plot.build:0):0),
+        investedEstimate:saved.investedEstimate===true||(saved.owned===true&&saved.invested===undefined),
+        actualIncome:positive(saved.actualIncome),actualExpense:positive(saved.actualExpense)};
     })
   };
   if(data.finance){
@@ -51,7 +58,9 @@ function decodeGame(data){
         if(!Number.isSafeInteger(row?.month)||row.month<1||row.month>=game.month)throw Error('Invalid save');
         const growthPercent=row.growthPercent;
         if(growthPercent!==null&&!Number.isFinite(growthPercent))throw Error('Invalid save');
-        return {month:row.month,...numericFields(row,ledgerFields),growthPercent};
+        const extra={};
+        for(const field of ['maintenance','farmIncome','hotelIncome','vacancies'])extra[field]=Number.isFinite(row[field])?row[field]:0;
+        return {month:row.month,...numericFields(row,ledgerFields),...extra,growthPercent};
       })
     };
   }
@@ -66,11 +75,12 @@ function advanceEconomy(game, random=Math.random){
   const closed=game.month;
   const opening=game.finance.opening;
   game.month++;
-  let rent=0,appreciation=0,completed=0;
+  let rent=0,appreciation=0,completed=0,maintenance=0,farmIncome=0,hotelIncome=0,vacancies=0;
   let developmentAdjustment=opening.developmentAdjustment;
   for(const lot of game.lots){
     const beforePrice=lot.price;
-    lot.price=Math.max(100000,Math.round(lot.price*(.97+random()*.09)/1000)*1000);
+    const market=random(),rate=lot.legacy ? .97+market*.09 : 1+(market*2-1)*lot.shift;
+    lot.price=Math.max(100000,Math.round(lot.price*rate/1000)*1000);
     if(lot.owned)appreciation+=lot.price-beforePrice;
     if(lot.finish&&lot.finish<=game.month){
       const before=value(lot);
@@ -79,16 +89,32 @@ function advanceEconomy(game, random=Math.random){
       completed++;
       if(lot.owned)developmentAdjustment+=value(lot)-before;
     }
-    if(lot.owned&&lot.rented)rent+=lot.rent;
+    lot.actualIncome=lot.actualExpense=0;
+    if(!lot.owned)continue;
+    lot.actualExpense=lot.maintenance;
+    maintenance+=lot.actualExpense;
+    if(!lot.rented||(!lot.legacy&&!canActivate(lot)))continue;
+    if(lot.mode==='rent'){
+      lot.occupied=lot.legacy||market>.10;
+      if(lot.occupied){lot.actualIncome=lot.rent;rent+=lot.rent}else vacancies++;
+    }else if(lot.mode==='farm'){
+      lot.actualIncome=Math.round(lot.rent*(.22+market*1.18));
+      farmIncome+=lot.actualIncome;
+    }else if(lot.mode==='hotel'){
+      lot.actualIncome=Math.round(lot.rent*(.12+market*1.42));
+      hotelIncome+=lot.actualIncome;
+    }
   }
-  game.cash+=rent;
-  const expenses=opening.verification+opening.saleFees;
+  const income=rent+farmIncome+hotelIncome;
+  game.cash+=income-maintenance;
+  const expenses=opening.verification+opening.saleFees+maintenance;
   const currentWorth=worth(game);
   const report={
     month:closed,previousCash:opening.cash,cash:game.cash,rent,expenses,
     verification:opening.verification,saleFees:opening.saleFees,
     investment:opening.investment,saleProceeds:opening.saleProceeds,
-    operatingResult:rent-expenses,cashChange:game.cash-opening.cash,
+    maintenance,farmIncome,hotelIncome,vacancies,
+    operatingResult:income-expenses,cashChange:game.cash-opening.cash,
     appreciation,developmentAdjustment,propertyValue:propertyValue(game),
     previousWorth:opening.worth,worth:currentWorth,worthChange:currentWorth-opening.worth,
     growthPercent:opening.worth?(currentWorth-opening.worth)/opening.worth*100:null,completed

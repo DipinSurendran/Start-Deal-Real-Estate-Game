@@ -342,6 +342,12 @@ button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
 }
 .audio-settings select{min-height:44px;background:var(--panel-raised);color:var(--white);border:1px solid #ffffff36;border-radius:7px;padding:5px 9px}
 .audio-settings p{margin:4px 0}
+.market-filters{display:grid;grid-template-columns:minmax(80px,1fr) minmax(0,1.5fr);align-items:center;gap:6px;font-size:12px}
+.market-filters :is(input,select){width:100%;min-width:0;min-height:44px;padding:5px 8px;font:inherit;background:var(--panel-raised);color:var(--white);border:1px solid #ffffff38;border-radius:7px}
+.market-results,.market-legend{padding-left:19px;font-size:13px;line-height:1.5}
+.market-results li{margin-bottom:9px;padding-bottom:9px;border-bottom:1px solid #ffffff23}
+.market-results button,.market-legend button{min-height:44px;margin-top:5px}
+.city-map{display:block;width:min(100%,360px);margin:auto;border-radius:11px}
 </style></head><body><canvas id="world" aria-label="Walkable isometric city"></canvas><canvas id="world3d" aria-label="Interactive 3D world" hidden></canvas><div id="rendererStatus" class="glass" role="status" hidden></div><div id="hud"><div id="hudBar" class="glass"><button id="compactBrand" type="button" aria-pressed="false" aria-label="Start Deal immersive mode">SD</button><div id="brand" class="glass"><b class="brand-wordmark">START DEAL</b><h1>REAL ESTATE WORLD</h1><small>PALM BAY • KERALA</small></div><div id="stats" class="glass"><div><span>CASH</span><strong id="cash"></strong><strong class="compact-amount" id="cashCompact" aria-hidden="true"></strong><button type="button" class="balance-detail" id="cashDetail" aria-haspopup="dialog" aria-label="Show exact cash"></button><i id="cashDirection" class="balance-direction" aria-hidden="true"></i></div><div class="worth"><span>NET WORTH</span><strong id="worth"></strong><strong class="compact-amount" id="worthCompact" aria-hidden="true"></strong><button type="button" class="balance-detail" id="worthDetail" aria-haspopup="dialog" aria-label="Show exact net worth"></button><i id="worthDirection" class="balance-direction" aria-hidden="true"></i></div></div><div id="calendar" class="glass" role="group"><div class="calendar-readout"><span id="month"></span><span id="compactMonth" aria-hidden="true"></span><time id="countdown" aria-label="Time remaining this month">1:00</time></div><div id="monthProgress" role="progressbar" aria-label="Month elapsed" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div></div></div><div id="mission" class="glass"><b>◈ YOUR MISSION</b><h3 id="missionTitle"></h3><p id="missionText"></p><div id="progress"><i></i></div></div><nav id="tools" aria-label="Game controls">
 <button id="portfolio" type="button" title="Financial dashboard" aria-label="Financial dashboard"><span class="tool-icon" aria-hidden="true">₹</span><span class="tool-label">Finance</span></button>
 <button id="mapToggle" type="button" title="Map" aria-controls="minibox" aria-expanded="false" aria-label="Show minimap"><span class="tool-icon" aria-hidden="true">⌖</span><span class="tool-label">Map</span></button>
@@ -355,7 +361,7 @@ button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
   <div class="notice-actions"><button id="viewReport">View report</button><button id="dismissReport" aria-label="Dismiss monthly report">×</button></div>
 </aside>
 <div id="near" class="glass"><div><b id="nearName"></b><small id="nearSub"></small></div><button id="inspect">Inspect [E]</button></div></div>
-<div id="cashEffect" aria-hidden="true" hidden></div><div id="panel"><div id="dialog" class="glass" role="dialog" aria-modal="true" aria-label="Game details" tabindex="-1"><button id="close" aria-label="Close panel">✕</button><div id="contents"></div></div></div><div id="start"><div class="glass"><div class="tag"><b class="brand-wordmark">START DEAL</b><span>VERSION 0.5.1</span></div><h1>REAL ESTATE<br>WORLD</h1><p>Walk the streets of Palm Bay. Find your first plot, inspect its documents, meet the seller and turn it into a real estate empire.</p><div class="entry-actions">
+<div id="cashEffect" aria-hidden="true" hidden></div><div id="panel"><div id="dialog" class="glass" role="dialog" aria-modal="true" aria-label="Game details" tabindex="-1"><button id="close" aria-label="Close panel">✕</button><div id="contents"></div></div></div><div id="start"><div class="glass"><div class="tag"><b class="brand-wordmark">START DEAL</b><span>VERSION 0.5.2</span></div><h1>REAL ESTATE<br>WORLD</h1><p>Walk the streets of Palm Bay. Find your first plot, inspect its documents, meet the seller and turn it into a real estate empire.</p><div class="entry-actions">
   <small id="playerName">Guest Mode</small>
   <button id="googleLogin" type="button"><span aria-hidden="true">G</span> Continue with Google</button>
   <button id="playAccount" type="button" hidden>Continue on this account</button>
@@ -368,7 +374,7 @@ button:focus-visible{outline:2px solid var(--white);outline-offset:2px}
   <button id="chooseCloud" type="button">Continue with cloud save</button>
   <button id="chooseLocal" class="secondary" type="button">Replace cloud with this device’s save</button>
 </section><div class="note">₹25,00,000 virtual starting capital • Fictional city and prices</div><div class="note">Audio controls are in Settings</div></div></div>
-<script src="./economy.js"></script><script src="./accounts.js"></script><script src="./audio.js"></script>
+<script src="./city.js"></script><script src="./economy.js"></script><script src="./market.js"></script><script src="./accounts.js"></script><script src="./audio.js"></script>
 <script>
 'use strict';const $=s=>document.getElementById(s), cv=$('world'),screen=cv.getContext('2d',{alpha:false}),mc=$('mini').getContext('2d');
 let ctx=screen;
@@ -386,8 +392,8 @@ const CANVAS_THEME=Object.freeze({
   grey:palette.getPropertyValue('--soft-grey').trim()
 });
 const map = {
-  size: 36,
-  walkLimit: 33.3,
+  size: CITY_SIZE,
+  walkLimit: CITY_SIZE,
   roads: [0, 8, 16, 24, 32],
   roadWidth: 2,
   canal: 34,
@@ -398,7 +404,7 @@ const map = {
     { x: 23.1, y: 3.6, name: 'MARKET STREET', color: '#faf0dc' },
     { x: 6.5, y: 19.5, name: 'PALM GROVE', color: '#eef3d3' }
   ]
-};const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');const lots0=[{id:0,name:'Palm Grove Plot',x:5,y:5,price:650000,build:850000,rent:18000,desc:'A quiet residential plot lined with coconut palms.',risk:false},{id:1,name:'Canal View Land',x:13,y:5,price:480000,build:800000,rent:16000,desc:'Waterfront views, but verify the land-use records.',risk:true},{id:2,name:'Market Junction',x:21,y:5,price:1250000,build:1150000,rent:39000,desc:'High street frontage near local shops.',risk:false},{id:3,name:'Garden Residency',x:5,y:13,price:880000,build:900000,rent:22000,desc:'A growing family neighbourhood with good access.',risk:false},{id:4,name:'Hill View Plot',x:13,y:13,price:720000,build:860000,rent:20000,desc:'A spacious corner plot in a developing area.',risk:false},{id:5,name:'Sunset Villa Land',x:21,y:13,price:1050000,build:1100000,rent:29000,desc:'A premium location with a scenic outlook.',risk:false},{id:6,name:'Station Road Site',x:5,y:21,price:950000,build:1050000,rent:30000,desc:'A mixed-use neighbourhood with busy traffic.',risk:false},{id:7,name:'Green Meadows',x:13,y:21,price:550000,build:780000,rent:17000,desc:'An affordable plot outside the busy centre.',risk:true},{id:8,name:'Harbour Heights',x:21,y:21,price:1450000,build:1250000,rent:44000,desc:'An exclusive development opportunity near the harbour.',risk:false}];const SAVE_KEY='sdworld-alpha1';
+};const fmt=n=>'₹'+Math.round(n).toLocaleString('en-IN');const lots0=makeCityCatalog([{id:0,name:'Palm Grove Plot',x:5,y:5,price:650000,build:850000,rent:18000,desc:'A quiet residential plot lined with coconut palms.',risk:false},{id:1,name:'Canal View Land',x:13,y:5,price:480000,build:800000,rent:16000,desc:'Waterfront views, but verify the land-use records.',risk:true},{id:2,name:'Market Junction',x:21,y:5,price:1250000,build:1150000,rent:39000,desc:'High street frontage near local shops.',risk:false},{id:3,name:'Garden Residency',x:5,y:13,price:880000,build:900000,rent:22000,desc:'A growing family neighbourhood with good access.',risk:false},{id:4,name:'Hill View Plot',x:13,y:13,price:720000,build:860000,rent:20000,desc:'A spacious corner plot in a developing area.',risk:false},{id:5,name:'Sunset Villa Land',x:21,y:13,price:1050000,build:1100000,rent:29000,desc:'A premium location with a scenic outlook.',risk:false},{id:6,name:'Station Road Site',x:5,y:21,price:950000,build:1050000,rent:30000,desc:'A mixed-use neighbourhood with busy traffic.',risk:false},{id:7,name:'Green Meadows',x:13,y:21,price:550000,build:780000,rent:17000,desc:'An affordable plot outside the busy centre.',risk:true},{id:8,name:'Harbour Heights',x:21,y:21,price:1450000,build:1250000,rent:44000,desc:'An exclusive development opportunity near the harbour.',risk:false}]);const SAVE_KEY='sdworld-alpha1';
 const MONTH_MS=60_000;
 const CHECKPOINT_MS=1_000;
 const MAX_FRAME_GAP_MS=2_500;
@@ -689,7 +695,7 @@ async function enableWorldRenderer(){
     canvas3d.classList.add('preparing');
     rendererEngine=new B.Engine(canvas3d,false,{stencil:false,preserveDrawingBuffer:false,doNotHandleContextLost:true});
     renderer=createPalmBay3D(B,rendererEngine,canvas3d,
-      {map,fixed,scenery,walkers:pedestrians,vehicles:traffic,sampleRoute:followLoop},
+      {map,fixed,scenery,walkers:pedestrians,vehicles:traffic,sampleRoute:followLoop,roads:CITY_ROADS,districts:CITY_DISTRICTS,markers:CITY_VISUALS,landmarks:CITY_LANDMARKS,extent:CITY_SIZE},
       {active:()=>started&&!dialogOpen,navigate:navigateWorld},
       {mobile:Boolean(mobileHud?.matches),quality:renderQuality});
     renderer.render(frameForRenderer(0,worldTime));
@@ -765,7 +771,9 @@ const traffic = [
   perimeter(.65,.65,33.35,33.35,2.8,43,'#f1e9d8'),
   perimeter(.65,.65,33.35,33.35,2.8,78,'#6a9eaa'),
   perimeter(8.65,8.65,25.35,25.35,2.35,0,'#b96e59'),
-  perimeter(8.65,8.65,25.35,25.35,2.35,32,'#a7b8a4')
+  perimeter(8.65,8.65,25.35,25.35,2.35,32,'#a7b8a4'),
+  perimeter(40.2,33,66.9,66.94,2.55,9,'#a8b9a6'),
+  perimeter(66.9,66.94,98.9,96.92,2.1,14,'#b18a61')
 ];
 function followLoop(path, time) {
   const {left,top,width,height,speed,offset}=path;
@@ -853,7 +861,10 @@ if (l.finish - state.month >= 2) {
 }
 for(let a of [0,2.3])for(let b of [0,2.1])box(x+a,y+b,.16,.16,6,31,'#d6d3b9','#a7a695','#7c8a82');line(proj(x,y,36),proj(x+2.3,y,36),'#c3c4ab',4*zoom);line(proj(x+2.3,y,36),proj(x+2.3,y+2.1,36),'#c3c4ab',4*zoom);box(x+.6,y+.6,.65,.6,6,12,'#c47d50','#9c6045','#81533c');let p=proj(x+2.8,y+.4,0),q=proj(x+2.8,y+.4,68);line(p,q,'#d5ab44',4*zoom);let end=proj(x+.2,y+.4,68);line(q,end,'#e0b74d',4*zoom);line(end,[end[0],end[1]+(13+Math.sin(t*2)*5)*zoom],'#384a43',1.5*zoom)}
 function drawTerrain() {
-  ground(-5, -5, 42, 42, '#9db986');
+  ground(-4,-4,CITY_SIZE+8,CITY_SIZE+8,'#98ad76');
+  for(const district of CITY_DISTRICTS)ground(district.x-1,district.y-1,district.w,district.h,district.color);
+  ground(34,-5,5,CITY_SIZE+9,'#508b95');
+  ground(-5, -5, 39, 39, '#9db986');
   ground(2, 2, 22, 14, '#a8be8d');
   ground(2, 18, 22, 14, '#a3bc85');
   ground(24, 2, 10, 30, '#b3ba8b');
@@ -884,7 +895,8 @@ function drawTerrain() {
       ground(x + stripe * .35, y, .19, .45, '#e5dfca');
     }
   }
-  for (const district of map.districts) {
+  for(const road of CITY_ROADS)ground(road.x,road.y,road.w,road.h,road.local?'#8d8777':'#576461');
+  for (const district of [...map.districts,...CITY_DISTRICTS]) {
     const [x, y] = proj(district.x, district.y);
     ctx.save();
     ctx.translate(x, y);
@@ -941,11 +953,11 @@ function draw(t){
   paintTerrain();
   drawWater(t);
 
-for(let l of state.lots)if(visible(l.x,l.y))lotGround(l);let objs=[];for(let a of scenery)if(visible(a.x,a.y))objs.push({depth:a.x+a.y,fn:()=>a.kind==='lamp'?lamp(a.x,a.y):a.kind==='tree'?tree(a.x,a.y,a.x):palm(a.x,a.y,a.y)});for(let a of fixed)if(visible(a.x,a.y))objs.push({depth:a.x+a.y+3,fn:()=>{if(a.kind==='shop'){box(a.x,a.y,1.2,2.3,0,38,'#e4ddd1','#d8c6aa','#a6aaa2');box(a.x-.08,a.y-.08,1.36,2.46,38,5,'#6e8580','#526e68','#45615d');let p=proj(a.x+.65,a.y+2.31,29);ctx.fillStyle='#346b65';ctx.fillRect(p[0]-16*zoom,p[1]-5*zoom,32*zoom,10*zoom);ctx.font=`bold ${7*zoom}px system-ui`;ctx.fillStyle='white';ctx.textAlign='center';ctx.fillText(['BAKERY','GROCERY','HARDWARE'][Math.floor(a.y/8)],p[0],p[1]+2*zoom);
+for(let l of state.lots)if(l.id===l.parcel&&visible(l.x,l.y))lotGround(l);let objs=[];for(const feature of CITY_LANDMARKS)if(visible(feature.x,feature.y))objs.push({depth:feature.x+feature.y,fn:()=>box(feature.x-.4,feature.y-.4,.8,.8,0,45,'#f0dcc0','#b2a594','#998f7a')});for(let a of scenery)if(visible(a.x,a.y))objs.push({depth:a.x+a.y,fn:()=>a.kind==='lamp'?lamp(a.x,a.y):a.kind==='tree'?tree(a.x,a.y,a.x):palm(a.x,a.y,a.y)});for(let a of fixed)if(visible(a.x,a.y))objs.push({depth:a.x+a.y+3,fn:()=>{if(a.kind==='shop'){box(a.x,a.y,1.2,2.3,0,38,'#e4ddd1','#d8c6aa','#a6aaa2');box(a.x-.08,a.y-.08,1.36,2.46,38,5,'#6e8580','#526e68','#45615d');let p=proj(a.x+.65,a.y+2.31,29);ctx.fillStyle='#346b65';ctx.fillRect(p[0]-16*zoom,p[1]-5*zoom,32*zoom,10*zoom);ctx.font=`bold ${7*zoom}px system-ui`;ctx.fillStyle='white';ctx.textAlign='center';ctx.fillText(['BAKERY','GROCERY','HARDWARE'][Math.floor(a.y/8)],p[0],p[1]+2*zoom);
 for(let stripe=0;stripe<5;stripe++){
   const x=a.x+stripe*.24;
   poly([proj(x,a.y+2.3,23),proj(x+.24,a.y+2.3,23),proj(x+.24,a.y+2.73,18),proj(x,a.y+2.73,18)],stripe%2?'#eee4cf':'#ad6752');
-}}else villa(a.x,a.y,2.7,2.2,a.s)}});for(let l of state.lots){if(!visible(l.x,l.y))continue;if(l.built||l.finish)objs.push({depth:l.x+l.y+3.7,fn:()=>l.built?villa(l.x+.22,l.y+.15,2.6,2.25,l.id):construction(l,t)});else objs.push({depth:l.x+l.y+.7,fn:()=>palm(l.x+.25,l.y+.4,l.id)});objs.push({depth:l.x+l.y+4.2,fn:()=>sign(l,t)});objs.push({depth:l.x+l.y+4.7,fn:()=>person(l.x+2.65,l.y+2.87,0,false,0,0,1,'#e8dbb2')})}for(const n of pedestrians){
+}}else villa(a.x,a.y,2.7,2.2,a.s)}});for(let l of state.lots){if(l.id!==l.parcel||!visible(l.x,l.y))continue;if(l.category==="apartment"||l.category==="hotel"||l.category==="office")objs.push({depth:l.x+l.y+3.7,fn:()=>box(l.x+.25,l.y+.2,2.4,2,0,l.category==="apartment"?115:76,"#daddcd","#a9afa7","#8f9d9b")});else if(l.built||l.finish)objs.push({depth:l.x+l.y+3.7,fn:()=>l.built?villa(l.x+.22,l.y+.15,2.6,2.25,l.id):construction(l,t)});else objs.push({depth:l.x+l.y+.7,fn:()=>palm(l.x+.25,l.y+.4,l.id)});objs.push({depth:l.x+l.y+4.2,fn:()=>sign(l,t)});objs.push({depth:l.x+l.y+4.7,fn:()=>person(l.x+2.65,l.y+2.87,0,false,0,0,1,'#e8dbb2')})}for(const n of pedestrians){
   const {x,y,dx,dy}=followLoop(n,t);
   if(visible(x,y))objs.push({depth:x+y,fn:()=>person(x,y,t*n.speed*3.6,false,.74,dx-dy,dx+dy,n.color)});
 }
@@ -955,11 +967,11 @@ for(const vehicle of traffic){
 }
 objs.push({depth:player.x+player.y,fn:()=>person(player.x,player.y,player.stride,true,player.walk,player.faceX,player.faceY)});
 objs.sort((a,b)=>a.depth-b.depth);for(let o of objs)o.fn();if(target){let p=proj(target.x,target.y);ctx.beginPath();ctx.ellipse(...p,9*zoom,4*zoom,0,0,7);ctx.strokeStyle=CANVAS_THEME.white;ctx.lineWidth=1.8*zoom;ctx.stroke()}}
-function nearest(){let best=null,d=2.1;for(let l of state.lots){let a=Math.hypot(player.x-(l.x+1.35),player.y-(l.y+2.83));if(a<d){best=l;d=a}}return best}let nearDisplay='';
+function nearest(){let best=null,d=2.1;for(let l of state.lots){if(l.id!==l.parcel)continue;let a=Math.hypot(player.x-(l.x+1.35),player.y-(l.y+2.83));if(a<d){best=l;d=a}}return best}let nearDisplay='';
 function showNear(){
   near=nearest();
   const item=dialogOpen||!started?null:near;
-  const sub=item?(item.owned?'Your property':fmt(item.price)+' · For sale'):'';
+  const sub=item?(item.unit?'Select floor and unit':item.owned?'Your property':fmt(item.price)+' · For sale'):'';
   const display=item?item.name+'|'+sub:'';
   if(display===nearDisplay)return;
   nearDisplay=display;
@@ -980,7 +992,7 @@ let collisionBoxes;
 function obstacles(){
   if(collisionBoxes)return collisionBoxes;
   const b=map.developments;
-  return collisionBoxes=cityObstacles.concat(state.lots.filter(l=>l.built||l.finish).map(l=>({
+  return collisionBoxes=cityObstacles.concat(CITY_WATER_BOXES,CITY_LANDMARKS.map(item=>({left:item.x-.61,right:item.x+.61,top:item.y-.60,bottom:item.y+.60})),state.lots.filter(l=>l.id===l.parcel&&(l.built||l.finish)).map(l=>({
     left:l.x+b.left-playerRadius, right:l.x+b.right+playerRadius,
     top:l.y+b.top-playerRadius, bottom:l.y+b.bottom+playerRadius
   })));
@@ -994,6 +1006,7 @@ function insideBox(x,y,b){
 function clearSegment(a,b,boxes){
   if(!insideWorld(b.x,b.y))return false;
   for(const box of boxes){
+    if(Math.max(a.x,b.x)<box.left||Math.min(a.x,b.x)>box.right||Math.max(a.y,b.y)<box.top||Math.min(a.y,b.y)>box.bottom)continue;
     let from=0,to=1;
     for(const [axis,min,max] of [['x',box.left,box.right],['y',box.top,box.bottom]]){
       const delta=b[axis]-a[axis];
@@ -1014,40 +1027,7 @@ function distance(a,b){return Math.hypot(a.x-b.x,a.y-b.y)}
 function findRoute(start,goal,boxes){
   if(clearSegment(start,goal,boxes))return [goal];
   if(!insideWorld(goal.x,goal.y)||boxes.some(b=>insideBox(goal.x,goal.y,b)))return [];
-  // Obstacle corners form a small visibility graph for this fixed map.
-  const nodes=[start,goal];
-  const margin=.06;
-  for(const b of boxes){
-    for(const x of [b.left-margin,b.right+margin]){
-      for(const y of [b.top-margin,b.bottom+margin]){
-        if(insideWorld(x,y)&&!boxes.some(box=>insideBox(x,y,box)))nodes.push({x,y});
-      }
-    }
-  }
-  const cost=nodes.map(()=>Infinity), previous=nodes.map(()=>-1), visited=new Set();
-  cost[0]=0;
-  while(visited.size<nodes.length){
-    let next=-1;
-    for(let i=0;i<nodes.length;i++){
-      if(!visited.has(i)&&cost[i]<(next<0?Infinity:cost[next]))next=i;
-    }
-    if(next<0)break;
-    if(next===1){
-      const path=[];
-      for(let i=1;i!==0;i=previous[i])path.unshift(nodes[i]);
-      return path;
-    }
-    visited.add(next);
-    for(let i=1;i<nodes.length;i++){
-      if(visited.has(i))continue;
-      const total=cost[next]+distance(nodes[next],nodes[i]);
-      if(total<cost[i]&&clearSegment(nodes[next],nodes[i],boxes)){
-        cost[i]=total;
-        previous[i]=next;
-      }
-    }
-  }
-  return [];
+  return gridRoute(start,goal,boxes,clearSegment);
 }
 function clearRoute(){target=null;route=[]}
 function resetInput(){
@@ -1068,9 +1048,10 @@ function step(dt){
   const origin={x:player.x,y:player.y};
   const boxes=obstacles();
   let next=origin;
+  const speedLimit=(keys.shift||Math.hypot(joy.x,joy.y)>.97)?5.3:3.6;
   if(strength>0){
     clearRoute();
-    const speed=3.6*dt/Math.max(1,strength);
+    const speed=speedLimit*dt/Math.max(1,strength);
     const direction=renderer?.movement(sx,sy)??{x:(sx+sy)*Math.SQRT1_2,y:(sy-sx)*Math.SQRT1_2};
     const x=origin.x+direction.x*speed;
     const y=origin.y+direction.y*speed;
@@ -1095,10 +1076,11 @@ function step(dt){
   player.x=next.x;
   player.y=next.y;
   player.walk=Math.min(1,moved/(3.6*dt));
+  player.running=moved/dt>4.25;
   if(moved>.0001){
     player.faceX=(next.x-origin.x-next.y+origin.y)*Math.SQRT1_2/moved;
     player.faceY=(next.x-origin.x+next.y-origin.y)*Math.SQRT1_2/moved;
-    player.stride=(player.stride+moved*3.6)%(Math.PI*2);
+    player.stride=(player.stride+moved*(renderer?(player.running?4.8:5.2):3.6))%(Math.PI*2);
   }
   const follow=1-Math.exp(-dt*8);
   cam.x+=(player.x-cam.x)*follow;
@@ -1110,13 +1092,15 @@ function buildMinimap(){
   miniContext.fillStyle='#789c70';
   miniContext.fillRect(0,0,180,140);
   miniContext.fillStyle='#6ba7ba';
-  miniContext.fillRect(miniX(map.canal),0,180-miniX(map.canal),140);
+  miniContext.fillRect(miniX(map.canal),0,miniX(5),140);
   miniContext.fillStyle='#4c6760';
   for(const road of map.roads){
-    miniContext.fillRect(miniX(road),0,miniX(map.roadWidth),140);
-    miniContext.fillRect(0,miniY(road),180,miniY(map.roadWidth));
+    miniContext.fillRect(miniX(road),0,miniX(map.roadWidth),miniY(34));
+    miniContext.fillRect(0,miniY(road),miniX(34),miniY(map.roadWidth));
   }
+  for(const road of CITY_ROADS)miniContext.fillRect(miniX(road.x),miniY(road.y),miniX(road.w),miniY(road.h));
   for(const lot of state.lots){
+    if(lot.id!==lot.parcel)continue;
     miniContext.fillStyle=lot.owned?CANVAS_THEME.grey:'#e7bd65';
     miniContext.fillRect(miniX(lot.x),miniY(lot.y),miniX(map.plotSize),miniY(map.plotSize));
     if(lot.built){
@@ -1229,7 +1213,13 @@ $('dialog').addEventListener('keydown',e=>{
   if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}
   if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}
 });
-function field(label,v){return `<div><small>${label}</small><b>${v}</b></div>`}function action(id,label,disabled=false,secondary=false){return `<button id="${id}" ${disabled?'disabled':''} class="${secondary?'secondary':''}">${label}</button>`}function inspect(){if(!started||!ownsSession)return;let l=nearest();if(!l){toast('Walk closer to a FOR SALE sign.');return}state.actions.inspect++;updateHUD();let status=l.built?'Completed villa':l.finish?'Under construction':l.owned?'Owned land':'Land for sale';open(`<div class="eyebrow">${status.toUpperCase()} • PALM BAY</div><h2>${l.name}</h2><p>${l.desc} ${l.owned?'You own this property.':'The seller is ready to discuss a deal.'}</p><div class="data">${field('Market value',fmt(value(l)))}${field('Plot area','8 cents')}${field('Build cost',fmt(l.build))}${field('Potential monthly rent',fmt(l.rent))}</div><p>${l.checked?(l.risk?'⚠ Document check: land-use restriction. Construction is not permitted in this simulation.':'✓ Document check: clear for residential development.'):'Documents not yet verified. Check before buying.'}${l.finish?'<br>Construction completes in month '+l.finish+'.':''}${l.rented?'<br>✓ Tenant active.':''}</p><div class="actions">${!l.checked?action('check','Verify documents · ₹5,000',state.cash<5000,true):''}${!l.owned?action('buy','Buy property · '+fmt(value(l)),state.cash<value(l)):''}${l.owned&&!l.built&&!l.finish?action('build','Start villa construction · '+fmt(l.build),state.cash<l.build||l.risk):''}${l.owned&&l.built&&!l.rented?action('rent','Find tenant · '+fmt(l.rent)+'/month'):''}${l.owned?action('sell','Sell property · '+fmt(Math.round(value(l)*.97)),!!l.finish,true):''}</div>`);function bind(id,fn){if($(id))$(id).onclick=fn}bind('check',()=>{if(l.checked||state.cash<5000)return;state.cash-=5000;state.finance.opening.verification+=5000;l.checked=true;updateHUD();inspect();toast(l.risk?'Land-use restriction found.':'Documents verified.');playCue('loss')});bind('buy',()=>{if(l.owned||state.cash<value(l))return;const price=value(l);state.cash-=price;state.finance.opening.investment+=price;l.owned=true;state.actions.buy++;updateHUD();close();toast('Property purchased! '+l.name);playCue('purchase')});bind('build',()=>{if(l.finish||l.built||l.risk||state.cash<l.build)return;const before=value(l);state.cash-=l.build;state.finance.opening.investment+=l.build;l.finish=state.month+2;state.finance.opening.developmentAdjustment+=value(l)-before-l.build;state.actions.build++;updateHUD();close();toast('Construction started. Visit again in 2 months.');playCue('button')});bind('rent',()=>{if(!l.owned||!l.built||l.rented)return;l.rented=true;state.actions.rent++;updateHUD();close();toast('Tenant moved in! '+fmt(l.rent)+' per month.');playCue('button')});bind('sell',()=>{if(!l.owned||l.finish)return;const gross=value(l),p=Math.round(gross*.97);state.finance.opening.saleProceeds+=gross;state.finance.opening.saleFees+=gross-p;state.cash+=p;l.owned=false;l.rented=false;updateHUD();close();if(ownsSession){toast('Sale completed · '+fmt(p));showCashEffect(p,'Sale proceeds');playCue('sale','cash')}})}
+function field(label,v){return `<div><small>${label}</small><b>${v}</b></div>`}function action(id,label,disabled=false,secondary=false){return `<button id="${id}" ${disabled?'disabled':''} class="${secondary?'secondary':''}">${label}</button>`}function inspect(){
+  if(!started||!ownsSession)return;
+  const property=nearest();
+  if(!property){toast('Walk closer to a property sign.');return}
+  state.actions.inspect++;updateHUD();
+  if(ownsSession)inspectAsset(property);
+}
 function settleMonth(){
   const preCloseWorth=worth();
   const report=advanceEconomy(state);
@@ -1239,13 +1229,14 @@ function settleMonth(){
   if(!save(true))return;
   announceReport(report);
   celebrate(earned,false);
-  if(rent)showCashEffect(rent,'Rental income');
+  const revenue=rent+report.farmIncome+report.hotelIncome;
+  if(revenue)showCashEffect(revenue,report.farmIncome||report.hotelIncome?'Property income':'Rental income');
   const wealthDelta=report.worth-preCloseWorth;
   const cue=earned.length?['achievement']:['month'];
-  if(rent)cue.push('rent');
+  if(revenue)cue.push('rent');
   if(completed)cue.push('construction');
   if(!earned.length&&(wealthDelta<0||report.worthChange<0))cue.push('loss');
-  else if(!earned.length&&wealthDelta>0&&report.worthChange>0&&!rent&&!completed)cue.push('growth');
+  else if(!earned.length&&wealthDelta>0&&report.worthChange>0&&!revenue&&!completed)cue.push('growth');
   playCue(...cue);
 }
 function changeClass(amount){return amount>0?'gain':amount<0?'loss':''}
@@ -1282,10 +1273,10 @@ function showReport(month){
     ${state.finance.history.slice().reverse().map(row=>`<option value="${row.month}" ${row.month===month?'selected':''}>${monthLabel(row.month)}</option>`).join('')}</select></div>
     <h3>Cash activity</h3><div class="data">
     ${field('Previous cash',fmt(report.previousCash))}${field('Current cash',fmt(report.cash))}
-    ${signedField('Rental income',report.rent)}${signedField('Monthly expenses',-report.expenses)}
+${signedField('Rental income',report.rent)}${signedField('Farm operating revenue',report.farmIncome??0)}${signedField('Hospitality operating revenue',report.hotelIncome??0)}${signedField('Maintenance',-(report.maintenance??0))}${field('Vacant listings',report.vacancies??0)}${signedField('Monthly expenses',-report.expenses)}
     ${signedField('Net monthly cash profit / loss',report.operatingResult)}${signedField('Total cash change',report.cashChange)}
     ${signedField('Gross property sales',report.saleProceeds)}${signedField('Property investment',-report.investment)}</div>
-    <p>Expenses include ${fmt(report.verification)} in document checks and ${fmt(report.saleFees)} in selling fees. Total cash change includes property purchases, construction and sales.</p>
+    <p>Expenses include ${fmt(report.verification)} in document checks and ${fmt(report.saleFees)} in selling fees, plus ${fmt(report.maintenance??0)} in property maintenance. Total cash change includes property purchases, construction and sales.</p>
     <h3>Property and wealth</h3><div class="data">
     ${field('Total property value',fmt(report.propertyValue))}${field('Liabilities',fmt(0))}
     ${signedField('Unrealized land price change',report.appreciation)}${signedField('Construction valuation adjustment',report.developmentAdjustment)}
@@ -1299,6 +1290,7 @@ function showReport(month){
 }
 const chartMetrics={
   rent:{label:'Rental income',value:row=>row.rent},
+  business:{label:'Operating income',value:row=>(row.farmIncome??0)+(row.hotelIncome??0)},
   expenses:{label:'Expenses',value:row=>-row.expenses},
   wealth:{label:'Net worth growth',value:row=>row.worthChange}
 };
@@ -1332,7 +1324,7 @@ function showFinance(){
   open(`<div class="eyebrow">YOUR BUSINESS</div><h2>Financial dashboard</h2>
     <div class="data">${field('Cash',fmt(state.cash))}${field('Net worth',fmt(worth()))}
     ${field('Property value',fmt(propertyValue()))}
-    ${field('Expected monthly rent',fmt(owned.reduce((sum,lot)=>sum+(lot.rented?lot.rent:0),0)))}</div>
+    ${field('Expected monthly rent',fmt(owned.reduce((sum,lot)=>sum+(lot.rented&&lot.mode==='rent'?lot.rent:0),0)))}</div>
     <h3>Monthly performance</h3>
     ${reports.length?`<div class="finance-tabs" aria-label="Chart metric">
       ${Object.entries(chartMetrics).map(([key,spec])=>action('metric-'+key,spec.label,false,true)).join('')}</div>
@@ -1345,10 +1337,14 @@ function showFinance(){
       <select id="historyPeriod"><option value="">Choose a month</option>
       ${history.slice().reverse().map(row=>`<option value="${row.month}">${monthLabel(row.month)}</option>`).join('')}</select></div>`:
       '<p>Your first report will appear after a full in-game month.</p>'}
+    <div class="actions">${action('propertyMarket','Property market')}${action('myProperties','My properties',false,true)}${action('worldMap','City map',false,true)}</div>
     <h3>Property portfolio</h3>
     ${owned.length?`<ul class="property-list">${owned.map(lot=>`<li>${lot.name} · ${lot.built?'Villa':lot.finish?'Construction':'Land'} · ${fmt(value(lot))}${lot.rented?' · '+fmt(lot.rent)+'/month':''}</li>`).join('')}</ul>`:
     '<p>No properties yet. Explore Palm Bay to find your first deal.</p>'}
     <div class="actions">${action('resume','Back to city')}${action('restart','Start a new game',false,true)}</div>`);
+  $('propertyMarket').onclick=showMarket;
+  $('myProperties').onclick=showPortfolio;
+  $('worldMap').onclick=()=>showCityMap();
   if(reports.length){
     setupChart(reports);
     $('historyPeriod').onchange=e=>{if(e.target.value)showReport(Number(e.target.value))};
@@ -1485,17 +1481,19 @@ function navigateWorld(goal){
   if(goal.id!==undefined){
     const lot=state.lots.find(item=>item.id===goal.id);
     if(!lot)return;
-    if(nearest()?.id===lot.id){inspect();return}
+    if(!goal.routeOnly&&nearest()?.parcel===lot.parcel){inspectAsset(lot);return}
     goal={x:lot.x+1.35,y:lot.y+3.08};
   }
   const bound=value=>Math.max(.2,Math.min(map.walkLimit-.2,value));
   goal={x:bound(goal.x),y:bound(goal.y)};
   route=findRoute(player,goal,obstacles());
   target=route.length?goal:null;
+  if(!route.length)toast('No walking route found to that point.');
 }
 cv.addEventListener('pointerdown',e=>{
   if(!started||dialogOpen||e.button!==0)return;
   for(const lot of state.lots){
+    if(lot.id!==lot.parcel)continue;
     const [x,y]=proj(lot.x+1.35,lot.y+2.83,23);
     if(Math.hypot(e.clientX-x,e.clientY-y)<25*zoom){navigateWorld({id:lot.id});return}
   }

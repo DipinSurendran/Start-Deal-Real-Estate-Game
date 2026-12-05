@@ -159,24 +159,26 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
   const strip = (x,z,w,d,color,y=.015) => paint('box',color,x+w/2,y,z+d/2,w,.026,d);
   const box = (color,x,y,z,w,h,d,shadow=false) => paint('box',color,x,y,z,w,h,d,0,0,shadow);
 
-  box('grass',17,-.16,17,44,.26,44);
+  const extent=world.extent??34;
+  box('grass',extent/2,-.202,extent/2,extent+7,.326,extent+7);
+  box('grass',17,-.16,17,42,.26,42);
   strip(2,2,13,13,'verge');
   strip(18,18,13,13,'verge');
   strip(25,3,6,4,'park');
   strip(25,25,6,6,'park');
   // The outskirts rise above the level city blocks and frame the canal.
-  for(const [x,z,w,h,d] of [[4,-3,8,1.35,4],[15,-4,11,1.7,5],[29,-3,9,1.95,4],[9,36,12,1.3,3.3],[25,36,12,1.6,4]]){
+  for(const [x,z,w,h,d] of [[4,-3,8,1.35,4],[15,-4,11,1.7,5],[29,-3,9,1.95,4]]){
     paint('ball','park',x,-.15,z,w,h,d,0,0,true);
   }
   for(const [x,z] of [[25.5,3.5],[30.6,3.8],[25.8,6.6],[30.7,6.6],[26,29],[28.6,30.5],[29.4,26.2]]){
     paint('ball','frond',x,.19,z,.62,.44,.53);
     paint('ball','leafLight',x+.18,.21,z+.13,.39,.37,.43);
   }
-  strip(world.map.canal,-4,6,43,'water',-.005);
-  strip(world.map.canal-.64,-4,.64,43,'pavement',.027);
-  for (let i=0;i<45;i++) {
-    const x=world.map.canal+.45+(i%4)*1.15;
-    box('ripple',x,.011,i*.87-3,.62+(i%3)*.16,.006,.024);
+  strip(world.map.canal,-4,5,extent+8,'water',-.005);
+  strip(world.map.canal-.64,-4,.64,extent+8,'pavement',.027);
+  for (let i=0;i<extent;i+=2) {
+    const x=world.map.canal+.45+(i%6)*.64;
+    box('ripple',x,.011,i,.62+(i%3)*.16,.006,.024);
   }
   const roadLength=world.map.canal, roadWidth=world.map.roadWidth;
   for(let i=0;i<14;i++){
@@ -303,6 +305,51 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
       box('light',x+.1,1.23,z,.22,.068,.105);
     }
   }
+  for(const district of world.districts??[]){
+    const land=district.id==='farm'?'park':district.id==='industrial'?'verge':'grass';
+    strip(district.x-.45,district.y-.48,district.w,district.h,land,-.018);
+    for(let i=0;i<7;i++){
+      const x=district.x+.45+i*3.46,y=district.y-.42;
+      if(i%3===0)palm(x,y,1.35+i*.13);
+      else {
+        box('concrete',x,.08,y,.39,.12,.35);
+        paint('ball','leaf',x,.30,y,.47,.45,.48);
+      }
+    }
+  }
+  // Broad river crossings link the original city to new neighbourhoods.
+  for(const road of world.roads??[]){
+    strip(road.x,road.y,road.w,road.h,road.local?'pavement':'road',.057);
+    if(road.local)continue;
+    const horizontal=road.w>road.h,length=horizontal?road.w:road.h;
+    for(let at=2;at<length-1;at+=2.7){
+      const x=road.x+(horizontal?at:road.w*.5),z=road.y+(horizontal?road.h*.5:at);
+      box('stripe',x,.077,z,horizontal?.58:.034,.004,horizontal?.034:.58);
+    }
+  }
+  for(const y of [16,32,66,96])for(const side of [.11,1.92]){
+    box('concrete',36.5,.184,y+side,5.1,.18,.092);
+    for(const x of [34.1,35.2,36.3,37.4,38.8])box('dark',x,.25,y+side,.074,.31,.074);
+  }
+  // The southwest estate has crop belts and a tree-lined country approach.
+  for(let i=0;i<9;i++){
+    strip(43+i*2.25,72,1.6,19,i%2?'park':'verge',-.016);
+    if(i%2===0)palm(43+i*2.25,94,1.96);
+  }
+  for(const {x,y,kind} of world.landmarks??[]){
+    box('concrete',x,.102,y,1.1,.18,1.04);
+    if(kind==='lighthouse'||kind==='silo'){
+      paint('pole',kind==='silo'?'cement':'trim',x,.92,y,.70,1.65,.70,0,0,true);
+      paint('ball',kind==='silo'?'roof':'red',x,1.75,y,.65,.48,.65,0,0,true);
+      if(kind==='lighthouse')paint('ball','light',x,1.63,y,.71,.22,.71);
+    }else if(kind==='gate'||kind==='arcade'||kind==='gantry'){
+      for(const side of [-1,1])box(kind==='gantry'?'steel':'laterite',x+side*.44,.72,y,.14,1.22,.22,true);
+      box(kind==='arcade'?'tile':'dark',x,1.33,y,1.12,.17,.56,true);
+    }else{
+      paint('pole',kind==='spire'?'glazing':'laterite',x,.68,y,.43,1.14,.43,0,0,true);
+      paint('ball',kind==='spire'?'hub':'foliage',x,1.46,y,.60,.58,.60,0,0,true);
+    }
+  }
   for(const {type,kind,casts,parts} of batches.values()){
     const source=geometry(type,'batch:'+kind);
     source.material=material(kind);
@@ -340,19 +387,29 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
     engine.resize();
   }
   const plots=new Map();
-  function syncPlots(lots,month){
+  function releasePlot(display){
+    for(const mesh of display.root.getChildMeshes()){shadow?.removeShadowCaster(mesh,false);casters.delete(mesh)}
+    display.texture?.dispose();
+    display.signMaterial?.dispose();
+    display.root.dispose();
+  }
+  function syncPlots(lots,month,player){
     let changed=false;
     for(const lot of lots){
+      if(lot.id!==lot.parcel)continue;
+      const range=Math.hypot(lot.x-player.x,lot.y-player.y),prior=plots.get(lot.id);
+      if(range>(prior?29:24)){
+        if(prior){releasePlot(prior);plots.delete(lot.id);changed=true}
+        continue;
+      }
       const stage=lot.built?'villa':lot.finish?(lot.finish-month>1?'foundation':'structure'):'land';
-      const key=stage+'/'+lot.owned;
+      const detailed=lot.legacy||range<(prior?.detailed?16:13);
+      const key=stage+'/'+lot.owned+'/'+detailed;
       let display=plots.get(lot.id);
       if(display?.key===key)continue;
       changed=true;
       if(display){
-        for(const mesh of display.root.getChildMeshes()){shadow?.removeShadowCaster(mesh,false);casters.delete(mesh)}
-        display.texture?.dispose();
-        display.signMaterial?.dispose();
-        display.root.dispose();
+        releasePlot(display);
       }
       const x=lot.x,z=lot.y;
       const root=new B.TransformNode('plot:'+lot.id,scene);
@@ -367,7 +424,35 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
         draw('box','trim',x+1.625,.06,z+j,3.25,.09,.035);
       }
       draw('box','pavement',x+1.38,.057,z+2.72,.5,.02,1.03);
-      if(stage==='villa')house(draw,x+.25,z+.26,2.4,1.99,lot.id%3);
+      if(stage==='villa'){
+        const floors={apartment:4,office:4,hotel:3,villa:2,waterfront:2}[lot.category]??1;
+        if(!detailed){
+          const tall=floors*.64;
+          draw('box','concrete',x+1.44,.15,z+1.25,2.6,.21,2.11);
+          draw('box',lot.category==='warehouse'?'cement':'wall',x+1.44,.24+tall/2,z+1.25,2.48,tall,2.02,0,0,true);
+          draw('box','roof',x+1.44,.25+tall,z+1.25,2.61,.13,2.16);
+          for(let level=0;level<floors;level++){
+            draw('box','glass',x+1.44,.55+level*.64,z+2.28,1.88,.24,.036);
+            draw('box','trim',x+1.44,.405+level*.64,z+2.30,2.09,.052,.15);
+          }
+        }else if(lot.category==='warehouse'){
+          draw('box','concrete',x+1.38,.16,z+1.35,2.72,.24,2.45);
+          draw('box','cement',x+1.38,.65,z+1.3,2.48,.91,2.22,0,0,true);
+          draw('gable','roof',x+1.38,1.105,z+1.3,2.62,.43,2.39,0,0,true);
+          for(const offset of [.75,1.93])draw('box','dark',x+offset,.53,z+2.43,.68,.68,.07);
+        }else{
+          house(draw,x+.25,z+.26,2.4,1.99,lot.category==='farmhouse'?0:lot.id%3,floors,lot.category==='shop');
+        }
+        if(detailed&&['villa','waterfront','hotel'].includes(lot.category)){
+          for(const offset of [.10,3.12])draw('box','laterite',x+offset,.17,z+1.50,.09,.31,3);
+          draw('box','pavement',x+2.52,.061,z+2.70,1.13,.046,.63);
+        }
+      }else if(lot.category==='agricultural'){
+        for(let row=0;row<5;row++){
+          draw('box','soil',x+1.45,.067,z+.45+row*.43,2.55,.048,.27);
+          draw('box',row%2?'foliage':'park',x+1.45,.106,z+.45+row*.43,2.46,.07,.14);
+        }
+      }
       else if(stage!=='land'){
         draw('box','soil',x+1.44,.07,z+1.32,2.56,.12,2.16);
         draw('box','concrete',x+1.44,.19,z+1.32,2.25,.17,1.85);
@@ -388,14 +473,34 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
       sign.metadata={plotId:lot.id};
       const signMaterial=new B.StandardMaterial('plot sign '+lot.id,scene);
       const texture=new B.DynamicTexture('sign text '+lot.id,{width:256,height:84},scene,false);
-      texture.drawText(lot.owned?stage==='villa'?'VILLA':stage==='land'?'OWNED':'BUILDING':'FOR SALE',
+      texture.drawText(lot.category==='apartment'?'APARTMENTS':lot.owned?stage==='villa'?'OWNED':stage==='land'?'OWNED':'BUILDING':'FOR SALE',
         null,54,'bold 39px sans-serif',lot.owned?'#ffffff':'#20251d',lot.owned?'#263a34':'#f1c96b',true);
       signMaterial.diffuseTexture=texture;
       signMaterial.emissiveTexture=texture;
       signMaterial.emissiveColor=rgb('#c9c9c9');
       signMaterial.disableLighting=true;
       sign.material=signMaterial;
-      plots.set(lot.id,{root,key,sign,texture,signMaterial});
+      plots.set(lot.id,{root,key,detailed,sign,texture,signMaterial});
+    }
+    for(const marker of world.markers??[]){
+      const key='district:'+marker.district;
+      const current=plots.get(key),distance=Math.hypot(marker.x-player.x,marker.y-player.y);
+      if(current&&distance>34){releasePlot(current);plots.delete(key);continue}
+      if(current||distance>27)continue;
+      const location=world.districts.find(d=>d.id===marker.district);
+      const root=new B.TransformNode(key,scene);
+      const board=B.MeshBuilder.CreatePlane(key,{width:3.85,height:1.26,sideOrientation:B.Mesh.DOUBLESIDE},scene);
+      board.parent=root;board.position.set(marker.x,1.50,marker.y);
+      board.billboardMode=B.Mesh.BILLBOARDMODE_Y;board.isPickable=false;
+      solid(root,'pole','dark',marker.x,.67,marker.y,.10,1.32,.10);
+      const texture=new B.DynamicTexture(key,{width:512,height:160},scene,false);
+      texture.drawText(location.name,null,66,'bold 27px sans-serif','#ffffff','#263a34',true,false);
+      texture.drawText(location.landmark,null,117,'25px sans-serif','#e6cd97',null,true,true);
+      const signMaterial=new B.StandardMaterial(key,scene);
+      signMaterial.diffuseTexture=texture;signMaterial.emissiveTexture=texture;
+      signMaterial.emissiveColor=rgb('#d4d4d4');signMaterial.disableLighting=true;
+      board.material=signMaterial;
+      plots.set(key,{root,texture,signMaterial});
     }
     if(changed)shadow?.getShadowMap().resetRefreshCounter();
   }
@@ -420,6 +525,11 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
     part('hair',style.hair,0,.279,-.008,.091,style.style===2?.063:.047,.093,torso);
     for(const side of [-1,1])part('ball',style.skin,side*.040,.243,0,.017,.024,.022,torso);
     part('ball',style.skin,0,.239,.044,.024,.027,.023,torso);
+    for(const side of [-1,1]){
+      part('box','blackHair',side*.016,.254,.047,.010,.007,.005,torso);
+      if(style.style===2)part('ball',style.hair,side*.032,.227,-.034,.027,.078,.044,torso);
+    }
+    part('box','brownHair',0,.219,.043,.014,.004,.004,torso);
     if(main||style.style===0){
       for(const side of [-1,1])part('box',main?'trim':style.top,side*.023,.165,.049,.021,.032,.008,torso);
     }
@@ -436,6 +546,7 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
       part('limb',style.bottom,0,-.055,0,.066,.13,.068,knee);
       const ankle=joint('ankle',knee,0,-.116,0);
       part('shoe','dark',0,.006,.026,.063,.046,.112,ankle);
+      part('shoe','hub',0,-.014,.026,.064,.009,.115,ankle);
       const shoulder=joint('shoulder',torso,side*.077,.137,0);
       part('limb',style.top,0,-.034,0,.065,.081,.066,shoulder);
       part('limb',style.skin,0,-.066,0,.046,.062,.052,shoulder);
@@ -460,12 +571,18 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
   const cars=world.vehicles.map((_,i)=>{
     const root=new B.TransformNode('traffic '+i,scene);
     const color=['ochre','trim','teal','red'][i%4];
-    const length=[.80,.69,.84,.73][i%4],width=[.36,.33,.39,.34][i%4];
-    const tall=i%3===2;
+    const larger=i>=5;
+    const length=larger?1.27:[.80,.69,.84,.73][i%4],width=larger?.43:[.36,.33,.39,.34][i%4];
+    const tall=i%3===2||larger;
     solid(root,'underbody',color,0,.137,0,width,.229,length);
     solid(root,'greenhouse','glazing',0,.254,-length*.071,width*.77,tall?.184:.139,length*.60);
     solid(root,'underbody',color,0,tall?.327:.303,-length*.092,width*.70,.055,length*(tall?.39:.29));
     solid(root,'box','dark',0,.11,length*.490,width*.63,.037,.018);
+    if(i===5){
+      solid(root,'box','teal',0,.31,-length*.15,width*.86,.29,length*.64);
+      for(const side of [-1,1])solid(root,'box','glazing',side*width*.428,.344,-length*.11,.022,.11,length*.57);
+    }
+    if(i>=6)solid(root,'box','trim',0,.30,-length*.20,width*.91,.35,length*.58);
     for(const side of [-1,1]){
       for(const at of [-.31,.30]){
         const x=side*width*.43,z=length*at;
@@ -482,7 +599,7 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
   cursor.setEnabled(false);
   setQuality(quality);
 
-  function pointActor(actor,x,z,angle,motion,phase,time,dt){
+  function pointActor(actor,x,z,angle,motion,phase,time,dt,running=false){
     const {root,core,torso,limbs,style}=actor;
     const blend=1-Math.exp(-dt*11);
     const turn=Math.atan2(Math.sin(angle-actor.heading),Math.cos(angle-actor.heading));
@@ -493,14 +610,14 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
     root.position.set(x,.088,z);
     root.rotation.y=actor.heading;
     core.position.set(Math.cos(phase)*.011*weight,.012*lift*weight+idle*.004*(1-weight),0);
-    torso.rotation.set(.08*weight + idle*.016*(1-weight),sway*.12*weight,.045*sway*weight+idle*.018*(1-weight));
+    torso.rotation.set((running?.20:.08)*weight + idle*.016*(1-weight),sway*.12*weight,.045*sway*weight+idle*.018*(1-weight));
     for(const {hip,knee,ankle,shoulder,elbow,side} of limbs){
       const cycle=phase+(side===1?Math.PI:0), swing=Math.sin(cycle);
       const bend=Math.max(0,Math.cos(cycle));
-      hip.rotation.x=(swing*.47-bend*.12)*weight;
-      knee.rotation.x=bend*.77*weight;
+      hip.rotation.x=(swing*(running?.68:.47)-bend*.12)*weight;
+      knee.rotation.x=bend*(running?1.07:.77)*weight;
       ankle.rotation.x=(-hip.rotation.x-knee.rotation.x)*.50;
-      shoulder.rotation.x=(-swing*.39-.05)*weight;
+      shoulder.rotation.x=(-swing*(running?.56:.39)-.05)*weight;
       shoulder.rotation.z=side*(.12+.035*weight);
       elbow.rotation.x=-.15-.31*Math.max(0,-swing)*weight;
     }
@@ -573,14 +690,17 @@ export function createPalmBay3D(B, engine, canvas, world, input, { mobile = fals
     engine.setHardwareScalingLevel(1/resolution);
     engine.resize();
   }
-  let heading=0,lastX=NaN,lastZ=NaN,revision;
+  let heading=0,lastX=NaN,lastZ=NaN,revision,streamX=Infinity,streamZ=Infinity;
   function render(frame){
-    if(revision!==frame.revision){syncPlots(frame.lots,frame.month);revision=frame.revision}
+    if(revision!==frame.revision||Math.hypot(frame.player.x-streamX,frame.player.y-streamZ)>2){
+      syncPlots(frame.lots,frame.month,frame.player);
+      revision=frame.revision;streamX=frame.player.x;streamZ=frame.player.y;
+    }
     const {player,dt,time}=frame;
     const dx=player.x-lastX,dz=player.y-lastZ;
     if(player.walk&&Math.hypot(dx,dz)>.001)heading=Math.atan2(dx,dz);
     lastX=player.x;lastZ=player.y;
-    pointActor(avatar,lastX,lastZ,heading,player.walk,player.stride,time,dt);
+    pointActor(avatar,lastX,lastZ,heading,player.walk,player.stride,time,dt,player.running);
     contact.position.set(lastX,.081,lastZ);
     const position=v(lastX,.58,lastZ);
     B.Vector3.LerpToRef(center,position,B.Vector3.DistanceSquared(center,position)>16?1:1-Math.exp(-dt*9),center);

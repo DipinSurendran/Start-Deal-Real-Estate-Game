@@ -16,3 +16,11 @@ Babylon.js is pinned to 8.0.0 and loaded only when needed. Static geometry batch
 ## Controls
 
 Use WASD, arrows or the mobile joystick to move relative to the camera. Click or tap a destination or property sign to route to it. Use E or Inspect near a plot. Drag to orbit, use Q and R on a keyboard, and pinch, scroll or use Settings to zoom.
+
+## Version 0.5.2
+
+The rollback checkpoint for this expansion is the Version 0.5.1 development commit 1efc3036abb70b3b0d920b50bca1d4e9ea64252e. The world spans 102 × 102 game units with seven new districts. The canonical catalog is in city.js and market.js owns discovery, parcel inspections, apartment selection and portfolio screens. Original parcel IDs 0–8 retain their coordinates and rules. New units occupy IDs 9–159 and are grouped by physical parcel.
+
+The saved game JSON carries worldVersion 2 while the Supabase row schema version stays unchanged. Nine-property saves initialize the additional catalog entries as unowned and preserve the original cash, clock and ledger. Capital invested for legacy holdings is estimated from the information available in their saves. Cloud authentication and sync use the same interface as before.
+
+Art uses original procedural geometry and textures, with no imported models, external texture packs or licensed audio additions. Distant property models simplify before unloading. Terrain and main roads remain batched, while active parcel models and signs load near the player. Classic 2D supports the same expanded property catalog and collision map with simplified graphics.
